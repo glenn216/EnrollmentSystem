@@ -3,6 +3,95 @@
  @{
      ViewData["Title"] = "Online Application";
  }
+ <div class="row">
+     <div class="col-lg-12 mb-2">
+       <form>
+         <h2 class="border-bottom"><i class="fa-regular fa-user"></i>  Personal Information</h2>
+         <div class="row">
+           <div class="col-md-5">
+             <div class="mb-3">
+               <label for="inputState" class="form-label">Course</label>
+               <select id="inputState" class="form-select">
+                 <option>Bachelor of Science in Computer Science (BSCS)</option>
+                 <option>Bachelor of Science in Information Technology (BSIT)</option>
+                 <option>Bachelor of Multimedia Arts (BMMA)</option>
+               </select>
+             </div>
+           </div>
+           <div class="col-md-2">
+             <div class="mb-3">
+               <label for="inputState" class="form-label">Year Level</label>
+               <select id="inputState" class="form-select">
+                 <option>1<sup>st</sup> Year</option>
+                 <option>2<sup>nd</sup> Year</option>
+                 <option>3<sup>rd</sup> Year</option>
+                 <option>4<sup>th</sup> Year</option>
+               </select>
+             </div>
+           </div>
+           <div class="col-md-2">
+             <div class="mb-3">
+               <label for="inputState" class="form-label">Classified as</label>
+               <select id="inputState" class="form-select">
+                 <option>New Student</option>
+                 <option>Existing Student</option>
+               </select>
+             </div>
+           </div>
+           <div class="col-md-6">
+             <div class="mb-3">
+               <label for="inputEmail4" class="form-label">Email</label>
+               <input type="email" class="form-control" id="inputEmail4" placeholder="Email">
+             </div>
+           </div>
+           <div class="col-md-6">
+             <div class="mb-3">
+               <label for="inputPassword4" class="form-label">Password</label>
+               <input type="password" class="form-control" id="inputPassword4" placeholder="Password">
+             </div>
+           </div>
+         </div>
+         <div class="mb-3">
+           <label for="inputAddress" class="form-label">Address</label>
+           <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St">
+         </div>
+         <div class="mb-3">
+           <label for="inputAddress2" class="form-label">Address 2</label>
+           <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor">
+         </div>
+         <div class="row">
+           <div class="col-md-6">
+             <div class="mb-3">
+               <label for="inputCity" class="form-label">City</label>
+               <input type="text" class="form-control" id="inputCity">
+             </div>
+           </div>
+           <div class="col-md-4">
+             <div class="mb-3">
+               <label for="inputState" class="form-label">State</label>
+               <select id="inputState" class="form-select">
+                 <option selected>Choose...</option>
+                 <option>...</option>
+               </select>
+             </div>
+           </div>
+           <div class="col-md-2">
+             <div class="mb-3">
+               <label for="inputZip" class="form-label">Zip</label>
+               <input type="text" class="form-control" id="inputZip">
+             </div>
+           </div>
+         </div>
+         <div class="mb-3">
+           <div class="form-check">
+             <input class="form-check-input" type="checkbox" id="gridCheck">
+             <label class="form-check-label" for="gridCheck">
+               Check me out
+             </label>
+           </div>
+         </div>
+         <button type="submit" class="btn btn-primary">Sign in</button>
+       </form>    
+     </div>
+ </div>
  
- <h2>hello, new student!!!</h2>
-
