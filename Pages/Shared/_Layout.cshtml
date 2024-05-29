@@ -1,63 +1,77 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - EnrollmentSystem</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/lib/fontawesome6/free/css/all.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/EnrollmentSystem.styles.css" asp-append-version="true" />
+    <!-- <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> -->
+    <link rel="stylesheet" href="~/lib/bootstrap-5.3.3/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/lib/fontawesome6/free/css/all.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/EnrollmentSystem.styles.css" asp-append-version="true"/>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-          <div class="container-fluid">
-              <a asp-area="" asp-page="/Index"><img src="~/res/images/header-ISCP-BLACK.png" height="50" alt="International State College of the Philippines"></a>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <a asp-area="" asp-page="/Index">
+                <img src="~/res/images/header-ISCP-BLACK.png" height="50" alt="International State College of the Philippines">
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
-                            </button>
+            </button>
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between" id="collapsibleNavbar">
-              <ul class="navbar-nav ms-auto">
-                  <li class="nav-item">
-                      <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                  </li>
-                  <li class="nav-item dropdown">
-                      <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Admissions</a>
-                      <ul class="dropdown-menu">
-                          <li><a class="dropdown-item text-dark border-bottom"  asp-area="" asp-page="/Admission">Admission Requirements</a></li>
-                          <li><a class="dropdown-item text-dark border-top border-bottom" asp-area="" asp-page="/Admission/Registration">Online Application</a></li>
-                          <li><a class="dropdown-item text-dark border-top" href="#">Courses</a></li>
-                      </ul>
-                  </li>
-                  <li class="nav-item" >
-                      <a class="nav-link text-dark " href="#">About Us</a>
-                  </li>
-                  <li class="nav-item">
-                      <button class="btn btn-primary nav-link text-dark" type="button" onclick="document.location='/Admission/Registration'">Enroll Now</button>
-                  </li>
-              </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Admissions</a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item text-dark border-bottom" asp-area="" asp-page="/Admission">Admission Requirements</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-dark border-top border-bottom" asp-area="" asp-page="/Admission/Registration">Online Application</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item text-dark border-top" href="#">Courses</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark " href="#">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-primary nav-link text-light" type="button" onclick="document.location='/Admission/Registration'">Enroll Now</button>
+                    </li>
+                </ul>
             </div>
-          </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2024 - EnrollmentSystem - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
-    </footer>
+    </nav>
+</header>
+<div class="container">
+    <main role="main" class="pb-3">
+        <div class="row">
+            <div class="col-lg-12 mb-2">
+                @RenderBody()
+            </div>
+        </div>
+    </main>
+</div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/lib/fontawesome6/free/js/all.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+<footer class="border-top footer text-muted">
+    <div class="container">
+        &copy; 2024 - EnrollmentSystem - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    </div>
+</footer>
 
-    @await RenderSectionAsync("Scripts", required: false)
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<!-- <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> -->
+<script src="~/lib/bootstrap-5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/fontawesome6/free/js/all.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
