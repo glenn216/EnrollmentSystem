@@ -1,0 +1,30 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Online Application";
+}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form class="form-group border p-3" style="margin-bottom:10px;" method="POST">
+                <div class="mb-4">
+                    <label class="form-label required" for="loginFormUsername">Username</label>
+                    <input type="text" class="form-control" name="loginFormUsername" id="loginFormUsername" required/>
+                </div>
+                <div class="mb-4">
+                    <label for="loginFormPassword" class="form-label required">Password:</label>
+                    <input type="password" class="form-control" name="loginFormPassword" id="loginFormPassword" required><br>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="checkBoxShowPassword" onclick="loginFormShowPassword()">
+                        <label class="form-check-label" for="checkBoxShowPassword">
+                            Show Password
+                        </label>
+                    </div>
+                </div>
+                <div class="align-items-center">
+                    <button type="submit" class="btn btn-primary w-100 btn btn-block mb-4 ms-auto">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
