@@ -1,19 +1,31 @@
 @page
-@model EnrollmentSystem.Pages.Dashboard
-
+@using EnrollmentSystem.Pages.Shared
+@model DashboardModel
 @{
-    Layout = null;
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminDashboardLayout";
 }
 
-<!DOCTYPE html>
+<h2>Admin Dashboard</h2>
+<!-- <form class="form-group" asp-page-handler="DoSomething" method="post">
+    <div class="form-group">
+        <label for="Name" class="col-sm-2 control-label">Name</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="Name" name="Name">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="Surname" class="col-sm-2 control-label">Surname</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="Surname" name="Surname">
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-10">
+            <button class="btn btn-default">DoSomething</button>
+            <input type="hidden" name="id" value="3" />
+        </div>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
-</div>
-</body>
-</html>
+    </div>
+
+</form> -->
