@@ -7,6 +7,13 @@ namespace EnrollmentSystem.Pages
     {
         public void OnGet()
         {
+
         }
+
+        public IActionResult OnPost()
+        {
+            return RedirectToPage("Registration");
+        }
+
     }
 }
