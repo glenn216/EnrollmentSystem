@@ -41,7 +41,8 @@ public class PersonalInformationModel : PageModel
 
 
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
-    public StringValues Birthday { get; set; }
+
+public string Birthday { get; set; }
 
     [BindProperty] public string Birthplace { get; set; }
 
@@ -115,6 +116,6 @@ public class PersonalInformationModel : PageModel
         var zipCode = ZipCode;
         
         /* i-change lang ni kung ready na ang next page */
-        return null; 
+        return RedirectToPage("Success"); 
     }
 }
