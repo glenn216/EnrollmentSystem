@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Primitives;
 
 namespace EnrollmentSystem.Pages;
 
@@ -42,7 +41,7 @@ public class PersonalInformationModel : PageModel
 
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
 
-public string Birthday { get; set; }
+    public string Birthday { get; set; }
 
     [BindProperty] public string Birthplace { get; set; }
 
@@ -77,7 +76,7 @@ public string Birthday { get; set; }
         // EnrollmentClassification = Request.Form["input"];
         SchoolYear = Request.Form["inputSchoolYear"];
         Term = Request.Form["inputTerm"];
-        
+
         //   - Student's Information
         FirstName = Request.Form["inputFirstName"];
         MiddleName = Request.Form["inputMiddleName"];
@@ -88,34 +87,15 @@ public string Birthday { get; set; }
         Birthday = Request.Form["inputBirthday"];
         Birthplace = Request.Form["inputBirthplace"];
         Religion = Request.Form["inputReligion"];
-        
+
         //   - Address
         Street = Request.Form["inputStreet"];
         Barangay = Request.Form["inputBarangay"];
         City = Request.Form["inputCity"];
         Province = Request.Form["inputProvince"];
         ZipCode = Request.Form["inputZipCode"];
-        var course = Course;
-        var yearLevel = YearLevel;
-        var enrollmentClassification = EnrollmentClassification;
-        var schoolYear = SchoolYear;
-        var term = Term;
-        var firstName = FirstName;
-        var middleName = MiddleName;
-        var lastName = LastName;
-        var gender = Gender;
-        var status = Status;
-        var citizenship = Citizenship;
-        var birthday = Birthday;
-        var birthplace = Birthplace;
-        var religion = Religion;
-        var street = Street;
-        var barangay = Barangay;
-        var city = City;
-        var province = Province;
-        var zipCode = ZipCode;
-        
+
         /* i-change lang ni kung ready na ang next page */
-        return RedirectToPage("Success"); 
+        return RedirectToPage("Success");
     }
 }

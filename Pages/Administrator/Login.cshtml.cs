@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Security.Cryptography;
-using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using MySql.Data.MySqlClient;
 
@@ -21,9 +19,7 @@ public class LoginModel : PageModel
         string inputPassword = Request.Form["loginFormPassword"].ToString();
         List<LoginModel> login = new List<LoginModel>();
 
-        string constr = "Server=localhost;database=testDB;user=root;password=Password@123;";
-
-        using (MySqlConnection con = new MySqlConnection(constr))
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             string query = "SELECT Username, Password FROM ACCOUNT WHERE Username = @Username";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
@@ -61,9 +57,8 @@ public class LoginModel : PageModel
             }
 
             if (login.Count <= 0) return RedirectToPage("/Index");
-            string hashedPass = MD5Hash(inputPassword);
 
-            if (hashedPass != login[0].Password)
+            if (HashAlgorithm.GetMD5Hash(inputPassword) != login[0].Password)
             {
                 Console.WriteLine("Authentication failed! The password is incorrect.");
                 //return null;
@@ -75,22 +70,6 @@ public class LoginModel : PageModel
             }
 
             return RedirectToPage("/Index");
-        }
-    }
-
-    public static string MD5Hash(string input)
-    {
-        using (MD5CryptoServiceProvider md5provider = new MD5CryptoServiceProvider())
-        {
-            byte[] bytes = md5provider.ComputeHash(Encoding.UTF8.GetBytes(input));
-            StringBuilder hash = new StringBuilder();
-
-            for (int i = 0; i < bytes.Length; i++)
-            {
-                hash.Append(bytes[i].ToString("x2"));
-            }
-
-            return hash.ToString();
         }
     }
 }
