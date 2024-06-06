@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc;
 using MySql.Data.MySqlClient;
@@ -22,7 +21,7 @@ public class LoginModel : PageModel
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = "SELECT `USER`.UserID, USERTYPE.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `USER` LEFT JOIN (ACCOUNT, USERTYPE) ON (ACCOUNT.UserID=`USER`.UserID) AND (USERTYPE.UserTypeID=`USER`.UserTypeID);";
+            string query = "SELECT `USER`.UserID, `USER`.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `USER` LEFT JOIN (ACCOUNT) ON (ACCOUNT.UserID=`USER`.UserID) WHERE `ACCOUNT`.Username = @Username;";
             //string query = "SELECT UserID, Username, Password FROM ACCOUNT WHERE Username = @Username";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
@@ -38,7 +37,7 @@ public class LoginModel : PageModel
                             {
                                 LoginModel loginItem = new LoginModel
                                 {
-                                    Role = Convert.ToInt32(reader["UserTypeID"]),
+                                    Role = Convert.ToInt32(reader["UserTypeID"].ToString()),
                                     Username = reader["Username"].ToString(),
                                     Password = reader["Password"].ToString()
                                 };
@@ -64,8 +63,8 @@ public class LoginModel : PageModel
             {
                 return RedirectToPage("/Index");
             }
-
-            if (Role <= UserType.Administrator) 
+            
+            if (login[0].Role > UserType.Administrator) 
             {
                 Console.WriteLine("You do not have sufficient privileges to access this page.");
                 return RedirectToPage("/Index");
@@ -76,7 +75,7 @@ public class LoginModel : PageModel
                 Console.WriteLine("Authentication failed! The password is incorrect.");
                 return RedirectToPage("/Index");
             }
-
+            
             Console.WriteLine("Authentication successful!");
             return RedirectToPage("/Administrator/Dashboard");
         }
