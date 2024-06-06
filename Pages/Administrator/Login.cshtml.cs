@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc;
 using MySql.Data.MySqlClient;
@@ -6,9 +7,9 @@ namespace EnrollmentSystem.Pages;
 
 public class LoginModel : PageModel
 {
-    public string Username { get; set; }
-    public string Password { get; set; }
-
+    private int Role { get; set; }
+    private string Username { get; set; }
+    private string Password { get; set; }
     public void OnGet()
     {
     }
@@ -21,7 +22,8 @@ public class LoginModel : PageModel
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = "SELECT Username, Password FROM ACCOUNT WHERE Username = @Username";
+            string query = "SELECT `USER`.UserID, USERTYPE.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `USER` LEFT JOIN (ACCOUNT, USERTYPE) ON (ACCOUNT.UserID=`USER`.UserID) AND (USERTYPE.UserTypeID=`USER`.UserTypeID);";
+            //string query = "SELECT UserID, Username, Password FROM ACCOUNT WHERE Username = @Username";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
                 cmd.Parameters.AddWithValue("@Username", inputUsername);
@@ -36,6 +38,7 @@ public class LoginModel : PageModel
                             {
                                 LoginModel loginItem = new LoginModel
                                 {
+                                    Role = Convert.ToInt32(reader["UserTypeID"]),
                                     Username = reader["Username"].ToString(),
                                     Password = reader["Password"].ToString()
                                 };
@@ -49,27 +52,33 @@ public class LoginModel : PageModel
                         }
                     }
                 }
-                catch
+                catch (Exception ex)
                 {
-                    Console.WriteLine("Authentication failed. Redirecting to error page.");
+                    //Console.WriteLine("Authentication failed. Redirecting to error page.");
+                    Console.WriteLine(ex.Message);
                     return RedirectToPage("/Error");
                 }
             }
 
-            if (login.Count <= 0) return RedirectToPage("/Index");
+            if (login.Count <= 0) 
+            {
+                return RedirectToPage("/Index");
+            }
 
-            if (HashAlgorithm.GetMD5Hash(inputPassword) != login[0].Password)
+            if (Role <= UserType.Administrator) 
+            {
+                Console.WriteLine("You do not have sufficient privileges to access this page.");
+                return RedirectToPage("/Index");
+            }
+
+            if (HashAlgorithm.GetMD5Hash(inputPassword) != login[0].Password) 
             {
                 Console.WriteLine("Authentication failed! The password is incorrect.");
-                //return null;
-            }
-            else
-            {
-                Console.WriteLine("Authentication successful!");
-                return RedirectToPage("/Administrator/Dashboard");
+                return RedirectToPage("/Index");
             }
 
-            return RedirectToPage("/Index");
+            Console.WriteLine("Authentication successful!");
+            return RedirectToPage("/Administrator/Dashboard");
         }
     }
 }
