@@ -7,20 +7,21 @@ public class UsersModel : PageModel
 {
     public List<UsersModel> Account = new List<UsersModel>();
     public string UserID { get; set; }
+    public string Type { get; set; }
     public string Username { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public string Email { get; set; }
-    private const string constr = "Server=localhost;database=testDB;user=root;password=Password@123;";
     public void OnGet()
     {
-        using (MySqlConnection con = new MySqlConnection(constr))
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = "SELECT ACCOUNT.Username, FirstName, LastName, Email, `USER`.UserID FROM `USER` LEFT JOIN (ACCOUNT) ON (ACCOUNT.UserID=`USER`.UserID);";
-            //string query = "SELECT Username FROM ACCOUNT";
+            string query = "SELECT `USER`.UserID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName, Email FROM `USER` LEFT JOIN (ACCOUNT, USERTYPE) ON (ACCOUNT.UserID=`USER`.UserID) AND (USERTYPE.UserTypeID=`USER`.UserTypeID);";
+            
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
                 cmd.Parameters.AddWithValue("@UserID", UserID);
+                cmd.Parameters.AddWithValue("@Type", Type);
                 cmd.Parameters.AddWithValue("@Username", Username);
                 cmd.Parameters.AddWithValue("@FirstName", FirstName);
                 cmd.Parameters.AddWithValue("@LastName", LastName);
