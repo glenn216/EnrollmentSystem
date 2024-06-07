@@ -9,22 +9,30 @@
 <table class="table table-bordered">
     <thead>
     <tr>
-        <th scope="col">ID</th>
+        <!--<th scope="col">ID</th>-->
         <th scope="col">Username</th>
         <th scope="col">First name</th>
         <th scope="col">Last name</th>
         <th scope="col">Email</th>
+        <th scope="col"></th>
     </tr>
     </thead>
     <tbody>
     @foreach (var accountItem in Model.Account)
     {
         <tr>
-            <td scope="row">@accountItem.UserID</td>
+            <!--<td scope="row">@accountItem.AccountID</td>-->
             <td>@accountItem.Username</td>
             <td>@accountItem.FirstName</td>
             <td>@accountItem.LastName</td>
             <td>@accountItem.Email</td>
+            <td>
+                <form method="post">
+                    <input type="hidden" name="SelectedAccountID" value="@accountItem.AccountID"/>
+                    <button type="submit" class="btn btn-warning" asp-page-handler="Edit">Edit</button>
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+                </form>
+            </td>
         </tr>
     }
     </tbody>
