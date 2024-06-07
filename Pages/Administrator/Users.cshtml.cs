@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MySql.Data.MySqlClient;
 
@@ -6,26 +7,26 @@ namespace EnrollmentSystem.Pages;
 public class UsersModel : PageModel
 {
     public List<UsersModel> Account = new List<UsersModel>();
-    public string UserID { get; set; }
+    public int UserID { get; set; }
+    public int AccountID { get; set; }
     public string Type { get; set; }
     public string Username { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public string Email { get; set; }
+    [BindProperty] public int SelectedAccountID { get; set; }
+
     public void OnGet()
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = "SELECT `USER`.UserID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName, Email FROM `USER` LEFT JOIN (ACCOUNT, USERTYPE) ON (ACCOUNT.UserID=`USER`.UserID) AND (USERTYPE.UserTypeID=`USER`.UserTypeID);";
-            
+            string query = @"SELECT `USER`.UserID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName, Email " +
+            "FROM `USER` " +
+            "LEFT JOIN ACCOUNT ON ACCOUNT.UserID = `USER`.UserID " +
+            "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `USER`.UserTypeID;";
+
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
-                cmd.Parameters.AddWithValue("@UserID", UserID);
-                cmd.Parameters.AddWithValue("@Type", Type);
-                cmd.Parameters.AddWithValue("@Username", Username);
-                cmd.Parameters.AddWithValue("@FirstName", FirstName);
-                cmd.Parameters.AddWithValue("@LastName", LastName);
-                cmd.Parameters.AddWithValue("@Email", Email);
                 try
                 {
                     con.Open();
@@ -37,7 +38,8 @@ public class UsersModel : PageModel
                             {
                                 UsersModel accountItem = new UsersModel
                                 {
-                                    UserID = reader["UserID"].ToString(),
+                                    AccountID = Convert.ToInt32(reader["AccountID"].ToString()),
+                                    UserID = Convert.ToInt32(reader["UserID"].ToString()),
                                     Username = reader["Username"].ToString(),
                                     FirstName = reader["FirstName"].ToString(),
                                     LastName = reader["LastName"].ToString(),
@@ -48,16 +50,55 @@ public class UsersModel : PageModel
                         }
                         else
                         {
-                            Console.WriteLine("The username does not exist.");
+                            Console.WriteLine("No rows found.");
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    //Console.WriteLine("Authentication failed. Redirecting to error page.");
                     Console.WriteLine(ex.Message);
                 }
             }
         }
+    }
+
+    public async Task<IActionResult> OnPostEditAsync(int id)
+
+    {
+        // Edit account logic here
+
+        return RedirectToPage("Edit", new { id });
+    }
+
+    public IActionResult OnPostDelete()
+    {
+        string query = "DELETE FROM ACCOUNT WHERE AccountID = @AccountID;";
+        SelectedAccountID = Convert.ToInt32(Request.Form["SelectedAccountID"]);
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@AccountID", SelectedAccountID);
+                try
+                {
+                    con.Open();
+                    int affectedRows = cmd.ExecuteNonQuery();
+                    if (affectedRows > 0)
+                    {
+                        Console.WriteLine("Account deleted successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Account not found or deletion failed.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+
+        return RedirectToPage("./Users");
     }
 }
