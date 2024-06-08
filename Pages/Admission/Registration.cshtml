@@ -10,27 +10,27 @@
 <form class="form-horizontal" method="POST">
     <div class="form-group border p-3" style="margin-bottom:10px;">
         <p>
-            <label class="col-sm-3 col-md-12 control-label text-primary">
+            <label class="col-sm-3 col-md-12 control-label text-primary required">
                 <b>What type of student are you?</b>
             </label>
         </p>
         <div class="col-sm-12">
             <div class="bg-light up-hover border rounded-1 p-1">
-                <p class="" style=""><input type="radio" name="enrolleetype" id="enrolleetype_1" value="new"> New</p>
+                <p><input type="radio" name="enrolleetype" id="enrolleetype_1" value="new" required> New</p>
             </div>
             <div class="bg-light up-hover border rounded-1 p-1 mt-3">
-                <p class=""><input type="radio" name="enrolleetype" id="enrolleetype_2" value="existing"> Existing ISCP Student</p>
+                <p><input type="radio" name="enrolleetype" id="enrolleetype_2" value="existing" required> Existing ISCP Student</p>
             </div>
         </div>
     </div>
     <div class="form-group border p-3" style="margin-bottom:10px;">
         <p>
-            <label class="col-sm-3 col-md-12 control-label text-primary">
+            <label class="col-sm-3 col-md-12 control-label text-primary required">
                 <b>Preferred ISCP Campus</b>
             </label>
         </p>
         <div class="col-sm-12">
-            <select name="branch" id="selected_branch" class="form-select bg-light up-hover border rounded-1 p-1 h-100 w-100">
+            <select name="branch" id="selected_branch" class="form-select bg-light up-hover border rounded-1 p-1 h-100 w-100" required>
                 <option value="gensan">General Santos City</option>
                 <option value="sun">Sun</option>
                 <option value="moon">Moon</option>
