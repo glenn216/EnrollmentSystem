@@ -5,168 +5,195 @@
 }
 <form class="form-horizontal" id="PersonalInformationForm" method="POST" asp-page-handler="ConfirmAction">
     <h2 class="mt-3 border-bottom control-label text-primary"><i class="fa-regular fa-user"></i> Personal Information</h2>
-    <div class="row">
-        <div class="col-md-5">
-            <div class="mb-3">
-                <label for="inputCourse" class="form-label required">Course:</label>
-                <select id="inputCourse" name="inputCourse" class="form-select" required>
-                    <option value="BSCS">Bachelor of Science in Computer Science (BSCS)</option>
-                    <option value="BSIT">Bachelor of Science in Information Technology (BSIT)</option>
-                    <option value="BMMA">Bachelor of Multimedia Arts (BMMA)</option>
-                </select>
+    <div class="form-group border p-3" style="margin-bottom:10px;">
+        <p>
+            <label class="col-sm-3 col-md-12 control-label text-primary">
+                <b><i class="fa-solid fa-list"></i> Program, Term, and Academic Year</b>
+            </label>
+        </p>
+        <div class="row">
+            <div class="col-md-5">
+                <div class="mb-3">
+                    <label for="inputCourse" class="form-label required">Program:</label>
+                    <select id="inputCourse" name="inputCourse" class="form-select" required>
+                        <option value="BSCS">Bachelor of Science in Computer Science (BSCS)</option>
+                        <option value="BSIT">Bachelor of Science in Information Technology (BSIT)</option>
+                        <option value="BMMA">Bachelor of Multimedia Arts (BMMA)</option>
+                    </select>
+                </div>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="mb-3">
-                <label for="inputYearLevel" class="form-label required">Year Level:</label>
-                <select id="inputYearLevel" name="inputYearLevel" class="form-select" required>
-                    <option value="1">1<sup>st</sup> Year</option>
-                    <option value="2">2<sup>nd</sup> Year</option>
-                    <option value="3">3<sup>rd</sup> Year</option>
-                    <option value="4">4<sup>th</sup> Year</option>
-                </select>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="mb-3">
-                <label for="inputEnrollmentClassification" class="form-label required">Classified as:</label>
-                <select id="inputEnrollmentClassification" name="inputEnrollmentClassification" class="form-select" required>
-                    <option value="new">New Student</option>
-                   <option value="old">Existing Student</option>
-                </select>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="mb-3">
-                <label for="inputSchoolYear" class="form-label required">School Year:</label>
-                <select id="inputSchoolYear" name="inputSchoolYear" class="form-select" required>
-                    <option value="2024-2025">2024-2025</option>
-                </select>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="mb-3">
-                <label for="inputTerm" class="form-label required">Term:</label>
-                <select id="inputTerm" name="inputTerm" class="form-select" required>
-                    <option value="1stTerm">1st Term</option>
-                    <option value="2ndTerm">2nd Term</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-group border p-3" style="margin-bottom:10px;">
-            <p>
-                <label class="col-sm-3 col-md-12 control-label text-primary">
-                    <b><i class="fa-solid fa-list"></i> Student's Information</b>
-                </label>
-            </p>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="mb-3">
-                        <label for="inputFirstName" name="inputFirstName" class="form-label required">First Name:</label>
-                        <input type="text" class="form-control" id="inputFirstName" placeholder="Given Name" required>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="mb-3">
-                        <label for="inputMiddleName" class="form-label">Middle Name:</label>
-                        <input type="text" name="inputMiddleName" class="form-control" id="inputMiddleName" placeholder="Middle Name">
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="mb-3">
-                        <label for="inputLastName" class="form-label required">Last Name:</label>
-                        <input type="text" class="form-control" name="inputLastName" id="inputLastName" placeholder="Surname" required>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="mb-3">
-                        <label for="inputGender" class="form-label required">Gender:</label>
-                        <select id="inputGender" name="inputGender" class="form-select" required>
-                            <option>Male</option>
-                            <option>Female</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="mb-3">
-                        <label for="inputStatus" class="form-label required">Status:</label>
-                        <select id="inputStatus" name="inputStatus" class="form-select" required>
-                            <option>Single</option>
-                            <option>Married</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="mb-3">
-                        <label for="inputCitizenship" class="form-label required">Citizenship:</label>
-                        <input type="text" name="inputCitizenship" class="form-control" id="inputCitizenship" required>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="mb-3">
-                        <label asp-for="Birthday" class="form-label required">Date of Birth:</label>
 
-                        <input type="date" name="inputBirthday" class="form-control date-input" asp-for="Birthday" required/>
-                    </div>
+            <div class="col-md-2">
+                <div class="mb-3">
+                    <label for="inputYearLevel" class="form-label required">Year Level:</label>
+                    <select id="inputYearLevel" name="inputYearLevel" class="form-select" required>
+                        <option value="1">1<sup>st</sup> Year</option>
+                        <option value="2">2<sup>nd</sup> Year</option>
+                        <option value="3">3<sup>rd</sup> Year</option>
+                        <option value="4">4<sup>th</sup> Year</option>
+                    </select>
                 </div>
-                <div class="col-md-6">
-                    <div class="mb-3">
-                        <label for="inputBirthplace" class="form-label required">Birthplace:</label>
-                        <input type="text" name="inputBirthplace" class="form-control" id="inputBirthplace" placeholder="Birthplace" required>
-                    </div>
+            </div>
+            <!--<div class="col-md-3">
+                <div class="mb-3">
+                    <label for="inputEnrollmentClassification" class="form-label required">Classified as:</label>
+                    <select id="inputEnrollmentClassification" name="inputEnrollmentClassification" class="form-select" required>
+                        <option value="new">New Student</option>
+                        <option value="old">Existing Student</option>
+                    </select>
                 </div>
-                <div class="col-md-6">
-                    <div class="mb-3">
-                        <label for="inputReligion" class="form-label required">Religion:</label>
-                        <input type="text" name="inputReligion" class="form-control" id="inputReligion" placeholder="Religion" required>
-                    </div>
+            </div>-->
+            <div class="col-md-2">
+                <div class="mb-3">
+                    <label for="inputSchoolYear" class="form-label required">School Year:</label>
+                    <select id="inputSchoolYear" name="inputSchoolYear" class="form-select" required>
+                        <option value="2024-2025">2024-2025</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="mb-3">
+                    <label for="inputTerm" class="form-label required">Term:</label>
+                    <select id="inputTerm" name="inputTerm" class="form-select" required>
+                        <option value="1stTerm">1st Term</option>
+                        <option value="2ndTerm">2nd Term</option>
+                    </select>
                 </div>
             </div>
         </div>
+    </div>
+    <div class="form-group border p-3" style="margin-bottom:10px;">
+        <p>
+            <label class="col-sm-3 col-md-12 control-label text-primary">
+                <b><i class="fa-solid fa-list"></i> Student's Information</b>
+            </label>
+        </p>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputFirstName" name="inputFirstName" class="form-label required">First Name:</label>
+                    <input type="text" class="form-control" name="inputFirstName" id="inputFirstName" placeholder="Given Name" required>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputMiddleName" class="form-label">Middle Name:</label>
+                    <input type="text" name="inputMiddleName" class="form-control" id="inputMiddleName" placeholder="Middle Name">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputLastName" class="form-label required">Last Name:</label>
+                    <input type="text" class="form-control" name="inputLastName" id="inputLastName" placeholder="Surname" required>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="mb-3">
+                    <label for="inputGender" class="form-label required">Gender:</label>
+                    <select id="inputGender" name="inputGender" class="form-select" required>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="mb-3">
+                    <label for="inputStatus" class="form-label required">Status:</label>
+                    <select id="inputStatus" name="inputStatus" class="form-select" required>
+                        <option>Single</option>
+                        <option>Married</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputCitizenship" class="form-label required">Citizenship:</label>
+                    <input type="text" name="inputCitizenship" class="form-control" id="inputCitizenship" required>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <label asp-for="Birthday" class="form-label required">Date of Birth:</label>
 
-
-        <div class="form-group border p-3" style="margin-bottom:10px;">
-            <p>
-                <label class="col-sm-3 col-md-12 control-label text-primary">
-                    <b><i class="fa-solid fa-list"></i> Address</b>
-                </label>
-            </p>
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="mb-3">
-                        <label for="inputStreet" class="form-label required">Street:</label>
-                        <input type="text" name="inputStreet" class="form-control" id="inputStreet" required>
-                    </div>
+                    <input type="date" name="inputBirthday" class="form-control date-input" asp-for="Birthday" required/>
                 </div>
-                <div class="col-md-3">
-                    <div class="mb-3">
-                        <label for="inputBarangay" class="form-label required">Barangay:</label>
-                        <input type="text" class="form-control" id="inputBarangay" required>
-                    </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="inputBirthplace" class="form-label required">Birthplace:</label>
+                    <input type="text" name="inputBirthplace" class="form-control" id="inputBirthplace" placeholder="Birthplace" required>
                 </div>
-                <div class="col-md-5">
-                    <div class="mb-3">
-                        <label for="inputCity" class="form-label required">City / Municipality:</label>
-                        <input type="text" name="inputStreet" class="form-control" id="inputCity" required>
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="mb-3">
-                        <label for="inputProvince" class="form-label required">Province:</label>
-                        <input type="text" name="inputProvince" class="form-control" id="inputProvince" required>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="mb-3">
-                        <label for="inputZipCode" class="form-label required">Zip Code:</label>
-                        <input type="text" name="inputZipCode" class="form-control" id="inputZipCode" placeholder="XXXX" required>
-                    </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label for="inputReligion" class="form-label required">Religion:</label>
+                    <input type="text" name="inputReligion" class="form-control" id="inputReligion" placeholder="Religion" required>
                 </div>
             </div>
         </div>
     </div>
 
-    <button type="button" class="btn btn-primary text-light" onclick="confirmSubmit()">Next Step</button>
+    <div class="form-group border p-3" style="margin-bottom:10px;">
+        <p>
+            <label class="col-sm-3 col-md-12 control-label text-primary">
+                <b><i class="fa-regular fa-envelope"></i> Contact Information</b>
+            </label>
+        </p>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputPhone" class="form-label required">Phone/Telephone:</label>
+                    <input type="number" name="inputPhone" class="form-control" id="inputPhone" required>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label for="inputEmail" class="form-label required">Email:</label>
+                    <input type="email" class="form-control" id="inputEmail" required>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group border p-3" style="margin-bottom:10px;">
+        <p>
+            <label class="col-sm-3 col-md-12 control-label text-primary">
+                <b><i class="fa-solid fa-location-dot"></i> Address</b>
+            </label>
+        </p>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <label for="inputStreet" class="form-label required">Street:</label>
+                    <input type="text" name="inputStreet" class="form-control" id="inputStreet" required>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <label for="inputBarangay" class="form-label required">Barangay:</label>
+                    <input type="text" class="form-control" id="inputBarangay" required>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="mb-3">
+                    <label for="inputCity" class="form-label required">City / Municipality:</label>
+                    <input type="text" name="inputStreet" class="form-control" id="inputCity" required>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="mb-3">
+                    <label for="inputProvince" class="form-label required">Province:</label>
+                    <input type="text" name="inputProvince" class="form-control" id="inputProvince" required>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <label for="inputZipCode" class="form-label required">Zip Code:</label>
+                    <input type="number" name="inputZipCode" class="form-control" id="inputZipCode" placeholder="XXXX" required>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary text-light" onclick="confirmSubmit()">Next Step</button>
 </form>
 
 <script>
