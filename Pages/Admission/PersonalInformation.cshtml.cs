@@ -46,9 +46,11 @@ public class PersonalInformationModel : PageModel
     [BindProperty] public string City { get; set; }
     [BindProperty] public string Province { get; set; }
     [BindProperty] public int ZipCode { get; set; }
+    [BindProperty] public int BranchID { get; set; }
 
     public void OnGet()
     {
+
     }
 
     public IActionResult OnPost()
@@ -84,6 +86,8 @@ public class PersonalInformationModel : PageModel
         City = Request.Form["inputCity"];
         Province = Request.Form["inputProvince"];
         ZipCode = Convert.ToInt32(Request.Form["inputZipCode"]);
+        
+        BranchID = (int)TempData["BranchID"];
 
         UserTypeID = UserType.Student.New;
 
@@ -95,12 +99,13 @@ public class PersonalInformationModel : PageModel
             if (userID == 0)
             {
                 InsertUser(con);
+                // update the UserID with the newly inserted record
+                userID = GetUserID(con);
+                InsertAddress(con, userID);
             }
             // check if there is no existing record
             if (isRegistrationExisting(con, userID) == false)
             {
-                // update the UserID with the newly inserted record
-                userID = GetUserID(con);
                 // insert the registration
                 InsertRegistration(con, userID);
             }
@@ -121,7 +126,7 @@ public class PersonalInformationModel : PageModel
     {
         // retrieve UserID
         const string query =
-            "SELECT UserID FROM `USER` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion AND Phone=@Phone AND Email=@Email AND Street=@Street AND Barangay=@Barangay AND City=@City AND Province=@Province AND ZipCode=@ZipCode";
+            "SELECT UserID FROM `USER` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion AND Phone=@Phone AND Email=@Email;";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
@@ -136,11 +141,11 @@ public class PersonalInformationModel : PageModel
             cmd.Parameters.AddWithValue("@Religion", Religion);
             cmd.Parameters.AddWithValue("@Phone", Phone);
             cmd.Parameters.AddWithValue("@Email", Email);
-            cmd.Parameters.AddWithValue("@Street", Street);
+            /*cmd.Parameters.AddWithValue("@Street", Street);
             cmd.Parameters.AddWithValue("@Barangay", Barangay);
             cmd.Parameters.AddWithValue("@City", City);
             cmd.Parameters.AddWithValue("@Province", Province);
-            cmd.Parameters.AddWithValue("@ZipCode", ZipCode);
+            cmd.Parameters.AddWithValue("@ZipCode", ZipCode);*/
 
             try
             {
@@ -178,8 +183,8 @@ public class PersonalInformationModel : PageModel
     {
         // Personal information insertion
         string query =
-            "INSERT INTO `USER` (UserTypeID, FirstName, MiddleName, LastName,  Gender, Status, Citizenship, Birthday, Birthplace, Religion, Phone, Email, Street, Barangay, City, Province, ZipCode) " +
-            "VALUES (@UserTypeID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion, @Phone, @Email, @Street, @Barangay, @City, @Province, @ZipCode)";
+            "INSERT INTO `USER` (UserTypeID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religion, Phone, Email) " +
+            "VALUES (@UserTypeID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion, @Phone, @Email);";
         
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
@@ -197,6 +202,34 @@ public class PersonalInformationModel : PageModel
             // Contact Information
             cmd.Parameters.AddWithValue("@Phone", Phone);
             cmd.Parameters.AddWithValue("@Email", Email);
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Enrollee inserted successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Enrollee insertion failed.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+    private void InsertAddress(MySqlConnection con, long userID)
+    {
+        // Personal information insertion
+        string query =
+            "INSERT INTO `ADDRESS` (UserID, Street, Barangay, City, Province, ZipCode) " +
+            "VALUES (@UserID, @Street, @Barangay, @City, @Province, @ZipCode);";
+        
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@UserID", userID);
             // Address
             cmd.Parameters.AddWithValue("@Street", Street);
             cmd.Parameters.AddWithValue("@Barangay", Barangay);
@@ -208,11 +241,11 @@ public class PersonalInformationModel : PageModel
                 int affectedRows = cmd.ExecuteNonQuery();
                 if (affectedRows > 0)
                 {
-                    Console.WriteLine("Enrollee inserted successfully.");
+                    Console.WriteLine("Address inserted successfully.");
                 }
                 else
                 {
-                    Console.WriteLine("Enrollee insertion failed.");
+                    Console.WriteLine("Address insertion failed.");
                 }
             }
             catch (Exception ex)
@@ -252,8 +285,8 @@ public class PersonalInformationModel : PageModel
     private void InsertRegistration(MySqlConnection con, long userID)
     {
         // course information insertion
-        string query = "INSERT INTO `REGISTRATION` (UserID, RegistrationDate, LevelID,  ProgramID, TermID, Year) " +
-                       "VALUES (@UserID, @RegistrationDate, @LevelID, @ProgramID, @TermID, @Year)";
+        string query = "INSERT INTO `REGISTRATION` (UserID, RegistrationDate, LevelID,  ProgramID, TermID, Year, BranchID) " +
+                       "VALUES (@UserID, @RegistrationDate, @LevelID, @ProgramID, @TermID, @Year, @BranchID)";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
@@ -264,6 +297,7 @@ public class PersonalInformationModel : PageModel
             cmd.Parameters.AddWithValue("@ProgramID", ProgramID);
             cmd.Parameters.AddWithValue("@TermID", TermID);
             cmd.Parameters.AddWithValue("@Year", SchoolYear);
+            cmd.Parameters.AddWithValue("@BranchID", BranchID);
 
             try
             {
