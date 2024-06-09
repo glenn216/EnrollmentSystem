@@ -143,7 +143,7 @@
             <div class="col-md-4">
                 <div class="mb-3">
                     <label for="inputPhone" class="form-label required">Phone/Telephone:</label>
-                    <input type="number" name="inputPhone" class="form-control" id="inputPhone" required>
+                    <input type="tel" name="inputPhone" class="form-control" id="inputPhone" required>
                 </div>
             </div>
             <div class="col-md-4">
@@ -198,8 +198,23 @@
 
 <script>
   function confirmSubmit() {
-    if (confirm("This action is irreversible. Make sure that the entered information are correct. Do you want to continue?")) {
-      document.getElementById("PersonalInformationForm").submit();
+    const form = document.getElementById("PersonalInformationForm");
+    const requiredFields = form.querySelectorAll("[required]");
+    
+    let isValid = true;
+    for (let i = 0; i < requiredFields.length; i++) {
+      if (requiredFields[i].value.trim() === "") {
+        isValid = false;
+        break;
+      }
+    }
+    
+    if (isValid) {
+      if (confirm("This action is irreversible. Make sure that the entered information are correct. Do you want to continue?")) {
+        form.submit();
+      }
+    } else {
+      alert("Please fill in all required fields.");
     }
   }
 </script>
