@@ -1,0 +1,41 @@
+@page
+@model EnrollmentSystem.Pages.ApplicantsModel
+
+@{
+    ViewData["Title"] = "Applicants";
+    Layout = "_AdminDashboardLayout";
+}
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <!--<th scope="col">ID</th>-->
+        <th scope="col">First name</th>
+        <th scope="col">Last name</th>
+        <th scope="col">User type</th>
+        <th scope="col">Verification status</th>
+        <th scope="col">Email</th>
+        <th scope="col"></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var applicantItem in Model.Applicants)
+    {
+        <tr>
+            <!--<td scope="row">@applicantItem.UserID</td>-->
+            <td>@applicantItem.FirstName</td>
+            <td>@applicantItem.LastName</td>
+            <td>@applicantItem.userType</td>
+            <td>@applicantItem.verificationStatus</td>
+            <td>@applicantItem.Email</td>
+            <td>
+                <form method="post">
+                    <input type="hidden" name="SelectedAccountID" value="@applicantItem.UserID"/>
+                    <button type="submit" class="btn btn-success" asp-page-handler="Verify">Verify</button>
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
