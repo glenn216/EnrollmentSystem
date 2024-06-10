@@ -20,10 +20,10 @@ public class UsersModel : PageModel
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = @"SELECT `USER`.UserID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName, Email " +
-            "FROM `USER` " +
-            "LEFT JOIN ACCOUNT ON ACCOUNT.UserID = `USER`.UserID " +
-            "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `USER`.UserTypeID;";
+            string query = @"SELECT `ADMINISTRATOR`.AdminID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName " +
+            "FROM `ADMINISTRATOR` " +
+            "LEFT JOIN ACCOUNT ON ACCOUNT.AdminID = `ADMINISTRATOR`.AdminID " +
+            "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `ADMINISTRATOR`.UserTypeID;";
 
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
@@ -60,6 +60,13 @@ public class UsersModel : PageModel
                 }
             }
         }
+    }
+    public IActionResult OnPostLogout()
+    {
+        TempData["AuthenticationStatus"] = "false";
+        TempData.Remove("Name");
+        TempData.Keep();
+        return RedirectToPage("Login");
     }
 
     public async Task<IActionResult> OnPostEditAsync(int id)
