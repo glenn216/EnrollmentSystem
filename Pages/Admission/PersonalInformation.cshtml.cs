@@ -48,10 +48,6 @@ public class PersonalInformationModel : PageModel
         Student.Birthplace = Request.Form["inputBirthplace"];
         Student.Religion = Request.Form["inputReligion"];
 
-        //Contact Information
-        Student.Phone = Convert.ToInt64(Request.Form["inputPhone"]);
-        Student.Email = Request.Form["inputEmail"];
-
         //   - Address
         Address.Street = Request.Form["inputStreet"];
         Address.Barangay = Request.Form["inputBarangay"];
@@ -131,7 +127,7 @@ public class PersonalInformationModel : PageModel
     {
         // retrieve StudentID
         const string query =
-            "SELECT StudentID FROM `STUDENT` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion AND Phone=@Phone AND Email=@Email;";
+            "SELECT StudentID FROM `STUDENT` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion;";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
@@ -144,9 +140,6 @@ public class PersonalInformationModel : PageModel
             cmd.Parameters.AddWithValue("@Birthday", Student.Birthday);
             cmd.Parameters.AddWithValue("@Birthplace", Student.Birthplace);
             cmd.Parameters.AddWithValue("@Religion", Student.Religion);
-            cmd.Parameters.AddWithValue("@Phone", Student.Phone);
-            cmd.Parameters.AddWithValue("@Email", Student.Email);
-
             try
             {
                 object result = cmd.ExecuteScalar();
@@ -211,8 +204,8 @@ public class PersonalInformationModel : PageModel
     {
         // Personal information insertion
         string query =
-            "INSERT INTO `STUDENT` (AddressID, GuardianID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religion, Phone, Email) " +
-            "VALUES (@AddressID, @GuardianID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion, @Phone, @Email);";
+            "INSERT INTO `STUDENT` (AddressID, GuardianID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religionl) " +
+            "VALUES (@AddressID, @GuardianID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion);";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
@@ -228,10 +221,6 @@ public class PersonalInformationModel : PageModel
             cmd.Parameters.AddWithValue("@Birthday", Student.Birthday);
             cmd.Parameters.AddWithValue("@Birthplace", Student.Birthplace);
             cmd.Parameters.AddWithValue("@Religion", Student.Religion);
-            // Contact Information
-            cmd.Parameters.AddWithValue("@Phone", Student.Phone);
-            cmd.Parameters.AddWithValue("@Email", Student.Email);
-
             try
             {
                 int affectedRows = cmd.ExecuteNonQuery();

@@ -12,6 +12,4 @@ public class Student
     public string Birthday { get; set; }
     public string Birthplace { get; set; }
     public string Religion { get; set; }
-    public long Phone { get; set; }
-    public string Email { get; set; }
 }
