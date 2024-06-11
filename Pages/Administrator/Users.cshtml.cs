@@ -12,6 +12,7 @@ public class UsersModel : PageModel
     public string Type { get; set; }
     public string Username { get; set; }
     public string FirstName { get; set; }
+    public string MiddleName { get; set; }
     public string LastName { get; set; }
     public string Email { get; set; }
     [BindProperty] public int SelectedAccountID { get; set; }
@@ -20,11 +21,17 @@ public class UsersModel : PageModel
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
-            string query = @"SELECT `ADMINISTRATOR`.AdminID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, LastName " +
-            "FROM `ADMINISTRATOR` " +
-            "LEFT JOIN ACCOUNT ON ACCOUNT.AdminID = `ADMINISTRATOR`.AdminID " +
-            "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `ADMINISTRATOR`.UserTypeID;";
-
+            string query =
+                @"SELECT `ADMINISTRATOR`.AdminID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, MiddleName, LastName, Email " +
+                "FROM `ADMINISTRATOR` " +
+                "LEFT JOIN ACCOUNT ON ACCOUNT.AdminID = `ADMINISTRATOR`.AdminID " +
+                "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `ADMINISTRATOR`.UserTypeID " +
+                "UNION " +
+                "SELECT `GUARDIAN`.GuardianID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, MiddleName, LastName, Email " +
+                "FROM `GUARDIAN` " +
+                "LEFT JOIN ACCOUNT ON ACCOUNT.GuardianID = `GUARDIAN`.GuardianID " +
+                "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `GUARDIAN`.UserTypeID;";
+            
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
                 try
@@ -39,9 +46,10 @@ public class UsersModel : PageModel
                                 UsersModel accountItem = new UsersModel
                                 {
                                     AccountID = Convert.ToInt32(reader["AccountID"].ToString()),
-                                    UserID = Convert.ToInt32(reader["UserID"].ToString()),
                                     Username = reader["Username"].ToString(),
+                                    Type = reader["Type"].ToString(),
                                     FirstName = reader["FirstName"].ToString(),
+                                    MiddleName = reader["MiddleName"].ToString(),
                                     LastName = reader["LastName"].ToString(),
                                     Email = reader["Email"].ToString(),
                                 };
