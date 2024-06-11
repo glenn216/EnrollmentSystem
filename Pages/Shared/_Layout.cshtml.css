@@ -1,6 +1,65 @@
 ﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+main {
+  flex-grow: 1;
+}
+
+footer {
+  flex-shrink: 0;
+}
+
+.footer {
+  background-color: #222f5b;
+  bottom: 0;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.footer h5 {
+  margin-bottom: 1rem;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.footer .img-fluid {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.footer .text-light a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer .text-light a:hover {
+  color: #d1d1d1;
+}
+
+@media (max-width: 576px) {
+  .footer .text-center {
+    text-align: center !important;
+    margin-top: 1rem;
+  }
+  .footer .text-md-end {
+    text-align: center !important;
+  }
+}
 
 .navbar-expand-sm {
   flex-flow: row nowrap;
@@ -9,7 +68,6 @@ for details on configuring this project to bundle and minify static web assets. 
 
 .nav-item {
   margin-right: 15px;
-  
 }
 
 .bg-blue {
@@ -50,6 +108,7 @@ a {
 .border-top {
   border-top: 1px solid #e5e5e5;
 }
+
 .border-bottom {
   border-bottom: 1px solid #e5e5e5;
 }
@@ -61,21 +120,6 @@ a {
 button.accept-policy {
   font-size: 1rem;
   line-height: inherit;
-}
-
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
-}
-
-.text {
-  font-size: 25px;
-  text-align:left;
-  font-family:Georgia, 'Times New Roman', Times, serif;
-  font-style: bold;
 }
 
 .navbar-toggler-icon {
@@ -98,7 +142,7 @@ button.accept-policy {
 
 .navbar-collapse a {
   color: #ffffff;
-  background-color: #222f5b
+  background-color: #222f5b;
 }
 
 .dropdown-menu {
