@@ -1,6 +1,6 @@
 namespace EnrollmentSystem;
 
-public class Student
+public struct Student
 {
     public long StudentID { get; set; }
     public string FirstName { get; set; }
@@ -12,4 +12,9 @@ public class Student
     public string Birthday { get; set; }
     public string Birthplace { get; set; }
     public string Religion { get; set; }
+    public struct Classification
+    {
+        public const int Old = 1;
+        public const int New = 2;
+    }
 }
