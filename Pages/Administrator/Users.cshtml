@@ -5,14 +5,44 @@
     ViewData["Title"] = "Dashboard";
     Layout = "_AdminDashboardLayout";
 }
+<form class="form-horizontal">
+    <div class="form-group p-3" style="margin-bottom:10px;">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-primary" type="button">Search</button>
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">Sort
+                        <span class="caret"></span></button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <form method="post">
+                                <button type="submit" class="btn btn-link mb-1 ms-auto" asp-page-handler="alphabetical">A-Z</button>
+                            </form>
+                        </li>
+                        <li>
+                            <form method="post">
+                                <button type="submit" class="btn btn-link mb-1 ms-auto" asp-page-handler="reverse">Z-A</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
 
 <table class="table table-bordered">
     <thead>
     <tr>
         <!--<th scope="col">ID</th>-->
         <th scope="col">Username</th>
-        <th scope="col">First name</th>
-        <th scope="col">Last name</th>
+        <th scope="col">User type</th>
+        <th scope="col">Name</th>
         <th scope="col">Email</th>
         <th scope="col"></th>
     </tr>
@@ -23,14 +53,32 @@
         <tr>
             <!--<td scope="row">@accountItem.AccountID</td>-->
             <td>@accountItem.Username</td>
-            <td>@accountItem.FirstName</td>
-            <td>@accountItem.LastName</td>
+            <td>@accountItem.Type</td>
+            <td>
+                @{
+                    if (@accountItem.MiddleName != "")
+                    {
+                        <text>@accountItem.LastName, @accountItem.FirstName @accountItem.MiddleName[0].</text>
+                    }
+                    else
+                    {
+                        <text>@accountItem.LastName, @accountItem.FirstName</text>
+                    }
+                }
+            </td>
             <td>@accountItem.Email</td>
             <td>
                 <form method="post">
                     <input type="hidden" name="SelectedAccountID" value="@accountItem.AccountID"/>
-                    <button type="submit" class="btn btn-warning" asp-page-handler="Edit">Edit</button>
-                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+                    <button type="submit" class="btn btn-success" asp-page-handler="View">
+                        <i class="fa-solid fa-eye"></i> View
+                    </button>
+                    <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
+                        <i class="fa-solid fa-pencil"></i> Edit
+                    </button>
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
                 </form>
             </td>
         </tr>
