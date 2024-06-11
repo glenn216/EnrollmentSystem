@@ -81,10 +81,10 @@ public class UsersModel : PageModel
 
     {
         // Edit account logic here
-
-        return RedirectToPage("Edit", new { id });
+        TempData["AccountID"] = Convert.ToInt32(Request.Form["SelectedAccountID"]);
+        TempData.Keep();
+        return RedirectToPage("ViewStudentInformation");
     }
-
     public IActionResult OnPostDelete()
     {
         string query = "DELETE FROM ACCOUNT WHERE AccountID = @AccountID;";

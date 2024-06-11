@@ -70,8 +70,15 @@
             <td>
                 <form method="post">
                     <input type="hidden" name="SelectedAccountID" value="@accountItem.AccountID"/>
-                    <button type="submit" class="btn btn-warning" asp-page-handler="Edit">Edit</button>
-                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+                    <button type="submit" class="btn btn-success" asp-page-handler="View">
+                        <i class="fa-solid fa-eye"></i> View
+                    </button>
+                    <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
+                        <i class="fa-solid fa-pencil"></i> Edit
+                    </button>
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
                 </form>
             </td>
         </tr>
