@@ -20,9 +20,9 @@ public class PersonalInformationModel : PageModel
 
     public string RegistrationDate { get; set; }
 
-    Student Student = new Student();
-    Address Address = new Address();
-    Guardian Guardian = new Guardian();
+    Student Student;
+    Address Address;
+    Guardian Guardian;
 
     public void OnGet()
     {
@@ -106,16 +106,21 @@ public class PersonalInformationModel : PageModel
             }
 
             // check if there is no existing record
-            if (isRegistrationExisting(con, Student.StudentID) == false)
+            if (Student.StudentID != -1)
             {
-                // insert the registration
-                InsertRegistration(con, Student.StudentID);
+                if (isRegistrationExisting(con, Student.StudentID) == false)
+                {
+                    // insert the registration
+                    InsertRegistration(con, Student.StudentID);
+                }
             }
             else
             {
                 // if insertion of the registration failed
                 Console.WriteLine("Enrollment failed.");
+                return null;
             }
+           
         }
 
         /* i-change lang ni kung ready na ang next page */
@@ -204,14 +209,15 @@ public class PersonalInformationModel : PageModel
     {
         // Personal information insertion
         string query =
-            "INSERT INTO `STUDENT` (AddressID, GuardianID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religionl) " +
-            "VALUES (@AddressID, @GuardianID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion);";
+            "INSERT INTO `STUDENT` (AddressID, GuardianID, UserTypeID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religion) " +
+            "VALUES (@AddressID, @GuardianID, @UserTypeID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion);";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
             // Student Information
             cmd.Parameters.AddWithValue("@AddressID", addressID);
             cmd.Parameters.AddWithValue("@GuardianID", guardianID);
+            cmd.Parameters.AddWithValue("@UserTypeID", UserType.Student);
             cmd.Parameters.AddWithValue("@FirstName", Student.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", Student.MiddleName);
             cmd.Parameters.AddWithValue("@LastName", Student.LastName);
@@ -383,13 +389,14 @@ public class PersonalInformationModel : PageModel
     private void InsertRegistration(MySqlConnection con, long studentID)
     {
         // course information insertion
-        string query = "INSERT INTO `REGISTRATION` (StudentID, RegistrationDate, LevelID, Year) " +
-                       "VALUES (@StudentID, @RegistrationDate, @LevelID, @Year)";
+        string query = "INSERT INTO `REGISTRATION` (StudentID, ClassificationID, RegistrationDate, LevelID, Year) " +
+                       "VALUES (@StudentID, @ClassificationID, @RegistrationDate, @LevelID, @Year)";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
             // Student Information
             cmd.Parameters.AddWithValue("@StudentID", studentID);
+            cmd.Parameters.AddWithValue("@ClassificationID", Student.Classification.New);
             cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
             cmd.Parameters.AddWithValue("@LevelID", LevelID);
             cmd.Parameters.AddWithValue("@Year", SchoolYear);
