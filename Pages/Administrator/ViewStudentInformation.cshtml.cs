@@ -1,0 +1,242 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using MySql.Data.MySqlClient;
+
+namespace EnrollmentSystem.Pages;
+
+public class ViewStudentInformationModel : PageModel
+{
+    [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
+    public string GuardianBirthday { get; set; }
+
+    [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
+    public string Birthday { get; set; }
+    
+    public long StudentID { get; set; }
+    [BindProperty] public string FirstName { get; set; }
+    [BindProperty] public string MiddleName { get; set; }
+    [BindProperty] public string LastName { get; set; }
+    [BindProperty] public string Gender { get; set; }
+    [BindProperty] public string Status { get; set; }
+    [BindProperty] public string Citizenship { get; set; }
+    [BindProperty] public string Birthplace { get; set; }
+    [BindProperty] public string Religion { get; set; }
+    
+    
+    
+    
+    // Guardian's Information
+    public string GuardianFirstName { get; set; }
+    public string GuardianMiddleName { get; set; }
+    public string GuardianLastName { get; set; }
+    public string GuardianRelationship { get; set; }
+    public string GuardianReligion { get; set; }
+    //Guardian's Contact Information
+    public long GuardianPhone { get; set; }
+    public string GuardianEmail { get; set; }
+    
+    
+    
+    
+    // Address
+    public int AddressID { get; set; }
+    public string Street { get; set; }
+    public string Barangay { get; set; }
+    public string City { get; set; }
+    public string Province { get; set; }
+    public int ZipCode { get; set; }
+    
+    [BindProperty] public string YearLevel { get; set; }
+    [BindProperty] public string SchoolYear{ get; set; }
+    
+    public List<ViewStudentInformationModel> StudentInformation = new List<ViewStudentInformationModel>();
+    public List<ViewStudentInformationModel> GuardianInformation = new List<ViewStudentInformationModel>();
+    public List<ViewStudentInformationModel> AddressInformation = new List<ViewStudentInformationModel>();
+    Student Student;
+    _Registration registration;
+    public void OnGet()
+    {
+        Student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+        registration.YearLevel = TempData["YearLevel"].ToString();
+        registration.SchoolYear = TempData["SchoolYear"].ToString();
+        YearLevel = registration.YearLevel;
+        SchoolYear = registration.SchoolYear;
+       // registration. TempData["GradeLevel"]
+        Console.WriteLine(Student.StudentID);
+        TempData.Remove("StudentID");
+        TempData.Remove("YearLevel");
+        TempData.Remove("SchoolYear");
+       InitializeStudentInformation();
+       InitializeGuardianInformation();
+       InitializeAddressInformation();
+    }
+
+    public void InitializeStudentInformation()
+    {
+        const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";
+
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                try
+                {
+                    con.Open();
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewStudentInformationModel studentInformationItem = new ViewStudentInformationModel
+                                {
+                                    StudentID = Convert.ToInt32(reader["StudentID"].ToString()),
+                                    FirstName = reader["FirstName"].ToString(),
+                                    MiddleName = reader["MiddleName"].ToString(),
+                                    LastName = reader["LastName"].ToString(),
+                                    Gender = reader["Gender"].ToString(),
+                                    Status = reader["Status"].ToString(),
+                                    Citizenship = reader["Citizenship"].ToString(),
+                                    Birthday = ((DateTime)reader["Birthday"]).ToString("yyyy-MM-dd"),
+                                    Birthplace = reader["Birthplace"].ToString(),
+                                    Religion = reader["Religion"].ToString(),
+                                };
+                                StudentInformation.Add(studentInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+    }
+    
+    public void InitializeGuardianInformation()
+    {
+        const string query = "SELECT GUARDIAN.FirstName, GUARDIAN.MiddleName, GUARDIAN.LastName, GUARDIAN.Relationship, GUARDIAN.Birthday, GUARDIAN.Religion, GUARDIAN.Phone, GUARDIAN.Email FROM GUARDIAN RIGHT JOIN STUDENT ON STUDENT.GuardianID = GUARDIAN.GuardianID WHERE StudentID = @StudentID;";
+
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                try
+                {
+                    con.Open();
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewStudentInformationModel guardianInformationItem = new ViewStudentInformationModel
+                                {
+                                    GuardianFirstName = reader["FirstName"].ToString(),
+                                    GuardianMiddleName = reader["MiddleName"].ToString(),
+                                    GuardianLastName = reader["LastName"].ToString(),
+                                    GuardianRelationship = reader["Relationship"].ToString(),
+                                    GuardianReligion = reader["Religion"].ToString(),
+                                    GuardianBirthday = ((DateTime)reader["Birthday"]).ToString("yyyy-MM-dd"),
+                                    GuardianPhone = Convert.ToInt64(reader["Phone"].ToString()),
+                                    GuardianEmail = reader["Email"].ToString(),
+                                };
+                                GuardianInformation.Add(guardianInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+    }
+    public void InitializeAddressInformation()
+    {
+        const string query = "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS RIGHT JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";
+
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                try
+                {
+                    con.Open();
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewStudentInformationModel addressInformationItem = new ViewStudentInformationModel
+                                {
+                                    Street = reader["Street"].ToString(),
+                                    Barangay = reader["Barangay"].ToString(),
+                                    City = reader["City"].ToString(),
+                                    Province = reader["Province"].ToString(),
+                                    ZipCode = Convert.ToInt32(reader["ZipCode"].ToString()),
+                                };
+                                AddressInformation.Add(addressInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+    }
+    
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+
+    public long GetRegistrationID()
+    {
+        const string query =
+            "SELECT LEVEL.Level FROM LEVEL RIGHT JOIN REGISTRATION ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND Level = @Level AND Year = @Year;";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                cmd.Parameters.AddWithValue("@Level", registration.YearLevel);
+                cmd.Parameters.AddWithValue("@Year", registration.SchoolYear);
+
+                object result = cmd.ExecuteScalar();
+
+                if (result != null)
+                {
+                    Console.WriteLine("Registration already exists.");
+                    return Convert.ToInt64(result);
+                }
+                else
+                {
+                    return 0; // or any other value to indicate no existing registration
+                }
+            }
+        }
+    }
+}

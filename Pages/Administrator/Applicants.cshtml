@@ -10,11 +10,10 @@
     <thead>
     <tr>
         <!--<th scope="col">ID</th>-->
-        <th scope="col">First name</th>
-        <th scope="col">Last name</th>
+        <th scope="col">Grade level</th>
+        <th scope="col">Name</th>
         <th scope="col">User type</th>
         <th scope="col">Verification status</th>
-        <th scope="col">Email</th>
         <th scope="col"></th>
     </tr>
     </thead>
@@ -22,17 +21,36 @@
     @foreach (var applicantItem in Model.Applicants)
     {
         <tr>
-            <!--<td scope="row">@applicantItem.UserID</td>-->
-            <td>@applicantItem.FirstName</td>
-            <td>@applicantItem.LastName</td>
+            <!--<td scope="row">@applicantItem.StudentID</td>-->
+            <td>@applicantItem.Level</td>
+            <td>
+                @{
+                    if (@applicantItem.MiddleName != "")
+                    {
+                        <text>@applicantItem.LastName, @applicantItem.FirstName @applicantItem.MiddleName[0].</text>
+                    }
+                    else
+                    {
+                        <text>@applicantItem.LastName, @applicantItem.FirstName</text>
+                    }
+                }
+            </td>
             <td>@applicantItem.userType</td>
             <td>@applicantItem.verificationStatus</td>
-            <td>@applicantItem.Email</td>
             <td>
                 <form method="post">
-                    <input type="hidden" name="SelectedAccountID" value="@applicantItem.UserID"/>
-                    <button type="submit" class="btn btn-success" asp-page-handler="Verify">Verify</button>
-                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">Delete</button>
+                    <input type="hidden" name="studentID" value="@applicantItem.StudentID"/>
+                    <input type="hidden" name="yearLevel" value="@applicantItem.Level"/>
+                    <input type="hidden" name="schoolYear" value="@applicantItem.Year"/>
+                    <button type="submit" class="btn btn-success" asp-page-handler="View">
+                        <i class="fa-solid fa-eye"></i> View
+                    </button>
+                    <button type="submit" class="btn btn-primary" asp-page-handler="Verify">
+                        <i class="fa-solid fa-circle-check"></i> Verify
+                    </button>
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
                 </form>
             </td>
         </tr>
