@@ -1,8 +1,7 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-html, body {
+﻿html, body {
   height: 100%;
   margin: 0;
+  padding: 0;
 }
 
 body {
@@ -17,10 +16,6 @@ main {
 
 footer {
   flex-shrink: 0;
-}
-
-.containerhome{
-  margin: 0;
 }
 
 .footer {
@@ -95,7 +90,6 @@ a {
   color: #fff;
   background-color: #1b6ec2;
   border-color: #ffffff;
-  border-radius: 10px;
 }
 
 .navbar-nav .nav-item {
@@ -169,18 +163,3 @@ button.accept-policy {
   background-color: #222f5b;
   color: #fff; 
 }
-
-.image-spacing{
-
-  display:flex;
-  margin-top: 0%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.align-left {
-    display: flex;
-    float: left;
-    margin: 0;
-  }
-  
