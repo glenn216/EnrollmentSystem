@@ -57,8 +57,7 @@ public class ApplicantsModel : PageModel
                                     userType = reader.GetString("Type"),
                                     Classification = reader.GetString("Classification"),
                                     Year = reader.GetString("Year"),
-                                    isVerified = Convert.ToBoolean(reader["isVerified"].ToString()),
-                                    verificationStatus = isVerified ? "Verified" : "Unverified",
+                                    isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
                                 };
                                 Applicants.Add(applicantItem);
                             }

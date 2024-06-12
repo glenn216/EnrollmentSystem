@@ -38,7 +38,18 @@
                     }
                 </td>
                 <td>@applicantItem.userType</td>
-                <td>@applicantItem.verificationStatus</td>
+                <td>
+                    @{
+                        if (@applicantItem.isVerified == true)
+                        {
+                            <text>Enrolled</text>
+                        }
+                        else
+                        {
+                            <text>Unverified</text>
+                        }
+                    }
+                </td>
                 <td>
                     <form method="post">
                         <input type="hidden" name="studentID" value="@applicantItem.StudentID"/>
