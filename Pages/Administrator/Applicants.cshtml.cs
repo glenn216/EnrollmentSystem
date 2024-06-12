@@ -82,6 +82,6 @@ public class ApplicantsModel : PageModel
         TempData["YearLevel"] = Request.Form["yearLevel"].ToString();
         TempData["SchoolYear"] = Request.Form["schoolYear"].ToString();
         TempData.Keep();
-        return RedirectToPage("ViewStudentInformation");
+        return RedirectToPage("ViewApplicantInformation");
     }
 }
