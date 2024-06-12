@@ -3,7 +3,6 @@ for details on configuring this project to bundle and minify static web assets. 
 html, body {
   height: 100%;
   margin: 0;
-  padding: 0;
 }
 
 body {
@@ -96,6 +95,7 @@ a {
   color: #fff;
   background-color: #1b6ec2;
   border-color: #ffffff;
+  border-radius: 10px;
 }
 
 .navbar-nav .nav-item {
