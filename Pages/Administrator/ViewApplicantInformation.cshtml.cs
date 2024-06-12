@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 namespace EnrollmentSystem.Pages;
 
-public class ViewStudentInformationModel : PageModel
+public class ViewApplicantInformationModel : PageModel
 {
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
     public string GuardianBirthday { get; set; }
@@ -50,26 +50,35 @@ public class ViewStudentInformationModel : PageModel
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear{ get; set; }
     
-    public List<ViewStudentInformationModel> StudentInformation = new List<ViewStudentInformationModel>();
-    public List<ViewStudentInformationModel> GuardianInformation = new List<ViewStudentInformationModel>();
-    public List<ViewStudentInformationModel> AddressInformation = new List<ViewStudentInformationModel>();
+    public List<ViewApplicantInformationModel> StudentInformation = new List<ViewApplicantInformationModel>();
+    public List<ViewApplicantInformationModel> GuardianInformation = new List<ViewApplicantInformationModel>();
+    public List<ViewApplicantInformationModel> AddressInformation = new List<ViewApplicantInformationModel>();
     Student Student;
     _Registration registration;
-    public void OnGet()
+    public IActionResult OnGet()
     {
-        Student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
-        registration.YearLevel = TempData["YearLevel"].ToString();
-        registration.SchoolYear = TempData["SchoolYear"].ToString();
-        YearLevel = registration.YearLevel;
-        SchoolYear = registration.SchoolYear;
-       // registration. TempData["GradeLevel"]
-        Console.WriteLine(Student.StudentID);
-        TempData.Remove("StudentID");
-        TempData.Remove("YearLevel");
-        TempData.Remove("SchoolYear");
-       InitializeStudentInformation();
-       InitializeGuardianInformation();
-       InitializeAddressInformation();
+        if (TempData.ContainsKey("StudentID"))
+        {
+            Student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            registration.YearLevel = TempData["YearLevel"].ToString();
+            registration.SchoolYear = TempData["SchoolYear"].ToString();
+            YearLevel = registration.YearLevel;
+            SchoolYear = registration.SchoolYear;
+            // registration. TempData["GradeLevel"]
+            Console.WriteLine(Student.StudentID);
+            TempData.Remove("StudentID");
+            TempData.Remove("YearLevel");
+            TempData.Remove("SchoolYear");
+            InitializeStudentInformation();
+            InitializeGuardianInformation();
+            InitializeAddressInformation();
+        }
+        else
+        {
+            return RedirectToPage("./Applicants");
+        }
+
+        return null;
     }
 
     public void InitializeStudentInformation()
@@ -90,7 +99,7 @@ public class ViewStudentInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewStudentInformationModel studentInformationItem = new ViewStudentInformationModel
+                                ViewApplicantInformationModel applicantInformationItem = new ViewApplicantInformationModel
                                 {
                                     StudentID = Convert.ToInt32(reader["StudentID"].ToString()),
                                     FirstName = reader["FirstName"].ToString(),
@@ -103,7 +112,7 @@ public class ViewStudentInformationModel : PageModel
                                     Birthplace = reader["Birthplace"].ToString(),
                                     Religion = reader["Religion"].ToString(),
                                 };
-                                StudentInformation.Add(studentInformationItem);
+                                StudentInformation.Add(applicantInformationItem);
                             }
                         }
                         else
@@ -138,7 +147,7 @@ public class ViewStudentInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewStudentInformationModel guardianInformationItem = new ViewStudentInformationModel
+                                ViewApplicantInformationModel guardianInformationItem = new ViewApplicantInformationModel
                                 {
                                     GuardianFirstName = reader["FirstName"].ToString(),
                                     GuardianMiddleName = reader["MiddleName"].ToString(),
@@ -183,7 +192,7 @@ public class ViewStudentInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewStudentInformationModel addressInformationItem = new ViewStudentInformationModel
+                                ViewApplicantInformationModel addressInformationItem = new ViewApplicantInformationModel
                                 {
                                     Street = reader["Street"].ToString(),
                                     Barangay = reader["Barangay"].ToString(),
