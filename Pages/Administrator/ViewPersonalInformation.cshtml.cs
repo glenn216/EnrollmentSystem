@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 namespace EnrollmentSystem.Pages;
 
-public class ViewApplicantInformationModel : PageModel
+public class ViewPersonalInformationModel : PageModel
 {
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
     public string GuardianBirthday { get; set; }
@@ -50,9 +50,9 @@ public class ViewApplicantInformationModel : PageModel
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear{ get; set; }
     
-    public List<ViewApplicantInformationModel> StudentInformation = new List<ViewApplicantInformationModel>();
-    public List<ViewApplicantInformationModel> GuardianInformation = new List<ViewApplicantInformationModel>();
-    public List<ViewApplicantInformationModel> AddressInformation = new List<ViewApplicantInformationModel>();
+    public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
+    public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
+    public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
     Student Student;
     _Registration registration;
     public IActionResult OnGet()
@@ -99,7 +99,7 @@ public class ViewApplicantInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewApplicantInformationModel applicantInformationItem = new ViewApplicantInformationModel
+                                ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
                                 {
                                     StudentID = Convert.ToInt32(reader["StudentID"].ToString()),
                                     FirstName = reader["FirstName"].ToString(),
@@ -112,7 +112,7 @@ public class ViewApplicantInformationModel : PageModel
                                     Birthplace = reader["Birthplace"].ToString(),
                                     Religion = reader["Religion"].ToString(),
                                 };
-                                StudentInformation.Add(applicantInformationItem);
+                                StudentInformation.Add(personalInformationItem);
                             }
                         }
                         else
@@ -147,7 +147,7 @@ public class ViewApplicantInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewApplicantInformationModel guardianInformationItem = new ViewApplicantInformationModel
+                                ViewPersonalInformationModel guardianInformationItem = new ViewPersonalInformationModel
                                 {
                                     GuardianFirstName = reader["FirstName"].ToString(),
                                     GuardianMiddleName = reader["MiddleName"].ToString(),
@@ -192,7 +192,7 @@ public class ViewApplicantInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewApplicantInformationModel addressInformationItem = new ViewApplicantInformationModel
+                                ViewPersonalInformationModel addressInformationItem = new ViewPersonalInformationModel
                                 {
                                     Street = reader["Street"].ToString(),
                                     Barangay = reader["Barangay"].ToString(),
