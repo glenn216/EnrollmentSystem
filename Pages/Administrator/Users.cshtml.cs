@@ -77,7 +77,7 @@ public class UsersModel : PageModel
         return RedirectToPage("Login");
     }
 
-    public async Task<IActionResult> OnPostEditAsync(int id)
+    public async Task<IActionResult> OnPostEditAsync()
 
     {
         // Edit account logic here
