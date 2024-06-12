@@ -82,7 +82,7 @@ public class ApplicantsModel : PageModel
         TempData["YearLevel"] = Request.Form["yearLevel"].ToString();
         TempData["SchoolYear"] = Request.Form["schoolYear"].ToString();
         TempData.Keep();
-        return RedirectToPage("ViewApplicantInformation");
+        return RedirectToPage("ViewPersonalInformation");
     }
     public async Task<IActionResult> OnPostVerifyAsync()
 
