@@ -7,7 +7,12 @@ namespace EnrollmentSystem.Pages;
 
 public class EnrolledStudentsModel : PageModel
 {
-    public List<EnrolledStudentsModel> StudentsList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> FirstGradersList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> SecondGradersList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> ThirdGradersList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> FourthGradersList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> FifthGradersList = new List<EnrolledStudentsModel>();
+    public List<EnrolledStudentsModel> SixthGradersList = new List<EnrolledStudentsModel>();
     public int StudentID { get; set; }
     public string FirstName { get; set; }
     public string MiddleName { get; set; }
@@ -23,67 +28,103 @@ public class EnrolledStudentsModel : PageModel
 
     private Student Student;
     private _Registration registration;
+
     public void OnGet()
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             // list unverified registrations
-            string query = "SELECT `STUDENT`.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.isVerified, REGISTRATION.Year, LEVEL.Level, CLASSIFICATION.Classification " +
+            string query = "SELECT STUDENT.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, LEVEL.Level, CLASSIFICATION.Classification " +
                            "FROM STUDENT " +
                            "INNER JOIN REGISTRATION ON STUDENT.StudentID = REGISTRATION.StudentID " +
                            "INNER JOIN LEVEL ON LEVEL.LevelID = REGISTRATION.LevelID " +
                            "INNER JOIN CLASSIFICATION ON REGISTRATION.ClassificationID = CLASSIFICATION.ClassificationID " +
                            "INNER JOIN USERTYPE ON STUDENT.UserTypeID = USERTYPE.UserTypeID " +
-                           "WHERE REGISTRATION.isVerified = 'true';";
-
-            using (MySqlCommand cmd = new MySqlCommand(query, con))
+                           "WHERE REGISTRATION.isVerified = 'true' ";
+            for (int i = 1; i <= 6; i++)
             {
-                try
+                string new_query = query + $"AND REGISTRATION.LevelID = {i}";
+                using (MySqlCommand cmd = new MySqlCommand(new_query, con))
                 {
-                    con.Open();
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.HasRows)
+                        if (con.State == ConnectionState.Closed)
                         {
-                            while (reader.Read())
-                            {
-                                EnrolledStudentsModel studentItem = new EnrolledStudentsModel
-                                {
-                                    StudentID = reader.GetInt32("StudentID"),
-                                    FirstName = reader.GetString("FirstName"),
-                                    MiddleName = reader.GetString("MiddleName"),
-                                    LastName = reader.GetString("LastName"),
-                                    Level = reader.GetString("Level"),
-                                    userType = reader.GetString("Type"),
-                                    Classification = reader.GetString("Classification"),
-                                    Year = reader.GetString("Year"),
-                                    isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
-                                };
-                                StudentsList.Add(studentItem);
-                            }
+                            Console.WriteLine("The connection is already open.");
+                            con.Open();
                         }
-                        else
-                        {
-                            isApplicantsEmpty = true;
-                            Console.WriteLine("No rows found.");
-                        }
+                        ExecuteQuery(cmd, i);
                     }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                 }
             }
         }
     }
+
+    private void ExecuteQuery(MySqlCommand cmd, int gradeLevel)
+    {
+        using (MySqlDataReader reader = cmd.ExecuteReader())
+        {
+            if (reader.HasRows)
+            {
+                while (reader.Read())
+                {
+                    EnrolledStudentsModel studentItem = new EnrolledStudentsModel
+                    {
+                        StudentID = reader.GetInt32("StudentID"),
+                        FirstName = reader.GetString("FirstName"),
+                        MiddleName = reader.GetString("MiddleName"),
+                        LastName = reader.GetString("LastName"),
+                        Level = reader.GetString("Level"),
+                        userType = reader.GetString("Type"),
+                        Classification = reader.GetString("Classification"),
+                        Year = reader.GetString("Year"),
+                        isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
+                    };
+                    switch (gradeLevel)
+                    {
+                        case 1:
+                            FirstGradersList.Add(studentItem);
+                            break;
+                        case 2:
+                            SecondGradersList.Add(studentItem);
+                            break;
+                        case 3:
+                            ThirdGradersList.Add(studentItem);
+                            break;
+                        case 4:
+                            FourthGradersList.Add(studentItem);
+                            break;
+                        case 5:
+                            FifthGradersList.Add(studentItem);
+                            break;
+                        case 6:
+                            SixthGradersList.Add(studentItem);
+                            break;
+                    }
+                }
+            }
+            else
+            {
+                isApplicantsEmpty = true;
+                Console.WriteLine("No rows found.");
+            }
+        }
+    }
+
+
     public async Task<IActionResult> OnPostViewAsync()
     {
         TempData["StudentID"] = Request.Form["studentID"].ToString();
         TempData["YearLevel"] = Request.Form["yearLevel"].ToString();
         TempData["SchoolYear"] = Request.Form["schoolYear"].ToString();
         TempData.Keep();
-        return RedirectToPage("ViewApplicantInformation");
+        return RedirectToPage("ViewPersonalInformation");
     }
+
     public async Task<IActionResult> OnPostVerifyAsync()
 
     {
@@ -120,8 +161,10 @@ public class EnrolledStudentsModel : PageModel
                 }
             }
         }
+
         return RedirectToPage("./Applicants");
     }
+
     public int GetRegistrationID(long studentID, string yearLevel, string schoolYear)
     {
         const string query =
@@ -152,6 +195,7 @@ public class EnrolledStudentsModel : PageModel
             }
         }
     }
+
     public async Task<IActionResult> OnPostRejectAsync()
     {
         string query = "DELETE FROM REGISTRATION WHERE RegistrationID = @RegistrationID;";
@@ -183,6 +227,7 @@ public class EnrolledStudentsModel : PageModel
                 }
             }
         }
+
         return RedirectToPage("./Applicants");
     }
 }

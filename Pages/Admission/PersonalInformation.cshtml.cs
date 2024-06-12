@@ -363,7 +363,7 @@ public class PersonalInformationModel : PageModel
     {
         // check if there is an existing registration record with the same values
         const string query =
-            "SELECT COUNT(*) FROM `REGISTRATION` WHERE StudentID = @StudentID AND RegistrationDate = @RegistrationDate AND LevelID = @LevelID AND Year = @Year";
+            "SELECT COUNT(*) FROM `REGISTRATION` WHERE StudentID = @StudentID AND RegistrationDate = @RegistrationDate AND Year = @Year";
 
         using (MySqlCommand cmd = new MySqlCommand(query, con))
         {
