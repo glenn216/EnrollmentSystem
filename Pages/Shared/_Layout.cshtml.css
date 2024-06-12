@@ -20,6 +20,10 @@ footer {
   flex-shrink: 0;
 }
 
+.containerhome{
+  margin: 0;
+}
+
 .footer {
   background-color: #222f5b;
   bottom: 0;
@@ -165,3 +169,18 @@ button.accept-policy {
   background-color: #222f5b;
   color: #fff; 
 }
+
+.image-spacing{
+
+  display:flex;
+  margin-top: 0%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+    display: flex;
+    float: left;
+    margin: 0;
+  }
+  
