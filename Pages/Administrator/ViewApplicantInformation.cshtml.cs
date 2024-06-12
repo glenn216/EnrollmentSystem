@@ -216,36 +216,4 @@ public class ViewApplicantInformationModel : PageModel
             }
         }
     }
-    
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <returns></returns>
-
-    public long GetRegistrationID()
-    {
-        const string query =
-            "SELECT LEVEL.Level FROM LEVEL RIGHT JOIN REGISTRATION ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND Level = @Level AND Year = @Year;";
-        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
-        {
-            using (MySqlCommand cmd = new MySqlCommand(query, con))
-            {
-                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
-                cmd.Parameters.AddWithValue("@Level", registration.YearLevel);
-                cmd.Parameters.AddWithValue("@Year", registration.SchoolYear);
-
-                object result = cmd.ExecuteScalar();
-
-                if (result != null)
-                {
-                    Console.WriteLine("Registration already exists.");
-                    return Convert.ToInt64(result);
-                }
-                else
-                {
-                    return 0; // or any other value to indicate no existing registration
-                }
-            }
-        }
-    }
 }
