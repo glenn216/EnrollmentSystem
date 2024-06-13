@@ -54,6 +54,7 @@ public class ModifyStudentInformationModel : PageModel
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
     Student Student;
+    Guardian Guardian;
     _Registration registration;
     public IActionResult OnGet()
     {
@@ -64,6 +65,7 @@ public class ModifyStudentInformationModel : PageModel
             registration.SchoolYear = TempData["SchoolYear"].ToString();
             YearLevel = registration.YearLevel;
             SchoolYear = registration.SchoolYear;
+            
             // registration. TempData["GradeLevel"]
             Console.WriteLine(Student.StudentID);
             TempData.Remove("StudentID");
@@ -72,15 +74,37 @@ public class ModifyStudentInformationModel : PageModel
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
+            
+            
+            // Guardian's Information
+            Guardian.FirstName = GuardianInformation.FirstOrDefault()?.GuardianFirstName;
+            Guardian.MiddleName = GuardianInformation.FirstOrDefault()?.GuardianMiddleName;
+            Guardian.LastName = GuardianInformation.FirstOrDefault()?.GuardianLastName;
+            Guardian.Relationship = GuardianInformation.FirstOrDefault()?.GuardianRelationship;
+            Guardian.Birthday = GuardianInformation.FirstOrDefault()?.GuardianBirthday;
+            Guardian.Religion = GuardianInformation.FirstOrDefault()?.GuardianReligion;
+            //Guardian's Contact Information
+            Guardian.Phone = Convert.ToInt64(GuardianInformation.FirstOrDefault()?.GuardianPhone);
+            Guardian.Email = GuardianInformation.FirstOrDefault()?.GuardianEmail;
+            using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+            {
+                con.Open();
+                Guardian.GuardianID = new Retrieve().GuardianID(con, Guardian);
+            }
         }
         else
         {
-            return RedirectToPage("./Applicants");
+            return RedirectToPage("./EnrolledStudents");
         }
 
         return null;
     }
 
+    public async Task<IActionResult> OnPostSaveGuardianInformationAsync()
+    {
+       Console.WriteLine($"TO-DO: update query for GuardianID: {Guardian.GuardianID}");
+        return null;
+    }
     public void InitializeStudentInformation()
     {
         const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";
