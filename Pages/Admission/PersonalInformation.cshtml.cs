@@ -69,13 +69,13 @@ public class PersonalInformationModel : PageModel
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             con.Open();
-            Student.StudentID = GetStudentID(con);
+            Student.StudentID = new Retrieve().StudentID(con, Student);
             Console.WriteLine($"Student ID: {Student.StudentID}");
 
-            Guardian.GuardianID = GetGuardianID(con);
+            Guardian.GuardianID = new Retrieve().GuardianID(con, Guardian);
             Console.WriteLine($"Guardian ID: {Guardian.GuardianID}");
 
-            int addressID = GetAddressID(con);
+            int addressID = new Retrieve().AddressID(con, Address);
             Console.WriteLine($"Address ID: {addressID}");
 
             // check if the guardian's personal information does not yet exist
@@ -83,7 +83,7 @@ public class PersonalInformationModel : PageModel
             {
                 Console.WriteLine("Inserting guardian information.");
                 InsertGuardian(con);
-                Guardian.GuardianID = GetGuardianID(con);
+                Guardian.GuardianID = new Retrieve().GuardianID(con, Guardian);
                 Console.WriteLine($"Current Guardian ID: {Guardian.GuardianID}");
             }
 
@@ -92,7 +92,7 @@ public class PersonalInformationModel : PageModel
             {
                 Console.WriteLine("Inserting address information.");
                 InsertAddress(con);
-                addressID = GetAddressID(con);
+                addressID = new Retrieve().AddressID(con, Address);
                 Console.WriteLine($"Current Address ID: {addressID}");
             }
 
@@ -101,7 +101,7 @@ public class PersonalInformationModel : PageModel
             {
                 Console.WriteLine("Inserting student information.");
                 InsertStudent(con, addressID, Guardian.GuardianID);
-                Student.StudentID = GetStudentID(con);
+                Student.StudentID = new Retrieve().StudentID(con, Student);
                 Console.WriteLine($"Current Student ID: {Student.StudentID}");
             }
 
@@ -126,84 +126,7 @@ public class PersonalInformationModel : PageModel
         /* i-change lang ni kung ready na ang next page */
         return RedirectToPage("Success");
     }
-
-
-    private long GetStudentID(MySqlConnection con)
-    {
-        // retrieve StudentID
-        const string query =
-            "SELECT StudentID FROM `STUDENT` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
-        {
-            cmd.Parameters.AddWithValue("@FirstName", Student.FirstName);
-            cmd.Parameters.AddWithValue("@MiddleName", Student.MiddleName);
-            cmd.Parameters.AddWithValue("@LastName", Student.LastName);
-            cmd.Parameters.AddWithValue("@Gender", Student.Gender);
-            cmd.Parameters.AddWithValue("@Status", Student.Status);
-            cmd.Parameters.AddWithValue("@Citizenship", Student.Citizenship);
-            cmd.Parameters.AddWithValue("@Birthday", Student.Birthday);
-            cmd.Parameters.AddWithValue("@Birthplace", Student.Birthplace);
-            cmd.Parameters.AddWithValue("@Religion", Student.Religion);
-            try
-            {
-                object result = cmd.ExecuteScalar();
-                if (result != null)
-                {
-                    return Convert.ToInt64(result);
-                }
-                else
-                {
-                    Console.WriteLine("The student's information does not exist.");
-                    return -1;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                return 0;
-            }
-        }
-    }
-
-    private int GetGuardianID(MySqlConnection con)
-    {
-        // retrieve UserID
-        const string query =
-            "SELECT GuardianID FROM `GUARDIAN` WHERE FirstName=@GuardianFirstName AND MiddleName=@GuardianMiddleName AND LastName=@GuardianLastName AND Relationship=@GuardianRelationship AND Birthday=@GuardianBirthday AND Religion=@GuardianReligion AND Phone=@GuardianPhone AND Email=@GuardianEmail;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
-        {
-            cmd.Parameters.AddWithValue("@GuardianFirstName", Guardian.FirstName);
-            cmd.Parameters.AddWithValue("@GuardianMiddleName", Guardian.MiddleName);
-            cmd.Parameters.AddWithValue("@GuardianLastName", Guardian.LastName);
-            cmd.Parameters.AddWithValue("@GuardianRelationship", Guardian.Relationship);
-            cmd.Parameters.AddWithValue("@GuardianBirthday", Guardian.Birthday);
-            cmd.Parameters.AddWithValue("@GuardianReligion", Guardian.Religion);
-            cmd.Parameters.AddWithValue("@GuardianPhone", Guardian.Phone);
-            cmd.Parameters.AddWithValue("@GuardianEmail", Guardian.Email);
-
-            try
-            {
-                object result = cmd.ExecuteScalar();
-                if (result != null)
-                {
-                    return Convert.ToInt32(result);
-                }
-                else
-                {
-                    Console.WriteLine("The guardian's personal information does not exist.");
-                    return -1;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                return 0;
-            }
-        }
-    }
-
+    
     //TO-DO
     private long InsertStudent(MySqlConnection con, int addressID, int guardianID)
     {
@@ -233,7 +156,7 @@ public class PersonalInformationModel : PageModel
                 if (affectedRows > 0)
                 {
                     Console.WriteLine("Student inserted successfully.");
-                    return GetStudentID(con);
+                    return new Retrieve().StudentID(con, Student);
                 }
                 else
                 {
@@ -289,41 +212,6 @@ public class PersonalInformationModel : PageModel
             }
         }
     }
-
-    private int GetAddressID(MySqlConnection con)
-    {
-        // retrieve AddressID
-        const string query =
-            "SELECT AddressID FROM `ADDRESS` WHERE Street=@Street AND Barangay=@Barangay AND City=@City AND Province=@Province AND ZipCode=@ZipCode;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
-        {
-            cmd.Parameters.AddWithValue("@Street", Address.Street);
-            cmd.Parameters.AddWithValue("@Barangay", Address.Barangay);
-            cmd.Parameters.AddWithValue("@City", Address.City);
-            cmd.Parameters.AddWithValue("@Province", Address.Province);
-            cmd.Parameters.AddWithValue("@ZipCode", Address.ZipCode);
-            try
-            {
-                object result = cmd.ExecuteScalar();
-                if (result != null)
-                {
-                    return Convert.ToInt32(result);
-                }
-                else
-                {
-                    Console.WriteLine("The user's address information does not exist.");
-                    return -1;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-                return 0;
-            }
-        }
-    }
-
     private void InsertAddress(MySqlConnection con)
     {
         // Personal information insertion
