@@ -6,11 +6,7 @@ public class Retrieve
 {
     public long StudentID(MySqlConnection con, Student student)
     {
-        // retrieve StudentID
-        const string query =
-            "SELECT StudentID FROM `STUDENT` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.STUDENT_ID, con))
         {
             cmd.Parameters.AddWithValue("@FirstName", student.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", student.MiddleName);
@@ -43,11 +39,7 @@ public class Retrieve
     }
     public int GuardianID(MySqlConnection con, Guardian guardian)
     {
-        // retrieve UserID
-        const string query =
-            "SELECT GuardianID FROM `GUARDIAN` WHERE FirstName=@GuardianFirstName AND MiddleName=@GuardianMiddleName AND LastName=@GuardianLastName AND Relationship=@GuardianRelationship AND Birthday=@GuardianBirthday AND Religion=@GuardianReligion AND Phone=@GuardianPhone AND Email=@GuardianEmail;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.GUARDIAN_ID, con))
         {
             cmd.Parameters.AddWithValue("@GuardianFirstName", guardian.FirstName);
             cmd.Parameters.AddWithValue("@GuardianMiddleName", guardian.MiddleName);
@@ -64,7 +56,7 @@ public class Retrieve
                 if (result != null)
                 {
                     Console.WriteLine("The GuardianID is " + result);
-                    return Convert.ToInt32(result);
+                    return Convert.ToInt32(result.ToString());
                 }
                 else
                 {
@@ -82,11 +74,7 @@ public class Retrieve
 
     public int AddressID(MySqlConnection con, Address address)
     {
-        // retrieve AddressID
-        const string query =
-            "SELECT AddressID FROM `ADDRESS` WHERE Street=@Street AND Barangay=@Barangay AND City=@City AND Province=@Province AND ZipCode=@ZipCode;";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.ADDRESS_ID, con))
         {
             cmd.Parameters.AddWithValue("@Street", address.Street);
             cmd.Parameters.AddWithValue("@Barangay", address.Barangay);
@@ -115,10 +103,7 @@ public class Retrieve
     }
     public int RegistrationID(MySqlConnection con, long studentID, string yearLevel, string schoolYear)
     {
-        const string query =
-            "SELECT REGISTRATION.RegistrationID FROM REGISTRATION INNER JOIN LEVEL ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND LEVEL.Level = @Level AND REGISTRATION.Year = @Year;";
-
-            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.REGISTRATION_ID, con))
             {
                 cmd.Parameters.AddWithValue("@StudentID", studentID);
                 cmd.Parameters.AddWithValue("@Level", yearLevel);

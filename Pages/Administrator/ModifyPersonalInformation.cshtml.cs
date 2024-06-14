@@ -53,43 +53,44 @@ public class ModifyStudentInformationModel : PageModel
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
-    Student Student;
-    Guardian Guardian;
+    Student student;
+    Guardian guardian;
     _Registration registration;
     public IActionResult OnGet()
     {
         if (TempData.ContainsKey("StudentID"))
         {
-            Student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
             registration.YearLevel = TempData["YearLevel"].ToString();
             registration.SchoolYear = TempData["SchoolYear"].ToString();
+            TempData.Keep();
             YearLevel = registration.YearLevel;
             SchoolYear = registration.SchoolYear;
             
             // registration. TempData["GradeLevel"]
-            Console.WriteLine(Student.StudentID);
-            TempData.Remove("StudentID");
-            TempData.Remove("YearLevel");
-            TempData.Remove("SchoolYear");
+           // TempData.Remove("StudentID");
+            //TempData.Remove("YearLevel");
+            //TempData.Remove("SchoolYear");
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
             
             
             // Guardian's Information
-            Guardian.FirstName = GuardianInformation.FirstOrDefault()?.GuardianFirstName;
-            Guardian.MiddleName = GuardianInformation.FirstOrDefault()?.GuardianMiddleName;
-            Guardian.LastName = GuardianInformation.FirstOrDefault()?.GuardianLastName;
-            Guardian.Relationship = GuardianInformation.FirstOrDefault()?.GuardianRelationship;
-            Guardian.Birthday = GuardianInformation.FirstOrDefault()?.GuardianBirthday;
-            Guardian.Religion = GuardianInformation.FirstOrDefault()?.GuardianReligion;
+            guardian.FirstName = GuardianInformation.FirstOrDefault()?.GuardianFirstName;
+            guardian.MiddleName = GuardianInformation.FirstOrDefault()?.GuardianMiddleName;
+            guardian.LastName = GuardianInformation.FirstOrDefault()?.GuardianLastName;
+            guardian.Relationship = GuardianInformation.FirstOrDefault()?.GuardianRelationship;
+            guardian.Birthday = GuardianInformation.FirstOrDefault()?.GuardianBirthday;
+            guardian.Religion = GuardianInformation.FirstOrDefault()?.GuardianReligion;
             //Guardian's Contact Information
-            Guardian.Phone = Convert.ToInt64(GuardianInformation.FirstOrDefault()?.GuardianPhone);
-            Guardian.Email = GuardianInformation.FirstOrDefault()?.GuardianEmail;
+            guardian.Phone = Convert.ToInt64(GuardianInformation.FirstOrDefault()?.GuardianPhone);
+            guardian.Email = GuardianInformation.FirstOrDefault()?.GuardianEmail;
             using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
             {
                 con.Open();
-                Guardian.GuardianID = new Retrieve().GuardianID(con, Guardian);
+                TempData["GuardianID"] = new Retrieve().GuardianID(con, guardian);
+                TempData.Keep();
             }
         }
         else
@@ -100,10 +101,62 @@ public class ModifyStudentInformationModel : PageModel
         return null;
     }
 
+    /// <summary>
+    /// Identifies if the guardian exists in more than one (1) record,
+    /// and if it does, then create a new guardian entry on the database.
+    /// Otherwise, update the existing record.
+    /// </summary>
+    /// <returns></returns>
     public async Task<IActionResult> OnPostSaveGuardianInformationAsync()
     {
-       Console.WriteLine($"TO-DO: update query for GuardianID: {Guardian.GuardianID}");
-        return null;
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            con.Open();
+            int oldGuardianID = Convert.ToInt32(TempData["GuardianID"].ToString());
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            int count = new Count().GuardianID(con, oldGuardianID);
+            Console.WriteLine($"There are {count} number of rows.");
+            
+            // Guardian's Information
+            guardian.FirstName = Request.Form["inputGuardianFirstName"];
+            guardian.MiddleName = Request.Form["inputGuardianMiddleName"];
+            guardian.LastName = Request.Form["inputGuardianLastName"];
+            guardian.Relationship = Request.Form["inputGuardianRelationship"];
+            guardian.Birthday = Request.Form["inputGuardianBirthday"];
+            guardian.Religion = Request.Form["inputGuardianReligion"];
+            //Guardian's Contact Information
+            guardian.Phone = Convert.ToInt64(Request.Form["inputGuardianPhone"]);
+            guardian.Email = Request.Form["inputGuardianEmail"];
+            
+            int NewGuardianID;
+            Console.WriteLine("FCK NIGGAH: " + new Retrieve().GuardianID(con, guardian));
+            if (new Retrieve().GuardianID(con, guardian) == -1)
+            {
+                // check if the guardian's personal information does not yet exist
+                Console.WriteLine("Inserting new guardian information");
+                new Insert().Guardian(con, guardian);
+            }
+
+            /* TODO: Fix the code */
+            if (count <= 1)
+            {
+                Console.WriteLine($"No new guardian is inserted, ID:  {oldGuardianID}");
+                Console.WriteLine(
+                    $"UPDATE STUDENT SET GuardianID = {oldGuardianID} WHERE StudentID = {student.StudentID};");
+                new Update().ExistingGuardian(con, guardian, student.StudentID, oldGuardianID);
+                Console.WriteLine("Updating student information (if)");
+            }
+            else
+            {
+                NewGuardianID = new Retrieve().GuardianID(con, guardian);
+                Console.WriteLine($"A new guardian is inserted, ID:  {NewGuardianID}");
+                Console.WriteLine(
+                    $"UPDATE STUDENT SET GuardianID = {NewGuardianID} WHERE StudentID = {student.StudentID} AND GuardianID = {oldGuardianID};");
+                new Update().Guardian(con, guardian, student.StudentID, oldGuardianID, NewGuardianID);
+                Console.WriteLine("Updating student information (else)");
+            }
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
     }
     public void InitializeStudentInformation()
     {
@@ -113,7 +166,7 @@ public class ModifyStudentInformationModel : PageModel
         {
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
-                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                cmd.Parameters.AddWithValue("@StudentID", student.StudentID);
                 try
                 {
                     con.Open();
@@ -161,7 +214,7 @@ public class ModifyStudentInformationModel : PageModel
         {
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
-                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                cmd.Parameters.AddWithValue("@StudentID", student.StudentID);
                 try
                 {
                     con.Open();
@@ -206,7 +259,7 @@ public class ModifyStudentInformationModel : PageModel
         {
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
-                cmd.Parameters.AddWithValue("@StudentID", Student.StudentID);
+                cmd.Parameters.AddWithValue("@StudentID", student.StudentID);
                 try
                 {
                     con.Open();
