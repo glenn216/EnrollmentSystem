@@ -1,0 +1,66 @@
+namespace EnrollmentSystem;
+
+public struct Query
+{
+    public struct Insert
+    {
+        public const string ADDRESS =
+            "INSERT INTO `ADDRESS` (Street, Barangay, City, Province, ZipCode) " +
+            "VALUES (@Street, @Barangay, @City, @Province, @ZipCode);";
+        
+        public const string GUARDIAN =
+            "INSERT INTO `GUARDIAN` (UserTypeID, FirstName, MiddleName, LastName, Relationship, Birthday, Religion, Phone, Email) " +
+            "VALUES (@UserTypeID, @FirstName, @MiddleName, @LastName, @Relationship, @Birthday, @Religion, @Phone, @Email);";
+        
+        public const string STUDENT =
+            "INSERT INTO `STUDENT` (AddressID, GuardianID, UserTypeID, FirstName, MiddleName, LastName, Gender, Status, Citizenship, Birthday, Birthplace, Religion) " +
+            "VALUES (@AddressID, @GuardianID, @UserTypeID, @FirstName, @MiddleName, @LastName, @Gender, @Status, @Citizenship, @Birthday, @Birthplace, @Religion);";
+    }
+
+    public struct Retrieve
+    {
+        // retrieve StudentID
+        public const string STUDENT_ID =
+            "SELECT StudentID FROM `STUDENT` WHERE FirstName=@FirstName AND MiddleName=@MiddleName AND LastName=@LastName AND Gender=@Gender AND Status=@Status AND Citizenship=@Citizenship AND Birthday=@Birthday AND Birthplace=@Birthplace AND Religion=@Religion;";
+        
+        // retrieve GuardianID
+        public const string GUARDIAN_ID =
+            "SELECT GuardianID FROM `GUARDIAN` WHERE FirstName=@GuardianFirstName AND MiddleName=@GuardianMiddleName AND LastName=@GuardianLastName AND Relationship=@GuardianRelationship AND Birthday=@GuardianBirthday AND Religion=@GuardianReligion AND Phone=@GuardianPhone AND Email=@GuardianEmail;";
+        
+        // retrieve AddressID
+        public const string ADDRESS_ID =
+            "SELECT AddressID FROM `ADDRESS` WHERE Street=@Street AND Barangay=@Barangay AND City=@City AND Province=@Province AND ZipCode=@ZipCode;";
+        
+        // retrieve RegistrationID
+        public const string REGISTRATION_ID =
+            "SELECT REGISTRATION.RegistrationID FROM REGISTRATION INNER JOIN LEVEL ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND LEVEL.Level = @Level AND REGISTRATION.Year = @Year;";
+
+    }
+
+    public struct Count
+    {
+        public const string GUARDIAN_ID = "SELECT COUNT(*) FROM STUDENT WHERE GuardianID = @GuardianID;";
+    }
+
+    public struct Update
+    {
+        public const string GUARDIAN = "UPDATE STUDENT " +
+                                       "SET " +
+                                       "GuardianID = @NewGuardianID " +
+                                       "WHERE " +
+                                       "StudentID = @StudentID;";
+        public const string EXISTING_GUARDIAN = "UPDATE GUARDIAN " +
+                                       "SET " +
+                                       "FirstName = @FirstName, " +
+                                       "MiddleName = @MiddleName, " +
+                                       "LastName = @LastName, " +
+                                       "Relationship = @Relationship, " +
+                                       "Birthday = @Birthday, " +
+                                       "Religion = @Religion, " +
+                                       "Phone = @Phone, " +
+                                       "Email = @Email " +
+                                       "WHERE " +
+                                       "GuardianID = @GuardianID;";
+    }
+    
+}
