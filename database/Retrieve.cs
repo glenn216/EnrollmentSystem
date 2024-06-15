@@ -71,6 +71,33 @@ public class Retrieve
             }
         }
     }
+    
+    public int GuardianID(MySqlConnection con, long StudentID)
+    {
+        using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.GUARDIAN_ID_FROM_STUDENT, con))
+        {
+            cmd.Parameters.AddWithValue("@StudentID", StudentID);
+            try
+            {
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    Console.WriteLine("The GuardianID is " + result);
+                    return Convert.ToInt32(result.ToString());
+                }
+                else
+                {
+                    Console.WriteLine("The guardian's personal information does not exist.");
+                    return -1;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
+    }
 
     public int AddressID(MySqlConnection con, Address address)
     {
@@ -81,6 +108,31 @@ public class Retrieve
             cmd.Parameters.AddWithValue("@City", address.City);
             cmd.Parameters.AddWithValue("@Province", address.Province);
             cmd.Parameters.AddWithValue("@ZipCode", address.ZipCode);
+            try
+            {
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    return Convert.ToInt32(result);
+                }
+                else
+                {
+                    Console.WriteLine("The user's address information does not exist.");
+                    return -1;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
+    }
+    public int AddressID(MySqlConnection con, long StudentID)
+    {
+        using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.ADDRESS_ID_FROM_STUDENT, con))
+        {
+            cmd.Parameters.AddWithValue("@StudentID", StudentID);
             try
             {
                 object result = cmd.ExecuteScalar();
