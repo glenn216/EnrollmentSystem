@@ -35,6 +35,11 @@ public struct Query
         public const string REGISTRATION_ID =
             "SELECT REGISTRATION.RegistrationID FROM REGISTRATION INNER JOIN LEVEL ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND LEVEL.Level = @Level AND REGISTRATION.Year = @Year;";
 
+        public const string GUARDIAN_ID_FROM_STUDENT = 
+            "SELECT GuardianID FROM STUDENT WHERE StudentID = @StudentID";
+        public const string ADDRESS_ID_FROM_STUDENT = 
+            "SELECT AddressID FROM STUDENT WHERE StudentID = @StudentID";
+
     }
 
     public struct Count
@@ -68,6 +73,20 @@ public struct Query
                                        "Year = @SchoolYear " +
                                        "WHERE " +
                                        "RegistrationID = @RegistrationID;";
+        
+        public const string STUDENT =  "UPDATE STUDENT " +
+                                       "SET " +
+                                       "FirstName = @FirstName, " +
+                                       "MiddleName = @MiddleName, " +
+                                       "LastName = @LastName, " +
+                                       "Gender = @Gender, " +
+                                       "Status = @Status, " +
+                                       "Citizenship = @Citizenship, " +
+                                       "Birthday = @Birthday, " +
+                                       "Birthplace = @Birthplace, " +
+                                       "Religion = @Religion " +
+                                       "WHERE " +
+                                       "StudentID = @StudentID;";
     }
     
 }

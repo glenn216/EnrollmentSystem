@@ -77,7 +77,43 @@ public class Update
         }
     }
 
-
+    public void Student(MySqlConnection con, Student student)
+    {
+        // Student Information
+        using (MySqlCommand cmd = new MySqlCommand(Query.Update.STUDENT, con))
+        {
+            // Student Information
+            cmd.Parameters.AddWithValue("@StudentID", student.StudentID);
+            cmd.Parameters.AddWithValue("@FirstName", student.FirstName);
+            cmd.Parameters.AddWithValue("@MiddleName", student.MiddleName);
+            cmd.Parameters.AddWithValue("@LastName", student.LastName);
+            cmd.Parameters.AddWithValue("@Gender", student.Gender);
+            cmd.Parameters.AddWithValue("@Status", student.Status);
+            cmd.Parameters.AddWithValue("@Citizenship", student.Citizenship);
+            cmd.Parameters.AddWithValue("@Birthday", student.Birthday);
+            cmd.Parameters.AddWithValue("@Birthplace", student.Birthplace);
+            cmd.Parameters.AddWithValue("@Religion", student.Religion);
+           // try
+            //{
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Student information updated successfully.");
+                    //return new Retrieve().StudentID(con, student);
+                }
+                else
+                {
+                    Console.WriteLine("Student information update failed.");
+                    // return 0;
+                }
+           /* }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                // return 0;
+            }*/
+        }
+    }
     public void GradeLevelAndSchoolYear(MySqlConnection con, _Registration registration)
     {
         Console.WriteLine("Year level: " + registration.YearLevel);

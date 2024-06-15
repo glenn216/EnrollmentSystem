@@ -213,6 +213,35 @@ public class ModifyStudentInformationModel : PageModel
         }
         return RedirectToPage("./ModifyPersonalInformation");
     }
+    
+    
+    
+    public async Task<IActionResult> OnPostSaveStudentInformationAsync()
+    {
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            con.Open();
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            
+            student.FirstName = Request.Form["inputFirstName"];
+            student.MiddleName = Request.Form["inputMiddleName"];
+            student.LastName = Request.Form["inputLastName"];
+            student.Gender = Request.Form["inputGender"];
+            student.Status = Request.Form["inputStatus"];
+            student.Citizenship = Request.Form["inputCitizenship"];
+            student.Birthday = Request.Form["inputBirthday"];
+            student.Birthplace = Request.Form["inputBirthplace"];
+            student.Religion = Request.Form["inputReligion"];
+            
+            new Update().Student(con, student);
+           
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
+    }
+    
+    
+    
+    
     public void InitializeStudentInformation()
     {
         const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";
