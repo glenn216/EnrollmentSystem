@@ -13,7 +13,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-blue border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-blue">
         <div class="container-fluid">
             <a asp-area="" asp-page="/Index">
                 <img src="~/res/images/RAVENCLAW ELEMENTARY SCHOOL.png" height="100" alt="RavenClaw Elementary School">
@@ -43,6 +43,18 @@
                     <li class="nav-item">
                         <a class="nav-link text-light " href="#">About Us</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-light dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Login</a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item text-dark border-bottom" asp-area="" asp-page="/Administrator/GuardianPortal">Guardian</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="dropdown-item text-dark border-top" asp-area="" asp-page="/Administrator/Login">Admin</a>
+                            </li>
+                           </li>
+                        </ul>
+                    </li>
                     <li class="nav-item">
                         <button class="btn btn-primary nav-link text-light" type="button" onclick="document.location='/Admission/Registration'">Enroll Now</button>
                     </li>
@@ -51,15 +63,22 @@
         </div>
     </nav>
 </header>
-<main class="flex-grow-1 pb-3">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12 mb-2">
+ @if (ViewBag.ExemptFromLayout == true)
+    {
+        <main class="flex-grow-1 pb-3">
         @RenderBody()
-      </div>
-    </div>
-  </div>
-</main>
+          </main>
+    }
+    else
+    {
+        <main class="flex-grow-1 pb-3">
+          <div class="container">
+              <div class="col-lg-12 mb-2">
+                @RenderBody()
+              </div>
+            </div>
+        </main>
+    }
 <footer class="footer bg-blue box-shadow mt-auto">
     <div class="container-fluid">
         <div class="row text-light py-4">

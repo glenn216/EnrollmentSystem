@@ -29,3 +29,30 @@ html {
 body {
     margin-bottom:0;
 }
+
+.homepage {
+    background-color: #7799c0;
+    background-image: url(../res/images/Homepage.jpg);
+    background-size:cover;
+    background-blend-mode: multiply;
+    padding-top: 200px;
+    padding-bottom: 200px;
+}
+
+.homecontainer {
+    max-width: auto;
+    margin-left:auto ;
+    margin-right:auto; 
+    padding-left: 50px;
+    padding-right: 1rem;
+
+}
+
+.homepagetext{
+
+    font-family:Georgia;
+    font-size: 50px;
+    color: white;
+    line-height: 50px;
+    text-align: left;
+}
