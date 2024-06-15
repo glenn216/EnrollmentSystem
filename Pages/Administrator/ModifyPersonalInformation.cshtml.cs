@@ -102,9 +102,10 @@ public class ModifyStudentInformationModel : PageModel
     }
 
     /// <summary>
-    /// Identifies if the guardian exists in more than one (1) record,
-    /// and if it does, then create a new guardian entry on the database.
-    /// Otherwise, update the existing record.
+    /// Identify whether an existing guardian information record exists.
+    /// If one exists, then reuse the existing record. Otherwise, use the
+    /// current record. However, if the guardian exists in more than one (1)
+    /// record, create a new guardian entry in the database. 
     /// </summary>
     /// <returns></returns>
     public async Task<IActionResult> OnPostSaveGuardianInformationAsync()
@@ -128,32 +129,36 @@ public class ModifyStudentInformationModel : PageModel
             guardian.Phone = Convert.ToInt64(Request.Form["inputGuardianPhone"]);
             guardian.Email = Request.Form["inputGuardianEmail"];
             
-            int NewGuardianID;
-            Console.WriteLine("FCK NIGGAH: " + new Retrieve().GuardianID(con, guardian));
-            if (new Retrieve().GuardianID(con, guardian) == -1)
+            int NewGuardianID = new Retrieve().GuardianID(con, guardian);
+            
+            if (count == 1)
             {
-                // check if the guardian's personal information does not yet exist
-                Console.WriteLine("Inserting new guardian information");
+                if (NewGuardianID  == -1)
+                {
+                    Console.WriteLine($"No new guardian is inserted, ID:  {oldGuardianID}");
+                    Console.WriteLine(
+                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID } WHERE StudentID = {student.StudentID};");
+                    new Update().ExistingGuardian(con, guardian, oldGuardianID);
+                    Console.WriteLine("Updating student information (if)");
+                }
+                else
+                {
+                    Console.WriteLine($"An existing guardian is used, ID:  {NewGuardianID}");
+                    Console.WriteLine(
+                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID } WHERE StudentID = {student.StudentID} AND GuardianID = {oldGuardianID};");
+                    new Update().Guardian(con, guardian, student.StudentID, NewGuardianID);
+                }
+            }
+            else if (count>1)
+            {
+                Console.WriteLine("The guardian count is " + count);
                 new Insert().Guardian(con, guardian);
-            }
-
-            /* TODO: Fix the code */
-            if (count <= 1)
-            {
-                Console.WriteLine($"No new guardian is inserted, ID:  {oldGuardianID}");
-                Console.WriteLine(
-                    $"UPDATE STUDENT SET GuardianID = {oldGuardianID} WHERE StudentID = {student.StudentID};");
-                new Update().ExistingGuardian(con, guardian, student.StudentID, oldGuardianID);
-                Console.WriteLine("Updating student information (if)");
-            }
-            else
-            {
                 NewGuardianID = new Retrieve().GuardianID(con, guardian);
                 Console.WriteLine($"A new guardian is inserted, ID:  {NewGuardianID}");
                 Console.WriteLine(
                     $"UPDATE STUDENT SET GuardianID = {NewGuardianID} WHERE StudentID = {student.StudentID} AND GuardianID = {oldGuardianID};");
-                new Update().Guardian(con, guardian, student.StudentID, oldGuardianID, NewGuardianID);
-                Console.WriteLine("Updating student information (else)");
+                new Update().Guardian(con, guardian, student.StudentID, NewGuardianID);
+                Console.WriteLine("Updating student information (else if)");
             }
         }
         return RedirectToPage("./ModifyPersonalInformation");
