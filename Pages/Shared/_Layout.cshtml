@@ -43,6 +43,18 @@
                     <li class="nav-item">
                         <a class="nav-link text-light " href="#">About Us</a>
                     </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-light dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Login</a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item text-dark border-bottom" asp-area="" asp-page="/Administrator/GuardianPortal">Guardian</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="dropdown-item text-dark border-top" asp-area="" asp-page="/Administrator/Login">Admin</a>
+                            </li>
+                           </li>
+                        </ul>
+                    </li>
                     <li class="nav-item">
                         <button class="btn btn-primary nav-link text-light" type="button" onclick="document.location='/Admission/Registration'">Enroll Now</button>
                     </li>
