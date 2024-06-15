@@ -61,6 +61,13 @@ public struct Query
                                        "Email = @Email " +
                                        "WHERE " +
                                        "GuardianID = @GuardianID;";
+        
+        public const string GRADE_LEVEL_AND_SCHOOLYEAR = "UPDATE REGISTRATION " +
+                                       "SET " +
+                                       "LevelID = @LevelID, " +
+                                       "Year = @SchoolYear " +
+                                       "WHERE " +
+                                       "RegistrationID = @RegistrationID;";
     }
     
 }

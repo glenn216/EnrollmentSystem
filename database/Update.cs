@@ -41,6 +41,7 @@ public class Update
             }
         }
     }
+
     public void ExistingGuardian(MySqlConnection con, Guardian guardian, int GuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.EXISTING_GUARDIAN, con))
@@ -71,6 +72,40 @@ public class Update
             catch (Exception ex)
             {
                 Console.WriteLine("Guardian update failed.");
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
+
+    public void GradeLevelAndSchoolYear(MySqlConnection con, _Registration registration)
+    {
+        Console.WriteLine("Year level: " + registration.YearLevel);
+        
+        using (MySqlCommand cmd = new MySqlCommand(Query.Update.GRADE_LEVEL_AND_SCHOOLYEAR, con))
+        {
+            // Guardian Information
+            cmd.Parameters.AddWithValue("@RegistrationID", registration.RegistrationID);
+            Console.WriteLine(registration.RegistrationID);
+            cmd.Parameters.AddWithValue("@LevelID", registration.LevelID);
+            Console.WriteLine(registration.LevelID);
+            cmd.Parameters.AddWithValue("@SchoolYear", registration.SchoolYear);
+            Console.WriteLine(registration.SchoolYear);
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Grade level and School year updated successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Grade level and School year update failed.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Grade level and School year update failed.");
                 Console.WriteLine(ex.Message);
             }
         }
