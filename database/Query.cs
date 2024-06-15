@@ -45,13 +45,14 @@ public struct Query
     public struct Count
     {
         public const string GUARDIAN_ID = "SELECT COUNT(*) FROM STUDENT WHERE GuardianID = @GuardianID;";
+        public const string ADDRESS_ID = "SELECT COUNT(*) FROM STUDENT WHERE AddressID = @AddressID;";
     }
 
     public struct Update
     {
         public const string GUARDIAN = "UPDATE STUDENT " +
                                        "SET " +
-                                       "GuardianID = @NewGuardianID " +
+                                       "GuardianID = @GuardianID " +
                                        "WHERE " +
                                        "StudentID = @StudentID;";
         public const string EXISTING_GUARDIAN = "UPDATE GUARDIAN " +
@@ -66,6 +67,22 @@ public struct Query
                                        "Email = @Email " +
                                        "WHERE " +
                                        "GuardianID = @GuardianID;";
+        
+        public const string ADDRESS = "UPDATE STUDENT " +
+                                       "SET " +
+                                       "AddressID = @AddressID " +
+                                       "WHERE " +
+                                       "StudentID = @StudentID;";
+        
+        public const string EXISTING_ADDRESS = "UPDATE ADDRESS " +
+                                                "SET " +
+                                                "Street = @Street, " +
+                                                "Barangay = @Barangay, " +
+                                                "City = @City, " +
+                                                "Province = @Province, " +
+                                                "ZipCode = @ZipCode " +
+                                                "WHERE " +
+                                                "AddressID = @AddressID;";
         
         public const string GRADE_LEVEL_AND_SCHOOLYEAR = "UPDATE REGISTRATION " +
                                        "SET " +

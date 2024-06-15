@@ -12,7 +12,7 @@ public class ModifyStudentInformationModel : PageModel
 
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
     public string Birthday { get; set; }
-    
+
     public long StudentID { get; set; }
     [BindProperty] public string FirstName { get; set; }
     [BindProperty] public string MiddleName { get; set; }
@@ -22,23 +22,21 @@ public class ModifyStudentInformationModel : PageModel
     [BindProperty] public string Citizenship { get; set; }
     [BindProperty] public string Birthplace { get; set; }
     [BindProperty] public string Religion { get; set; }
-    
-    
-    
-    
+
+
     // Guardian's Information
     public string GuardianFirstName { get; set; }
     public string GuardianMiddleName { get; set; }
     public string GuardianLastName { get; set; }
     public string GuardianRelationship { get; set; }
+
     public string GuardianReligion { get; set; }
+
     //Guardian's Contact Information
     public long GuardianPhone { get; set; }
     public string GuardianEmail { get; set; }
-    
-    
-    
-    
+
+
     // Address
     public int AddressID { get; set; }
     public string Street { get; set; }
@@ -46,16 +44,18 @@ public class ModifyStudentInformationModel : PageModel
     public string City { get; set; }
     public string Province { get; set; }
     public int ZipCode { get; set; }
-    
+
     [BindProperty] public string YearLevel { get; set; }
-    [BindProperty] public string SchoolYear{ get; set; }
-    
+    [BindProperty] public string SchoolYear { get; set; }
+
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
     Student student;
     Guardian guardian;
     _Registration registration;
+    Address address;
+
     public IActionResult OnGet()
     {
         if (TempData.ContainsKey("StudentID"))
@@ -66,16 +66,16 @@ public class ModifyStudentInformationModel : PageModel
             TempData.Keep();
             YearLevel = registration.YearLevel;
             SchoolYear = registration.SchoolYear;
-            
+
             // registration. TempData["GradeLevel"]
-           // TempData.Remove("StudentID");
+            // TempData.Remove("StudentID");
             //TempData.Remove("YearLevel");
             //TempData.Remove("SchoolYear");
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
-            
-            
+
+
             // Guardian's Information
             guardian.FirstName = GuardianInformation.FirstOrDefault()?.GuardianFirstName;
             guardian.MiddleName = GuardianInformation.FirstOrDefault()?.GuardianMiddleName;
@@ -117,7 +117,7 @@ public class ModifyStudentInformationModel : PageModel
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
             int count = new Count().GuardianID(con, oldGuardianID);
             Console.WriteLine($"There are {count} number of rows.");
-            
+
             // Guardian's Information
             guardian.FirstName = Request.Form["inputGuardianFirstName"];
             guardian.MiddleName = Request.Form["inputGuardianMiddleName"];
@@ -128,16 +128,16 @@ public class ModifyStudentInformationModel : PageModel
             //Guardian's Contact Information
             guardian.Phone = Convert.ToInt64(Request.Form["inputGuardianPhone"]);
             guardian.Email = Request.Form["inputGuardianEmail"];
-            
+
             int NewGuardianID = new Retrieve().GuardianID(con, guardian);
-            
+
             if (count == 1)
             {
-                if (NewGuardianID  == -1)
+                if (NewGuardianID == -1)
                 {
                     Console.WriteLine($"No new guardian is inserted, ID:  {oldGuardianID}");
                     Console.WriteLine(
-                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID } WHERE StudentID = {student.StudentID};");
+                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID} WHERE StudentID = {student.StudentID};");
                     new Update().ExistingGuardian(con, guardian, oldGuardianID);
                     Console.WriteLine("Updating student information (if)");
                 }
@@ -145,11 +145,11 @@ public class ModifyStudentInformationModel : PageModel
                 {
                     Console.WriteLine($"An existing guardian is used, ID:  {NewGuardianID}");
                     Console.WriteLine(
-                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID } WHERE StudentID = {student.StudentID} AND GuardianID = {oldGuardianID};");
+                        $"UPDATE STUDENT SET GuardianID = {NewGuardianID} WHERE StudentID = {student.StudentID} AND GuardianID = {oldGuardianID};");
                     new Update().Guardian(con, guardian, student.StudentID, NewGuardianID);
                 }
             }
-            else if (count>1)
+            else if (count > 1)
             {
                 Console.WriteLine("The guardian count is " + count);
                 new Insert().Guardian(con, guardian);
@@ -161,8 +161,10 @@ public class ModifyStudentInformationModel : PageModel
                 Console.WriteLine("Updating student information (else if)");
             }
         }
+
         return RedirectToPage("./ModifyPersonalInformation");
     }
+
     // Save Grade and School Year
     public async Task<IActionResult> OnPostSaveGradeAndSchoolYearAsync()
     {
@@ -171,9 +173,9 @@ public class ModifyStudentInformationModel : PageModel
             con.Open();
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
             _Registration registration = default;
-             string YearLevel = TempData["YearLevel"].ToString();
-           
-             string SchoolYear = TempData["SchoolYear"].ToString();
+            string YearLevel = TempData["YearLevel"].ToString();
+
+            string SchoolYear = TempData["SchoolYear"].ToString();
 
             registration = new _Registration
             {
@@ -207,22 +209,78 @@ public class ModifyStudentInformationModel : PageModel
             {
                 TempData["YearLevel"] = "Grade 6";
             }
+
             TempData["SchoolYear"] = Request.Form["inputSchoolYear"];
             TempData.Keep();
             new Update().GradeLevelAndSchoolYear(con, registration);
         }
+
         return RedirectToPage("./ModifyPersonalInformation");
     }
-    
-    
-    
+
+
+    public async Task<IActionResult> OnPostSaveAddressInformationAsync()
+    {
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            con.Open();
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            int oldAddressID = new Retrieve().AddressID(con, student.StudentID);
+
+            int count = new Count().AddressID(con, oldAddressID);
+            Console.WriteLine($"There are {count} number of rows.");
+
+            // Address Information
+            address.Street = Request.Form["inputStreet"];
+            address.Barangay = Request.Form["inputBarangay"];
+            address.City = Request.Form["inputCity"];
+            address.Province = Request.Form["inputProvince"];
+            address.ZipCode = Convert.ToInt32(Request.Form["inputZipCode"]);
+
+            int newAddressID = new Retrieve().AddressID(con, address);
+
+            if (count == 1)
+            {
+                if (newAddressID == -1)
+                {
+                    Console.WriteLine($"No new address is inserted, ID:  {oldAddressID}");
+                    Console.WriteLine(
+                        $"UPDATE STUDENT SET GuardianID = {newAddressID} WHERE StudentID = {student.StudentID};");
+                    new Update().ExistingAddress(con, address, oldAddressID);
+                    //new Update().ExistingGuardian(con, guardian, oldGuardianID);
+                    Console.WriteLine("Updating address information (if)");
+                }
+                else
+                {
+                    Console.WriteLine($"An existing address is used, ID:  {newAddressID}");
+                    Console.WriteLine(
+                        $"UPDATE STUDENT SET AddressID = {newAddressID} WHERE StudentID = {student.StudentID} AND AddressID = {oldAddressID};");
+                    new Update().Address(con, address, student.StudentID, newAddressID);
+                }
+            }
+            else if (count > 1)
+            {
+                Console.WriteLine("The address count is " + count);
+                new Insert().Address(con, address);
+                newAddressID = new Retrieve().AddressID(con, address);
+                Console.WriteLine($"A new address is inserted, ID:  {newAddressID}");
+                Console.WriteLine(
+                    $"UPDATE STUDENT SET AddressID = {newAddressID} WHERE StudentID = {student.StudentID} AND AddressID = {oldAddressID};");
+                new Update().Address(con, address, student.StudentID, newAddressID);
+                Console.WriteLine("Updating address information (else if)");
+            }
+        }
+
+        return RedirectToPage("./ModifyPersonalInformation");
+    }
+
     public async Task<IActionResult> OnPostSaveStudentInformationAsync()
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             con.Open();
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
-            
+
             student.FirstName = Request.Form["inputFirstName"];
             student.MiddleName = Request.Form["inputMiddleName"];
             student.LastName = Request.Form["inputLastName"];
@@ -232,16 +290,14 @@ public class ModifyStudentInformationModel : PageModel
             student.Birthday = Request.Form["inputBirthday"];
             student.Birthplace = Request.Form["inputBirthplace"];
             student.Religion = Request.Form["inputReligion"];
-            
+
             new Update().Student(con, student);
-           
         }
+
         return RedirectToPage("./ModifyPersonalInformation");
     }
-    
-    
-    
-    
+
+
     public void InitializeStudentInformation()
     {
         const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";
@@ -289,10 +345,11 @@ public class ModifyStudentInformationModel : PageModel
             }
         }
     }
-    
+
     public void InitializeGuardianInformation()
     {
-        const string query = "SELECT GUARDIAN.FirstName, GUARDIAN.MiddleName, GUARDIAN.LastName, GUARDIAN.Relationship, GUARDIAN.Birthday, GUARDIAN.Religion, GUARDIAN.Phone, GUARDIAN.Email FROM GUARDIAN RIGHT JOIN STUDENT ON STUDENT.GuardianID = GUARDIAN.GuardianID WHERE StudentID = @StudentID;";
+        const string query =
+            "SELECT GUARDIAN.FirstName, GUARDIAN.MiddleName, GUARDIAN.LastName, GUARDIAN.Relationship, GUARDIAN.Birthday, GUARDIAN.Religion, GUARDIAN.Phone, GUARDIAN.Email FROM GUARDIAN RIGHT JOIN STUDENT ON STUDENT.GuardianID = GUARDIAN.GuardianID WHERE StudentID = @StudentID;";
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
@@ -335,9 +392,11 @@ public class ModifyStudentInformationModel : PageModel
             }
         }
     }
+
     public void InitializeAddressInformation()
     {
-        const string query = "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS RIGHT JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";
+        const string query =
+            "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS RIGHT JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
