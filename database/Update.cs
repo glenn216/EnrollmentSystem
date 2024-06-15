@@ -4,7 +4,7 @@ namespace EnrollmentSystem;
 
 public class Update
 {
-    public void Guardian(MySqlConnection con, Guardian guardian, long studentID, int OldGuardianID, int NewGuardianID)
+    public void Guardian(MySqlConnection con, Guardian guardian, long studentID, int NewGuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.GUARDIAN, con))
         {
@@ -41,7 +41,7 @@ public class Update
             }
         }
     }
-    public void ExistingGuardian(MySqlConnection con, Guardian guardian, long studentID, int GuardianID)
+    public void ExistingGuardian(MySqlConnection con, Guardian guardian, int GuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.EXISTING_GUARDIAN, con))
         {
@@ -56,7 +56,6 @@ public class Update
             // Contact Information
             cmd.Parameters.AddWithValue("@Phone", guardian.Phone);
             cmd.Parameters.AddWithValue("@Email", guardian.Email);
-            cmd.Parameters.AddWithValue("@StudentID", studentID);
             try
             {
                 int affectedRows = cmd.ExecuteNonQuery();
