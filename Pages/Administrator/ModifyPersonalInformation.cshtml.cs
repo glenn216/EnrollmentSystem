@@ -163,6 +163,56 @@ public class ModifyStudentInformationModel : PageModel
         }
         return RedirectToPage("./ModifyPersonalInformation");
     }
+    // Save Grade and School Year
+    public async Task<IActionResult> OnPostSaveGradeAndSchoolYearAsync()
+    {
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            con.Open();
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            _Registration registration = default;
+             string YearLevel = TempData["YearLevel"].ToString();
+           
+             string SchoolYear = TempData["SchoolYear"].ToString();
+
+            registration = new _Registration
+            {
+                RegistrationID = new Retrieve().RegistrationID(con, student.StudentID, YearLevel, SchoolYear),
+                LevelID = Convert.ToInt32(Request.Form["inputYearLevel"]),
+                SchoolYear = Request.Form["inputSchoolYear"]
+            };
+            string yearLevel;
+            YearLevel = Request.Form["inputYearLevel"];
+            if (YearLevel == "1")
+            {
+                TempData["YearLevel"] = "Grade 1";
+            }
+            else if (YearLevel == "2")
+            {
+                TempData["YearLevel"] = "Grade 2";
+            }
+            else if (YearLevel == "3")
+            {
+                TempData["YearLevel"] = "Grade 3";
+            }
+            else if (YearLevel == "4")
+            {
+                TempData["YearLevel"] = "Grade 4";
+            }
+            else if (YearLevel == "5")
+            {
+                TempData["YearLevel"] = "Grade 5";
+            }
+            else if (YearLevel == "6")
+            {
+                TempData["YearLevel"] = "Grade 6";
+            }
+            TempData["SchoolYear"] = Request.Form["inputSchoolYear"];
+            TempData.Keep();
+            new Update().GradeLevelAndSchoolYear(con, registration);
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
+    }
     public void InitializeStudentInformation()
     {
         const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";
