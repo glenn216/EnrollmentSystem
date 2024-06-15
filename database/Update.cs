@@ -4,12 +4,12 @@ namespace EnrollmentSystem;
 
 public class Update
 {
-    public void Guardian(MySqlConnection con, Guardian guardian, long studentID, int NewGuardianID)
+    public void Guardian(MySqlConnection con, Guardian guardian, long studentID, int GuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.GUARDIAN, con))
         {
             // Guardian Information
-            cmd.Parameters.AddWithValue("@NewGuardianID", NewGuardianID);
+            cmd.Parameters.AddWithValue("@StudentID", studentID);
             cmd.Parameters.AddWithValue("@FirstName", guardian.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", guardian.MiddleName);
             cmd.Parameters.AddWithValue("@LastName", guardian.LastName);
@@ -20,8 +20,6 @@ public class Update
             cmd.Parameters.AddWithValue("@Phone", guardian.Phone);
             cmd.Parameters.AddWithValue("@Email", guardian.Email);
             cmd.Parameters.AddWithValue("@StudentID", studentID);
-            //cmd.Parameters.AddWithValue("@OldGuardianID", OldGuardianID);
-
             try
             {
                 int affectedRows = cmd.ExecuteNonQuery();
@@ -77,6 +75,69 @@ public class Update
         }
     }
 
+    public void Address(MySqlConnection con, Address address, long studentID, int AddressID)
+    {
+        using (MySqlCommand cmd = new MySqlCommand(Query.Update.ADDRESS, con))
+        {
+            // Guardian Information
+            cmd.Parameters.AddWithValue("@StudentID", studentID);
+            cmd.Parameters.AddWithValue("@AddressID", AddressID);
+            cmd.Parameters.AddWithValue("@Street", address.Street);
+            cmd.Parameters.AddWithValue("@Barangay", address.Barangay);
+            cmd.Parameters.AddWithValue("@City", address.City);
+            cmd.Parameters.AddWithValue("@Province", address.Province);
+            cmd.Parameters.AddWithValue("@ZipCode", address.ZipCode);
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Address updated successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Address update failed.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Address update failed.");
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
+    public void ExistingAddress(MySqlConnection con, Address address, int AddressID)
+    {
+        using (MySqlCommand cmd = new MySqlCommand(Query.Update.EXISTING_ADDRESS, con))
+        {
+            // Address Information
+            cmd.Parameters.AddWithValue("@AddressnID", AddressID);
+            cmd.Parameters.AddWithValue("@Street", address.Street);
+            cmd.Parameters.AddWithValue("@Barangay", address.Barangay);
+            cmd.Parameters.AddWithValue("@City", address.City);
+            cmd.Parameters.AddWithValue("@Province", address.Province);
+            cmd.Parameters.AddWithValue("@ZipCode", address.ZipCode);
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Address updated successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Address update failed.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Address update failed.");
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+
     public void Student(MySqlConnection con, Student student)
     {
         // Student Information
@@ -93,31 +154,32 @@ public class Update
             cmd.Parameters.AddWithValue("@Birthday", student.Birthday);
             cmd.Parameters.AddWithValue("@Birthplace", student.Birthplace);
             cmd.Parameters.AddWithValue("@Religion", student.Religion);
-           // try
+            // try
             //{
-                int affectedRows = cmd.ExecuteNonQuery();
-                if (affectedRows > 0)
-                {
-                    Console.WriteLine("Student information updated successfully.");
-                    //return new Retrieve().StudentID(con, student);
-                }
-                else
-                {
-                    Console.WriteLine("Student information update failed.");
-                    // return 0;
-                }
-           /* }
-            catch (Exception ex)
+            int affectedRows = cmd.ExecuteNonQuery();
+            if (affectedRows > 0)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine("Student information updated successfully.");
+                //return new Retrieve().StudentID(con, student);
+            }
+            else
+            {
+                Console.WriteLine("Student information update failed.");
                 // return 0;
-            }*/
+            }
+            /* }
+             catch (Exception ex)
+             {
+                 Console.WriteLine(ex.Message);
+                 // return 0;
+             }*/
         }
     }
+
     public void GradeLevelAndSchoolYear(MySqlConnection con, _Registration registration)
     {
         Console.WriteLine("Year level: " + registration.YearLevel);
-        
+
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.GRADE_LEVEL_AND_SCHOOLYEAR, con))
         {
             // Guardian Information
