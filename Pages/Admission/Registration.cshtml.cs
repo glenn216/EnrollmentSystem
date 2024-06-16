@@ -12,19 +12,14 @@ namespace EnrollmentSystem.Pages
         public IActionResult OnPost()
         {
             string enrolleeType = Request.Form["enrolleetype"];
-            int preferredBranch = Convert.ToInt32(Request.Form["branch"]);
             
             if (enrolleeType == "new")
             {
-               // return RedirectToPage("PersonalInformation", new { enrolleeType, preferredBranch });
-               //return RedirectToPage("PersonalInformation", new { branch = preferredBranch});
-               TempData["BranchID"] = preferredBranch;
-               TempData.Keep("BranchID");
                return RedirectToPage("PersonalInformation");
             }
             else if (enrolleeType == "existing")
             {
-                return RedirectToPage("Existing");
+                return RedirectToPage("Renewal");
             }
             else
             {
