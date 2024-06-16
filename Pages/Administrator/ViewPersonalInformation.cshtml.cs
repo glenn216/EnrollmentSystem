@@ -53,7 +53,7 @@ public class ViewPersonalInformationModel : PageModel
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
-    Student Student;
+    _Student Student;
     _Registration registration;
     public IActionResult OnGet()
     {

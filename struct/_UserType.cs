@@ -1,6 +1,6 @@
 namespace EnrollmentSystem;
 
-public struct UserType
+public struct _UserType
 {
     public const int Administrator = 0;
     public const int Guardian = 1;

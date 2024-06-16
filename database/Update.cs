@@ -4,7 +4,7 @@ namespace EnrollmentSystem;
 
 public class Update
 {
-    public void Guardian(MySqlConnection con, Guardian guardian, long studentID, int GuardianID)
+    public void Guardian(MySqlConnection con, _Guardian guardian, long studentID, int GuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.GUARDIAN, con))
         {
@@ -40,7 +40,7 @@ public class Update
         }
     }
 
-    public void ExistingGuardian(MySqlConnection con, Guardian guardian, int GuardianID)
+    public void ExistingGuardian(MySqlConnection con, _Guardian guardian, int GuardianID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.EXISTING_GUARDIAN, con))
         {
@@ -75,7 +75,7 @@ public class Update
         }
     }
 
-    public void Address(MySqlConnection con, Address address, long studentID, int AddressID)
+    public void Address(MySqlConnection con, _Address address, long studentID, int AddressID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.ADDRESS, con))
         {
@@ -107,7 +107,7 @@ public class Update
         }
     }
 
-    public void ExistingAddress(MySqlConnection con, Address address, int AddressID)
+    public void ExistingAddress(MySqlConnection con, _Address address, int AddressID)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.EXISTING_ADDRESS, con))
         {
@@ -138,7 +138,7 @@ public class Update
         }
     }
 
-    public void Student(MySqlConnection con, Student student)
+    public void Student(MySqlConnection con, _Student student)
     {
         // Student Information
         using (MySqlCommand cmd = new MySqlCommand(Query.Update.STUDENT, con))

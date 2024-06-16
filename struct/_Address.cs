@@ -1,6 +1,6 @@
 namespace EnrollmentSystem;
 
-public struct Address
+public struct _Address
 {
     public int AddressID { get; set; }
     public string Street { get; set; }

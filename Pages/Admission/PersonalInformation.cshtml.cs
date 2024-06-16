@@ -19,9 +19,9 @@ public class PersonalInformationModel : PageModel
 
     public string RegistrationDate { get; set; }
 
-    Student Student;
-    Address Address;
-    Guardian Guardian;
+    _Student Student;
+    _Address Address;
+    _Guardian Guardian;
 
     public void OnGet()
     {
@@ -163,7 +163,7 @@ public class PersonalInformationModel : PageModel
         {
             // Student Information
             cmd.Parameters.AddWithValue("@StudentID", studentID);
-            cmd.Parameters.AddWithValue("@ClassificationID", Student.Classification.New);
+            cmd.Parameters.AddWithValue("@ClassificationID", _Student.Classification.New);
             cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
             cmd.Parameters.AddWithValue("@LevelID", LevelID);
             cmd.Parameters.AddWithValue("@Year", SchoolYear);

@@ -1,6 +1,6 @@
 namespace EnrollmentSystem;
 
-public struct Guardian
+public struct _Guardian
 {
     // Guardian's Information
     public int GuardianID { get; set; }

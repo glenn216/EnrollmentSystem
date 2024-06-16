@@ -4,7 +4,7 @@ namespace EnrollmentSystem;
 
 public class Retrieve
 {
-    public long StudentID(MySqlConnection con, Student student)
+    public long StudentID(MySqlConnection con, _Student student)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.STUDENT_ID, con))
         {
@@ -37,7 +37,7 @@ public class Retrieve
             }
         }
     }
-    public int GuardianID(MySqlConnection con, Guardian guardian)
+    public int GuardianID(MySqlConnection con, _Guardian guardian)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.GUARDIAN_ID, con))
         {
@@ -99,7 +99,7 @@ public class Retrieve
         }
     }
 
-    public int AddressID(MySqlConnection con, Address address)
+    public int AddressID(MySqlConnection con, _Address address)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.ADDRESS_ID, con))
         {
