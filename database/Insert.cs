@@ -4,6 +4,39 @@ namespace EnrollmentSystem;
 
 public class Insert
 {
+    public void Registration(MySqlConnection con, long studentID, string RegistrationDate, int LevelID, string SchoolYear, int Classification)
+    {
+        // course information insertion
+        string query = "INSERT INTO `REGISTRATION` (StudentID, ClassificationID, RegistrationDate, LevelID, Year) " +
+                       "VALUES (@StudentID, @ClassificationID, @RegistrationDate, @LevelID, @Year)";
+
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            // Student Information
+            cmd.Parameters.AddWithValue("@StudentID", studentID);
+            cmd.Parameters.AddWithValue("@ClassificationID", Classification);
+            cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
+            cmd.Parameters.AddWithValue("@LevelID", LevelID);
+            cmd.Parameters.AddWithValue("@Year", SchoolYear);
+
+            try
+            {
+                int affectedRows = cmd.ExecuteNonQuery();
+                if (affectedRows > 0)
+                {
+                    Console.WriteLine("Registration inserted successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Registration insertion failed.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
     public void Student(MySqlConnection con, int addressID, int guardianID, _Student student)
     {
         // Student Information
