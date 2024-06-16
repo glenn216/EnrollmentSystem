@@ -106,7 +106,7 @@ public class LoginModel : PageModel
                 return RedirectToPage("/Index");
             }
 
-            if (login[0].Role > UserType.Administrator)
+            if (login[0].Role > _UserType.Administrator)
             {
                 Console.WriteLine("You do not have sufficient privileges to access this page.");
                 return RedirectToPage("/Index");

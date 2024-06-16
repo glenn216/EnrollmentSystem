@@ -21,7 +21,7 @@ public class ApplicantsModel : PageModel
     public bool isApplicantsEmpty { get; set; }
     [BindProperty] public int SelectedAccountID { get; set; }
 
-    private Student Student;
+    private _Student Student;
     private _Registration registration;
     public void OnGet()
     {

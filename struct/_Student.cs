@@ -1,6 +1,6 @@
 namespace EnrollmentSystem;
 
-public struct Student
+public struct _Student
 {
     public long StudentID { get; set; }
     public string FirstName { get; set; }

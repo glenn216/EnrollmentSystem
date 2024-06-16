@@ -4,7 +4,7 @@ namespace EnrollmentSystem;
 
 public class Insert
 {
-    public void Student(MySqlConnection con, int addressID, int guardianID, Student student)
+    public void Student(MySqlConnection con, int addressID, int guardianID, _Student student)
     {
         // Student Information
         using (MySqlCommand cmd = new MySqlCommand(Query.Insert.STUDENT, con))
@@ -12,7 +12,7 @@ public class Insert
             // Student Information
             cmd.Parameters.AddWithValue("@AddressID", addressID);
             cmd.Parameters.AddWithValue("@GuardianID", guardianID);
-            cmd.Parameters.AddWithValue("@UserTypeID", UserType.Student);
+            cmd.Parameters.AddWithValue("@UserTypeID", _UserType.Student);
             cmd.Parameters.AddWithValue("@FirstName", student.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", student.MiddleName);
             cmd.Parameters.AddWithValue("@LastName", student.LastName);
@@ -44,12 +44,12 @@ public class Insert
         }
     }
 
-    public void Guardian(MySqlConnection con, Guardian guardian)
+    public void Guardian(MySqlConnection con, _Guardian guardian)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Insert.GUARDIAN, con))
         {
             // Guardian Information
-            cmd.Parameters.AddWithValue("@UserTypeID", UserType.Guardian);
+            cmd.Parameters.AddWithValue("@UserTypeID", _UserType.Guardian);
             cmd.Parameters.AddWithValue("@FirstName", guardian.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", guardian.MiddleName);
             cmd.Parameters.AddWithValue("@LastName", guardian.LastName);
@@ -78,7 +78,7 @@ public class Insert
             }
         }
     }
-    public void Address(MySqlConnection con, Address address)
+    public void Address(MySqlConnection con, _Address address)
     {
         using (MySqlCommand cmd = new MySqlCommand(Query.Insert.ADDRESS, con))
         {

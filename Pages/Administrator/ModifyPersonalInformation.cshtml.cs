@@ -13,48 +13,16 @@ public class ModifyStudentInformationModel : PageModel
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
     public string Birthday { get; set; }
 
-    public long StudentID { get; set; }
-    [BindProperty] public string FirstName { get; set; }
-    [BindProperty] public string MiddleName { get; set; }
-    [BindProperty] public string LastName { get; set; }
-    [BindProperty] public string Gender { get; set; }
-    [BindProperty] public string Status { get; set; }
-    [BindProperty] public string Citizenship { get; set; }
-    [BindProperty] public string Birthplace { get; set; }
-    [BindProperty] public string Religion { get; set; }
-
-
-    // Guardian's Information
-    public string GuardianFirstName { get; set; }
-    public string GuardianMiddleName { get; set; }
-    public string GuardianLastName { get; set; }
-    public string GuardianRelationship { get; set; }
-
-    public string GuardianReligion { get; set; }
-
-    //Guardian's Contact Information
-    public long GuardianPhone { get; set; }
-    public string GuardianEmail { get; set; }
-
-
-    // Address
-    public int AddressID { get; set; }
-    public string Street { get; set; }
-    public string Barangay { get; set; }
-    public string City { get; set; }
-    public string Province { get; set; }
-    public int ZipCode { get; set; }
-
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear { get; set; }
 
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
-    Student student;
-    Guardian guardian;
+    _Student student;
+    _Guardian guardian;
     _Registration registration;
-    Address address;
+    _Address address;
 
     public IActionResult OnGet()
     {
