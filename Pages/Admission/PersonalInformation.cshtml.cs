@@ -107,10 +107,10 @@ public class PersonalInformationModel : PageModel
             // check if there is no existing record
             if (Student.StudentID != -1)
             {
-                if (isRegistrationExisting(con, Student.StudentID) == false)
+                if (new Retrieve().isRegistrationExisting(con, Student.StudentID, RegistrationDate, LevelID, SchoolYear) == false)
                 {
                     // insert the registration
-                    InsertRegistration(con, Student.StudentID);
+                    new Insert().Registration(con, Student.StudentID, RegistrationDate, LevelID, SchoolYear, _Student.Classification.New);
                 }
             }
             else
@@ -124,66 +124,5 @@ public class PersonalInformationModel : PageModel
 
         /* i-change lang ni kung ready na ang next page */
         return RedirectToPage("Success");
-    }
-
-    private bool isRegistrationExisting(MySqlConnection con, long studentID)
-    {
-        // check if there is an existing registration record with the same values
-        const string query =
-            "SELECT COUNT(*) FROM `REGISTRATION` WHERE StudentID = @StudentID AND RegistrationDate = @RegistrationDate AND Year = @Year";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
-        {
-            cmd.Parameters.AddWithValue("@StudentID", studentID);
-            cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
-            cmd.Parameters.AddWithValue("@LevelID", LevelID);
-            cmd.Parameters.AddWithValue("@Year", SchoolYear);
-
-            int count = Convert.ToInt32(cmd.ExecuteScalar());
-
-            if (count > 0)
-            {
-                Console.WriteLine("Registration already exists.");
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-    }
-
-    private void InsertRegistration(MySqlConnection con, long studentID)
-    {
-        // course information insertion
-        string query = "INSERT INTO `REGISTRATION` (StudentID, ClassificationID, RegistrationDate, LevelID, Year) " +
-                       "VALUES (@StudentID, @ClassificationID, @RegistrationDate, @LevelID, @Year)";
-
-        using (MySqlCommand cmd = new MySqlCommand(query, con))
-        {
-            // Student Information
-            cmd.Parameters.AddWithValue("@StudentID", studentID);
-            cmd.Parameters.AddWithValue("@ClassificationID", _Student.Classification.New);
-            cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
-            cmd.Parameters.AddWithValue("@LevelID", LevelID);
-            cmd.Parameters.AddWithValue("@Year", SchoolYear);
-
-            try
-            {
-                int affectedRows = cmd.ExecuteNonQuery();
-                if (affectedRows > 0)
-                {
-                    Console.WriteLine("Registration inserted successfully.");
-                }
-                else
-                {
-                    Console.WriteLine("Registration insertion failed.");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-        }
     }
 }

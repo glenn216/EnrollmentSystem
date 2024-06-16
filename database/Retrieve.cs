@@ -175,4 +175,31 @@ public class Retrieve
                 }
             }
     }
+
+    public bool isRegistrationExisting(MySqlConnection con, long studentID, string RegistrationDate, int LevelID, string SchoolYear)
+    {
+        // check if there is an existing registration record with the same values
+        const string query =
+            "SELECT COUNT(*) FROM `REGISTRATION` WHERE StudentID = @StudentID AND RegistrationDate = @RegistrationDate AND Year = @Year";
+
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@StudentID", studentID);
+            cmd.Parameters.AddWithValue("@RegistrationDate", RegistrationDate);
+            cmd.Parameters.AddWithValue("@LevelID", LevelID);
+            cmd.Parameters.AddWithValue("@Year", SchoolYear);
+
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+            if (count > 0)
+            {
+                Console.WriteLine("Registration already exists.");
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
 }
