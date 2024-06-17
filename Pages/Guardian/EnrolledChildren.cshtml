@@ -1,0 +1,64 @@
+@page
+@model EnrollmentSystem.Pages.EnrolledChildrenModel
+
+@{
+    ViewData["Title"] = "Enrolled Children";
+    Layout = "_GuardianDashboardLayout";
+}
+<h3>List of Children</h3>
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <!--<th scope="col">ID</th>-->
+        <th scope="col">Grade level</th>
+        <th scope="col">Name</th>
+        <th scope="col">User type</th>
+        <th scope="col"></th>
+    </tr>
+    </thead>
+    <tbody>
+    @if (Model.Children.Count != 0)
+    {
+        @foreach (var childItem in Model.Children)
+        {
+            <tr>
+                <!--<td scope="row">@childItem.StudentID</td>-->
+                <td>@childItem.Level</td>
+                <td>
+                    @{
+                        if (@childItem.MiddleName != "")
+                        {
+                            <text>@childItem.LastName, @childItem.FirstName @childItem.MiddleName[0].</text>
+                        }
+                        else
+                        {
+                            <text>@childItem.LastName, @childItem.FirstName </text>
+                        }
+                    }
+                </td>
+                <td>
+                    <form method="post">
+                        <input type="hidden" name="studentID" value="@childItem.StudentID"/>
+                        <input type="hidden" name="yearLevel" value="@childItem.Level"/>
+                        <input type="hidden" name="schoolYear" value="@childItem.Year"/>
+                        <button type="submit" class="btn btn-success" asp-page-handler="View">
+                            <i class="fa-solid fa-eye"></i> View
+                        </button>
+                        <button type="submit" class="btn btn-primary" asp-page-handler="Verify">
+                            <i class="fa-solid fa-circle-check"></i> Verify
+                        </button>
+                        <button type="submit" class="btn btn-danger" asp-page-handler="Reject">
+                            <i class="fa-solid fa-circle-xmark"></i> Reject
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+@if (Model.Children.Count == 0)
+{
+    <h1>No records has been added yet.</h1>
+}
