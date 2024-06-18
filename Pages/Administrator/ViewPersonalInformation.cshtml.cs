@@ -75,49 +75,8 @@ public class ViewPersonalInformationModel : PageModel
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
+            InitializeRegistrationDate();
             
-            
-            string query = "SELECT RegistrationDate FROM REGISTRATION WHERE RegistrationID=@RegistrationID";
-            using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
-            {
-                using (MySqlCommand cmd = new MySqlCommand(query, con))
-                {
-                    con.Open();
-                    int registrationID = new Retrieve().RegistrationID
-                    (
-                        con,
-                        Student.StudentID,
-                        YearLevel,
-                        SchoolYear);
-                    cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
-                    try
-                    {
-                        using (MySqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            if (reader.HasRows)
-                            {
-                                while (reader.Read())
-                                {
-                                    ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
-                                    {
-                                        RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd")
-                                    };
-                                    RegistrationInformation.Add(personalInformationItem);
-                                }
-                            }
-                            else
-                            {
-                                Console.WriteLine("No rows found.");
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine(ex.Message);
-                    }
-                   
-                }
-            }
         }
         else
         {
@@ -127,6 +86,50 @@ public class ViewPersonalInformationModel : PageModel
         return null;
     }
 
+    public void InitializeRegistrationDate()
+    {
+        string query = "SELECT RegistrationDate FROM REGISTRATION WHERE RegistrationID=@RegistrationID";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    Student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
+                                {
+                                    RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd")
+                                };
+                                RegistrationInformation.Add(personalInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                   
+            }
+        }
+    }
     public void InitializeStudentInformation()
     {
         const string query = "SELECT * FROM STUDENT WHERE StudentID = @StudentID";

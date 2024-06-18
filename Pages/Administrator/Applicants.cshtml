@@ -6,74 +6,117 @@
     Layout = "_AdminDashboardLayout";
 }
 <!--<h3 class="bd-title mb-0">List of Applicants</h3>-->
-<h3>List of Applicants</h3>
-<table class="table table-hover table-bordered">
-    <thead>
-    <tr>
-        <!--<th scope="col">ID</th>-->
-        <th scope="col">Grade level</th>
-        <th scope="col">Name</th>
-        <th scope="col">User type</th>
-        <th scope="col">Verification status</th>
-        <th scope="col"></th>
-    </tr>
-    </thead>
-    <tbody>
-    @if (Model.Applicants.Count != 0)
+<ul class="nav nav-pills border-bottom">
+    @for (int i = 1; i <= 6; i++)
     {
-        @foreach (var applicantItem in Model.Applicants)
+        <li class="nav-item">
+            <a class="nav-link @(i == 1? "active" : "")" data-bs-toggle="tab" href="#grade@(i)">
+                <i class="fa-solid fa-book-open"></i><br> Grade @(i)
+            </a>
+        </li>
+    }
+</ul>
+
+<div class="tab-content">
+    @for (int i = 1; i <= 6; i++)
+    {
+        <div id="grade@(i)" class="tab-pane fade @(i == 1? "show active" : "") border rounded-1 p-1">
+            <h3>GRADE @(i)</h3>
+            <table class="table table-hover table-bordered">
+                <thead>
+                <tr>
+                    <!--<th scope="col">ID</th>-->
+                    <th scope="col">Registration date</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Classified as</th>
+                    <th scope="col">School year</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (GetStudentList(i).Count!= 0)
+                {
+                    @foreach (var applicantItem in GetStudentList(i))
+                    {
+                        <tr>
+                            <!--<td scope="row">@applicantItem.StudentID</td>-->
+                            <td>@{@applicantItem.RegistrationDate}</td>
+                            <td>
+                                @{
+                                    if (@applicantItem.MiddleName!= "")
+                                    {
+                                        <text>@applicantItem.LastName, @applicantItem.FirstName @applicantItem.MiddleName[0].</text>
+                                    }
+                                    else
+                                    {
+                                        <text>@applicantItem.LastName, @applicantItem.FirstName </text>
+                                    }
+                                }
+                            </td>
+                            <td>
+                                @{
+                                    if (@applicantItem.Classification == "old")
+                                    {
+                                        <text>Old student</text>
+                                    }
+                                    else
+                                    {
+                                        <text>New student</text>
+                                    }
+                                }
+                            </td>
+                            <td>
+                                <text>@applicantItem.Year</text>
+                            </td>
+                            <td>
+                                <form method="post">
+                                    <input type="hidden" name="studentID" value="@applicantItem.StudentID"/>
+                                    <input type="hidden" name="yearLevel" value="@applicantItem.Level"/>
+                                    <input type="hidden" name="schoolYear" value="@applicantItem.Year"/>
+                                    <button type="submit" class="btn btn-success" asp-page-handler="View">
+                                        <i class="fa-solid fa-eye"></i> View
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" asp-page-handler="Verify">
+                                        <i class="fa-solid fa-circle-check"></i> Verify
+                                    </button>
+                                    <button type="submit" class="btn btn-danger" asp-page-handler="Reject">
+                                        <i class="fa-solid fa-circle-xmark"></i> Reject
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+
+            @if (GetStudentList(i).Count == 0)
+            {
+                <h1>No records has been added yet.</h1>
+            }
+        </div>
+    }
+</div>
+
+@functions {
+    List<ApplicantsModel> GetStudentList(int grade)
+    {
+        switch (grade)
         {
-            <tr>
-                <!--<td scope="row">@applicantItem.StudentID</td>-->
-                <td>@applicantItem.Level</td>
-                <td>
-                    @{
-                        if (@applicantItem.MiddleName != "")
-                        {
-                            <text>@applicantItem.LastName, @applicantItem.FirstName @applicantItem.MiddleName[0].</text>
-                        }
-                        else
-                        {
-                            <text>@applicantItem.LastName, @applicantItem.FirstName </text>
-                        }
-                    }
-                </td>
-                <td>@applicantItem.userType</td>
-                <td>
-                    @{
-                        if (@applicantItem.isVerified == true)
-                        {
-                            <text>Enrolled</text>
-                        }
-                        else
-                        {
-                            <text>Unverified</text>
-                        }
-                    }
-                </td>
-                <td>
-                    <form method="post">
-                        <input type="hidden" name="studentID" value="@applicantItem.StudentID"/>
-                        <input type="hidden" name="yearLevel" value="@applicantItem.Level"/>
-                        <input type="hidden" name="schoolYear" value="@applicantItem.Year"/>
-                        <button type="submit" class="btn btn-success" asp-page-handler="View">
-                            <i class="fa-solid fa-eye"></i> View
-                        </button>
-                        <button type="submit" class="btn btn-primary" asp-page-handler="Verify">
-                            <i class="fa-solid fa-circle-check"></i> Verify
-                        </button>
-                        <button type="submit" class="btn btn-danger" asp-page-handler="Reject">
-                            <i class="fa-solid fa-circle-xmark"></i> Reject
-                        </button>
-                    </form>
-                </td>
-            </tr>
+            case 1:
+                return Model.FirstGradersList;
+            case 2:
+                return Model.SecondGradersList;
+            case 3:
+                return Model.ThirdGradersList;
+            case 4:
+                return Model.FourthGradersList;
+            case 5:
+                return Model.FifthGradersList;
+            case 6:
+                return Model.SixthGradersList;
+            default:
+                return null;
         }
     }
-    </tbody>
-</table>
-
-@if (Model.Applicants.Count == 0)
-{
-    <h1>No records has been added yet.</h1>
 }

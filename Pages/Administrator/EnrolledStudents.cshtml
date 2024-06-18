@@ -6,475 +6,116 @@
     Layout = "_AdminDashboardLayout";
 }
 <ul class="nav nav-pills border-bottom">
-    <li class="nav-item">
-        <a class="nav-link active" data-bs-toggle="tab" href="#grade1"><i class="fa-solid fa-book-open"></i><br> Grade 1</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#grade2">
-            <i class="fa-solid fa-book-open"></i><br> Grade 2
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#grade3">
-            <i class="fa-solid fa-book-open"></i><br> Grade 3
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#grade4">
-            <i class="fa-solid fa-book-open"></i><br> Grade 4
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#grade5">
-            <i class="fa-solid fa-book-open"></i><br> Grade 5
-        </a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#grade6">
-            <i class="fa-solid fa-book-open"></i><br> Grade 6
-        </a>
-    </li>
-
-
+    @for (int i = 1; i <= 6; i++)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(i == 1? "active" : "")" data-bs-toggle="tab" href="#grade@(i)">
+                <i class="fa-solid fa-book-open"></i><br> Grade @(i)
+            </a>
+        </li>
+    }
 </ul>
 
 <div class="tab-content">
-<div id="grade1" class="tab-pane fade show active border rounded-1 p-1">
-    <h3>GRADE 1</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.FirstGradersList.Count != 0)
-        {
-            @foreach (var studentItem in Model.FirstGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        }
-        </tbody>
-    </table>
-
-    @if (Model.FirstGradersList.Count == 0)
+    @for (int i = 1; i <= 6; i++)
     {
-        <h1>No records has been added yet.</h1>
+        <div id="grade@(i)" class="tab-pane fade @(i == 1? "show active" : "") border rounded-1 p-1">
+            <h3>GRADE @(i)</h3>
+            <table class="table table-hover table-bordered">
+                <thead>
+                <tr>
+                    <!--<th scope="col">ID</th>-->
+                    <th scope="col">Registration date</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Classified as</th>
+                    <th scope="col">School year</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (GetStudentList(i).Count!= 0)
+                {
+                    @foreach (var studentItem in GetStudentList(i))
+                    {
+                        <tr>
+                            <!--<td scope="row">@studentItem.StudentID</td>-->
+                            <td>@{@studentItem.RegistrationDate}</td>
+                            <td>
+                                @{
+                                    if (@studentItem.MiddleName!= "")
+                                    {
+                                        <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
+                                    }
+                                    else
+                                    {
+                                        <text>@studentItem.LastName, @studentItem.FirstName </text>
+                                    }
+                                }
+                            </td>
+                            <td>
+                                @{
+                                    if (@studentItem.Classification == "old")
+                                    {
+                                        <text>Old student</text>
+                                    }
+                                    else
+                                    {
+                                        <text>New student</text>
+                                    }
+                                }
+                            </td>
+                            <td>
+                                <text>@studentItem.Year</text>
+                            </td>
+                            <td>
+                                <form method="post">
+                                    <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
+                                    <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
+                                    <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
+                                    <button type="submit" class="btn btn-success" asp-page-handler="View">
+                                        <i class="fa-solid fa-eye"></i> View
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
+                                        <i class="fa-solid fa-pencil"></i> Edit
+                                    </button>
+                                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
+                                        <i class="fa-solid fa-circle-xmark"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+
+            @if (GetStudentList(i).Count == 0)
+            {
+                <h1>No records has been added yet.</h1>
+            }
+        </div>
     }
 </div>
-<div id="grade2" class="tab-pane fade border rounded-1 p-1">
-    <h3>GRADE 2</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.SecondGradersList.Count != 0)
-        {
-            @foreach (var studentItem in Model.SecondGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        }
-        </tbody>
-    </table>
 
-    @if (Model.SecondGradersList.Count == 0)
+@functions {
+    List<EnrolledStudentsModel> GetStudentList(int grade)
     {
-        <h1>No records has been added yet.</h1>
-    }
-</div>
-<div id="grade3" class="tab-pane fade border rounded-1 p-1">
-    <h3>GRADE 3</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.ThirdGradersList.Count != 0)
+        switch (grade)
         {
-            @foreach (var studentItem in Model.ThirdGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
+            case 1:
+                return Model.FirstGradersList;
+            case 2:
+                return Model.SecondGradersList;
+            case 3:
+                return Model.ThirdGradersList;
+            case 4:
+                return Model.FourthGradersList;
+            case 5:
+                return Model.FifthGradersList;
+            case 6:
+                return Model.SixthGradersList;
+            default:
+                return null;
         }
-        </tbody>
-    </table>
-
-    @if (Model.ThirdGradersList.Count == 0)
-    {
-        <h1>No records has been added yet.</h1>
     }
-</div>
-<div id="grade4" class="tab-pane fade border rounded-1 p-1">
-    <h3>GRADE 4</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.FourthGradersList.Count != 0)
-        {
-            @foreach (var studentItem in Model.FourthGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        }
-        </tbody>
-    </table>
-
-    @if (Model.FourthGradersList.Count == 0)
-    {
-        <h1>No records has been added yet.</h1>
-    }
-</div>
-<div id="grade5" class="tab-pane fade border rounded-1 p-1">
-    <h3>GRADE 5</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.FifthGradersList.Count != 0)
-        {
-            @foreach (var studentItem in Model.FifthGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        }
-        </tbody>
-    </table>
-
-    @if (Model.FifthGradersList.Count == 0)
-    {
-        <h1>No records has been added yet.</h1>
-    }
-</div>
-<div id="grade6" class="tab-pane fade border rounded-1 p-1">
-    <h3>GRADE 6</h3>
-    <table class="table table-hover table-bordered">
-        <thead>
-        <tr>
-            <!--<th scope="col">ID</th>-->
-            <th scope="col">Name</th>
-            <th scope="col">Classified as</th>
-            <th scope="col">School year</th>
-            <th scope="col"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @if (Model.SixthGradersList.Count != 0)
-        {
-            @foreach (var studentItem in Model.SixthGradersList)
-            {
-                <tr>
-                    <!--<td scope="row">@studentItem.StudentID</td>-->
-                    <td>
-                        @{
-                            if (@studentItem.MiddleName != "")
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName @studentItem.MiddleName[0].</text>
-                            }
-                            else
-                            {
-                                <text>@studentItem.LastName, @studentItem.FirstName </text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        @{
-                            if (@studentItem.Classification == "old")
-                            {
-                                <text>Old student</text>
-                            }
-                            else
-                            {
-                                <text>New student</text>
-                            }
-                        }
-                    </td>
-                    <td>
-                        <text>@studentItem.Year</text>
-                    </td>
-                    <td>
-                        <form method="post">
-                            <input type="hidden" name="studentID" value="@studentItem.StudentID"/>
-                            <input type="hidden" name="yearLevel" value="@studentItem.Level"/>
-                            <input type="hidden" name="schoolYear" value="@studentItem.Year"/>
-                            <button type="submit" class="btn btn-success" asp-page-handler="View">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button type="submit" class="btn btn-primary" asp-page-handler="Edit">
-                                <i class="fa-solid fa-pencil"></i> Edit
-                            </button>
-                            <button type="submit" class="btn btn-danger" asp-page-handler="Delete">
-                                <i class="fa-solid fa-circle-xmark"></i> Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        }
-        </tbody>
-    </table>
-
-    @if (Model.SixthGradersList.Count == 0)
-    {
-        <h1>No records has been added yet.</h1>
-    }
-    </div>
-</div>
+}

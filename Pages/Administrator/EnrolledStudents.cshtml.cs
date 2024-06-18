@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Formatters;
@@ -24,6 +25,8 @@ public class EnrolledStudentsModel : PageModel
     public string Level { get; set; }
     public string Year { get; set; }
     public string Classification { get; set; }
+    [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
+    public string RegistrationDate { get; set; }
     public bool isApplicantsEmpty { get; set; }
     [BindProperty] public int SelectedAccountID { get; set; }
 
@@ -35,7 +38,7 @@ public class EnrolledStudentsModel : PageModel
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             // list unverified registrations
-            string query = "SELECT STUDENT.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, LEVEL.Level, CLASSIFICATION.Classification " +
+            string query = "SELECT STUDENT.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, LEVEL.Level, REGISTRATION.RegistrationDate, CLASSIFICATION.Classification " +
                            "FROM STUDENT " +
                            "INNER JOIN REGISTRATION ON STUDENT.StudentID = REGISTRATION.StudentID " +
                            "INNER JOIN LEVEL ON LEVEL.LevelID = REGISTRATION.LevelID " +
@@ -82,6 +85,7 @@ public class EnrolledStudentsModel : PageModel
                         Level = reader.GetString("Level"),
                         userType = reader.GetString("Type"),
                         Classification = reader.GetString("Classification"),
+                        RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd"),
                         Year = reader.GetString("Year"),
                         isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
                     };

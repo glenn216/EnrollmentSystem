@@ -34,19 +34,20 @@ public class EnrolledChildrenModel : PageModel
     private _Student Student;
     private _Registration registration;
 
+    public string RegistrationDate { get; set; }
     public void OnGet()
     {
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             // list unverified registrations
-            string query = "SELECT STUDENT.StudentID, STUDENT.GuardianID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, LEVEL.Level, CLASSIFICATION.Classification " +
+            string query = "SELECT STUDENT.StudentID, STUDENT.GuardianID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, REGISTRATION.RegistrationDate, LEVEL.Level, CLASSIFICATION.Classification " +
                            "FROM STUDENT " +
                            "INNER JOIN REGISTRATION ON STUDENT.StudentID = REGISTRATION.StudentID " +
                            "INNER JOIN LEVEL ON LEVEL.LevelID = REGISTRATION.LevelID " +
                            "INNER JOIN CLASSIFICATION ON REGISTRATION.ClassificationID = CLASSIFICATION.ClassificationID " +
                            "INNER JOIN USERTYPE ON STUDENT.UserTypeID = USERTYPE.UserTypeID " +
                            "WHERE STUDENT.GuardianID = @GuardianID AND REGISTRATION.isVerified = 'true' " +
-                           "ORDER BY LastName ASC";
+                           "ORDER BY RegistrationDate, LastName ASC";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
                 try
@@ -69,6 +70,7 @@ public class EnrolledChildrenModel : PageModel
                                     Level = reader.GetString("Level"),
                                     userType = reader.GetString("Type"),
                                     Classification = reader.GetString("Classification"),
+                                    RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd"),
                                     Year = reader.GetString("Year")
                                 };
                                 Children.Add(applicantItem);
@@ -88,7 +90,6 @@ public class EnrolledChildrenModel : PageModel
             }
         }
     }
-    
     public async Task<IActionResult> OnPostViewAsync()
     {
         TempData["StudentID"] = Request.Form["studentID"].ToString();
