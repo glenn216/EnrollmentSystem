@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -7,7 +8,13 @@ namespace EnrollmentSystem.Pages;
 
 public class ApplicantsModel : PageModel
 {
-    public List<ApplicantsModel> Applicants = new List<ApplicantsModel>();
+    public List<ApplicantsModel> FirstGradersList = new List<ApplicantsModel>();
+    public List<ApplicantsModel> SecondGradersList = new List<ApplicantsModel>();
+    public List<ApplicantsModel> ThirdGradersList = new List<ApplicantsModel>();
+    public List<ApplicantsModel> FourthGradersList = new List<ApplicantsModel>();
+    public List<ApplicantsModel> FifthGradersList = new List<ApplicantsModel>();
+    public List<ApplicantsModel> SixthGradersList = new List<ApplicantsModel>();
+    
     public int StudentID { get; set; }
     public string FirstName { get; set; }
     public string MiddleName { get; set; }
@@ -18,8 +25,9 @@ public class ApplicantsModel : PageModel
     public string Level { get; set; }
     public string Year { get; set; }
     public string Classification { get; set; }
+    [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
+    public string RegistrationDate { get; set; }
     public bool isApplicantsEmpty { get; set; }
-    [BindProperty] public int SelectedAccountID { get; set; }
 
     private _Student Student;
     private _Registration registration;
@@ -28,51 +36,84 @@ public class ApplicantsModel : PageModel
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             // list unverified registrations
-            string query = "SELECT `STUDENT`.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.isVerified, REGISTRATION.Year, LEVEL.Level, CLASSIFICATION.Classification " +
+            string query = "SELECT STUDENT.StudentID, FirstName, MiddleName, LastName, USERTYPE.Type, REGISTRATION.Year, REGISTRATION.isVerified, LEVEL.Level, REGISTRATION.RegistrationDate, CLASSIFICATION.Classification " +
                            "FROM STUDENT " +
                            "INNER JOIN REGISTRATION ON STUDENT.StudentID = REGISTRATION.StudentID " +
                            "INNER JOIN LEVEL ON LEVEL.LevelID = REGISTRATION.LevelID " +
                            "INNER JOIN CLASSIFICATION ON REGISTRATION.ClassificationID = CLASSIFICATION.ClassificationID " +
                            "INNER JOIN USERTYPE ON STUDENT.UserTypeID = USERTYPE.UserTypeID " +
-                           "WHERE REGISTRATION.isVerified = 'false';";
-
-            using (MySqlCommand cmd = new MySqlCommand(query, con))
+                           "WHERE REGISTRATION.isVerified = 'false' ";
+            for (int i = 1; i <= 6; i++)
             {
-                try
+                string new_query = query + $"AND REGISTRATION.LevelID = {i} ORDER BY RegistrationDate, LastName ASC";
+                using (MySqlCommand cmd = new MySqlCommand(new_query, con))
                 {
-                    con.Open();
-                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.HasRows)
+                        if (con.State == ConnectionState.Closed)
                         {
-                            while (reader.Read())
-                            {
-                                ApplicantsModel applicantItem = new ApplicantsModel
-                                {
-                                    StudentID = reader.GetInt32("StudentID"),
-                                    FirstName = reader.GetString("FirstName"),
-                                    MiddleName = reader.GetString("MiddleName"),
-                                    LastName = reader.GetString("LastName"),
-                                    Level = reader.GetString("Level"),
-                                    userType = reader.GetString("Type"),
-                                    Classification = reader.GetString("Classification"),
-                                    Year = reader.GetString("Year"),
-                                    isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
-                                };
-                                Applicants.Add(applicantItem);
-                            }
+                            Console.WriteLine("The connection is already open.");
+                            con.Open();
                         }
-                        else
-                        {
-                            isApplicantsEmpty = true;
-                            Console.WriteLine("No rows found.");
-                        }
+                        ExecuteQuery(cmd, i);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
                     }
                 }
-                catch (Exception ex)
+            }
+        }
+    }
+    
+    private void ExecuteQuery(MySqlCommand cmd, int gradeLevel)
+    {
+        using (MySqlDataReader reader = cmd.ExecuteReader())
+        {
+            if (reader.HasRows)
+            {
+                while (reader.Read())
                 {
-                    Console.WriteLine(ex.Message);
+                    ApplicantsModel studentItem = new ApplicantsModel()
+                    {
+                        StudentID = reader.GetInt32("StudentID"),
+                        FirstName = reader.GetString("FirstName"),
+                        MiddleName = reader.GetString("MiddleName"),
+                        LastName = reader.GetString("LastName"),
+                        Level = reader.GetString("Level"),
+                        userType = reader.GetString("Type"),
+                        Classification = reader.GetString("Classification"),
+                        RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd"),
+                        Year = reader.GetString("Year"),
+                        isVerified = Convert.ToBoolean(reader["isVerified"].ToString())
+                    };
+                    switch (gradeLevel)
+                    {
+                        case 1:
+                            FirstGradersList.Add(studentItem);
+                            break;
+                        case 2:
+                            SecondGradersList.Add(studentItem);
+                            break;
+                        case 3:
+                            ThirdGradersList.Add(studentItem);
+                            break;
+                        case 4:
+                            FourthGradersList.Add(studentItem);
+                            break;
+                        case 5:
+                            FifthGradersList.Add(studentItem);
+                            break;
+                        case 6:
+                            SixthGradersList.Add(studentItem);
+                            break;
+                    }
                 }
+            }
+            else
+            {
+                isApplicantsEmpty = true;
+                Console.WriteLine("No rows found.");
             }
         }
     }
