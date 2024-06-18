@@ -12,6 +12,8 @@ public class ViewPersonalInformationModel : PageModel
 
     [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
     public string Birthday { get; set; }
+    [BindProperty, DisplayFormat(DataFormatString = "{0:MM-dd-yyyy}", ApplyFormatInEditMode = true)]
+    public string RegistrationDate { get; set; }
     
     public long StudentID { get; set; }
     [BindProperty] public string FirstName { get; set; }
@@ -53,6 +55,7 @@ public class ViewPersonalInformationModel : PageModel
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
+    public List<ViewPersonalInformationModel> RegistrationInformation = new List<ViewPersonalInformationModel>();
     _Student Student;
     _Registration registration;
     public IActionResult OnGet()
@@ -72,6 +75,49 @@ public class ViewPersonalInformationModel : PageModel
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
+            
+            
+            string query = "SELECT RegistrationDate FROM REGISTRATION WHERE RegistrationID=@RegistrationID";
+            using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+            {
+                using (MySqlCommand cmd = new MySqlCommand(query, con))
+                {
+                    con.Open();
+                    int registrationID = new Retrieve().RegistrationID
+                    (
+                        con,
+                        Student.StudentID,
+                        YearLevel,
+                        SchoolYear);
+                    cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                    try
+                    {
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                while (reader.Read())
+                                {
+                                    ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
+                                    {
+                                        RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd")
+                                    };
+                                    RegistrationInformation.Add(personalInformationItem);
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("No rows found.");
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                   
+                }
+            }
         }
         else
         {
