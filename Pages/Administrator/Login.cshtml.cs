@@ -112,7 +112,7 @@ public class LoginModel : PageModel
                 return RedirectToPage("/Index");
             }
 
-            if (HashAlgorithm.GetMD5Hash(inputPassword) != login[0].Password)
+            if (new HashAlgorithm().GetMD5Hash(inputPassword) != login[0].Password)
             {
                 Console.WriteLine("Authentication failed! The password is incorrect.");
                 return RedirectToPage("/Index");

@@ -8,13 +8,6 @@ namespace EnrollmentSystem.Pages;
 
 public class EnrolledChildrenModel : PageModel
 {
-    public List<EnrolledStudentsModel> FirstGradersList = new List<EnrolledStudentsModel>();
-    public List<EnrolledStudentsModel> SecondGradersList = new List<EnrolledStudentsModel>();
-    public List<EnrolledStudentsModel> ThirdGradersList = new List<EnrolledStudentsModel>();
-    public List<EnrolledStudentsModel> FourthGradersList = new List<EnrolledStudentsModel>();
-    public List<EnrolledStudentsModel> FifthGradersList = new List<EnrolledStudentsModel>();
-    public List<EnrolledStudentsModel> SixthGradersList = new List<EnrolledStudentsModel>();
-    
     public List<EnrolledChildrenModel> Children = new List<EnrolledChildrenModel>();
     
     public int GuardianID { get; set; }
@@ -96,6 +89,6 @@ public class EnrolledChildrenModel : PageModel
         TempData["YearLevel"] = Request.Form["yearLevel"].ToString();
         TempData["SchoolYear"] = Request.Form["schoolYear"].ToString();
         TempData.Keep();
-        return RedirectToPage("ViewPersonalInformation");
+        return RedirectToPage("ViewChildInformation");
     }
 }

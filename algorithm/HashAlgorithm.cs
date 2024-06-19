@@ -5,7 +5,7 @@ namespace EnrollmentSystem;
 
 public class HashAlgorithm
 {
-    public static string GetMD5Hash(string input)
+    public string GetMD5Hash(string input)
     {
         using (MD5 md5 = MD5.Create())
         {

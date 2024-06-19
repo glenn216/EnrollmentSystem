@@ -46,6 +46,7 @@ public struct Query
     {
         public const string GUARDIAN_ID = "SELECT COUNT(*) FROM STUDENT WHERE GuardianID = @GuardianID;";
         public const string ADDRESS_ID = "SELECT COUNT(*) FROM STUDENT WHERE AddressID = @AddressID;";
+        public const string GUARDIAN_ACCOUNT_ID = "SELECT COUNT(*) FROM ACCOUNT WHERE GuardianID = @GuardianID;";
     }
 
     public struct Update

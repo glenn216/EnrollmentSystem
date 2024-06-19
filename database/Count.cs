@@ -59,4 +59,32 @@ public class Count
             }
         }
     }
+    
+    public int GuardianAccountID(MySqlConnection con, int GuardianID)
+    {
+        using (MySqlCommand cmd = new MySqlCommand(Query.Count.GUARDIAN_ACCOUNT_ID, con))
+        {
+            cmd.Parameters.AddWithValue("@GuardianID", GuardianID);
+            
+            try
+            {
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    Console.WriteLine("The GuardianID FROM ACCOUNT count is " + result);
+                    return Convert.ToInt32(result.ToString());
+                }
+                else
+                {
+                    Console.WriteLine("The GuardianID FROM ACCOUNT does not return any rows.");
+                    return -1;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
+    }
 }

@@ -149,6 +149,7 @@ public class ApplicantsModel : PageModel
                     if (affectedRows > 0)
                     {
                         Console.WriteLine("Applicant had been verified successfully.");
+                        CreateAccount(con, Student.StudentID);
                     }
                     else
                     {
@@ -162,6 +163,70 @@ public class ApplicantsModel : PageModel
             }
         }
         return RedirectToPage("./Applicants");
+    }
+
+    public void CreateAccount(MySqlConnection con, long StudentID)
+    {
+        int guardianID = new Retrieve().GuardianID(con, StudentID);
+        int count = new Count().GuardianAccountID(con, guardianID);
+        Console.WriteLine("The count is " + count);
+        if (count <= 0)
+        {
+            string query = "INSERT INTO `ACCOUNT` (GuardianID, Username, Password) " +
+                           "VALUES (@GuardianID, @Username, @Password)";
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                string password = new HashAlgorithm().GetMD5Hash("Password@123");
+                cmd.Parameters.AddWithValue("@GuardianID", guardianID);
+                cmd.Parameters.AddWithValue("@Username", GenerateUsername(con, StudentID, guardianID));
+                cmd.Parameters.AddWithValue("@Password", password);
+                try
+                {
+                    int affectedRows = cmd.ExecuteNonQuery();
+                    if (affectedRows > 0)
+                    {
+                        Console.WriteLine("Account inserted successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Account inserted failed.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+    }
+
+    public string GenerateUsername(MySqlConnection con, long StudentID, int GuardianID)
+    {
+        string query =
+            "SELECT `GUARDIAN`.LastName " +
+            "FROM `GUARDIAN` " +
+            "WHERE `GUARDIAN`.GuardianID = @GuardianID;";
+        
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@GuardianID", GuardianID);
+
+            object result = cmd.ExecuteScalar();
+
+            if (result != null)
+            {
+                string lastName = Convert.ToString(result).ToLower();
+                string username = $"{lastName}{GuardianID}";
+                Console.WriteLine($"The creation of username is successful {username}");
+                return username;
+                //return Convert.ToInt32(result);
+            }
+            else
+            {
+                Console.WriteLine("The creation of username failed.");
+                return null;
+            }
+        }
     }
     public int GetRegistrationID(long studentID, string yearLevel, string schoolYear)
     {

@@ -65,13 +65,13 @@ public class ViewChildInformationModel : PageModel
             YearLevel = registration.YearLevel;
             SchoolYear = registration.SchoolYear;
             // registration. TempData["GradeLevel"]
-          /*  Console.WriteLine(Student.StudentID);
+            Console.WriteLine(Student.StudentID);
             TempData.Remove("StudentID");
             TempData.Remove("YearLevel");
             TempData.Remove("SchoolYear");
             InitializeStudentInformation();
             InitializeGuardianInformation();
-            InitializeAddressInformation();*/
+            InitializeAddressInformation();
         }
         else
         {
