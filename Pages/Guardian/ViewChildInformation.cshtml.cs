@@ -50,9 +50,9 @@ public class ViewChildInformationModel : PageModel
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear{ get; set; }
     
-    public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
-    public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
-    public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
+    public List<ViewChildInformationModel> StudentInformation = new List<ViewChildInformationModel>();
+    public List<ViewChildInformationModel> GuardianInformation = new List<ViewChildInformationModel>();
+    public List<ViewChildInformationModel> AddressInformation = new List<ViewChildInformationModel>();
     _Student Student;
     _Registration registration;
     public IActionResult OnGet()
@@ -66,9 +66,9 @@ public class ViewChildInformationModel : PageModel
             SchoolYear = registration.SchoolYear;
             // registration. TempData["GradeLevel"]
             Console.WriteLine(Student.StudentID);
-            TempData.Remove("StudentID");
-            TempData.Remove("YearLevel");
-            TempData.Remove("SchoolYear");
+            //TempData.Remove("StudentID");
+           // TempData.Remove("YearLevel");
+           // TempData.Remove("SchoolYear");
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
@@ -99,7 +99,7 @@ public class ViewChildInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
+                                ViewChildInformationModel personalInformationItem = new ViewChildInformationModel
                                 {
                                     StudentID = Convert.ToInt32(reader["StudentID"].ToString()),
                                     FirstName = reader["FirstName"].ToString(),
@@ -147,7 +147,7 @@ public class ViewChildInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewPersonalInformationModel guardianInformationItem = new ViewPersonalInformationModel
+                                ViewChildInformationModel guardianInformationItem = new ViewChildInformationModel
                                 {
                                     GuardianFirstName = reader["FirstName"].ToString(),
                                     GuardianMiddleName = reader["MiddleName"].ToString(),
@@ -192,7 +192,7 @@ public class ViewChildInformationModel : PageModel
                         {
                             while (reader.Read())
                             {
-                                ViewPersonalInformationModel addressInformationItem = new ViewPersonalInformationModel
+                                ViewChildInformationModel addressInformationItem = new ViewChildInformationModel
                                 {
                                     Street = reader["Street"].ToString(),
                                     Barangay = reader["Barangay"].ToString(),
