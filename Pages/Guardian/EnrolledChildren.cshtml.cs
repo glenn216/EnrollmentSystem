@@ -9,7 +9,6 @@ namespace EnrollmentSystem.Pages;
 public class EnrolledChildrenModel : PageModel
 {
     public List<EnrolledChildrenModel> Children = new List<EnrolledChildrenModel>();
-    
     public int GuardianID { get; set; }
     public int StudentID { get; set; }
     public string FirstName { get; set; }
@@ -90,5 +89,13 @@ public class EnrolledChildrenModel : PageModel
         TempData["SchoolYear"] = Request.Form["schoolYear"].ToString();
         TempData.Keep();
         return RedirectToPage("ViewChildInformation");
+    }
+    public IActionResult OnPostLogout()
+    {
+        TempData["GuardianAuthenticationStatus"] = "false";
+        TempData.Remove("GuardianFirstName");
+        TempData.Remove("GuardianID");
+        TempData.Keep();
+        return RedirectToPage("Login");
     }
 }

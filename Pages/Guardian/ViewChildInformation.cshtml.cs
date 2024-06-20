@@ -50,9 +50,15 @@ public class ViewChildInformationModel : PageModel
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear{ get; set; }
     
+    [BindProperty] public bool SchoolForm10Status { get; set; }
+    [BindProperty] public bool BirthCertificateStatus { get; set; }
+    [BindProperty] public bool ReportCardStatus { get; set; }
+    [BindProperty] public string Classification { get; set; }
+    
     public List<ViewChildInformationModel> StudentInformation = new List<ViewChildInformationModel>();
     public List<ViewChildInformationModel> GuardianInformation = new List<ViewChildInformationModel>();
     public List<ViewChildInformationModel> AddressInformation = new List<ViewChildInformationModel>();
+    public List<ViewChildInformationModel> RegistrationInformation = new List<ViewChildInformationModel>();
     _Student Student;
     _Registration registration;
     public IActionResult OnGet()
@@ -72,10 +78,33 @@ public class ViewChildInformationModel : PageModel
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
+            
+            using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+            {
+                con.Open(); 
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    Student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear
+                );
+                if (new Retrieve().ClassificationID(con, registrationID) == 1)
+                {
+                    Classification = "old";
+                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID) == true;
+                }
+                else
+                {
+                    Classification = "new";
+                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID) == true;
+                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID) == true;
+                }
+            }
         }
         else
         {
-            return RedirectToPage("./Applicants");
+            return RedirectToPage("./EnrolledStudents");
         }
 
         return null;
@@ -174,6 +203,52 @@ public class ViewChildInformationModel : PageModel
             }
         }
     }
+    public string RegistrationDate { get; set; }
+    public void InitializeRegistrationDate()
+    {
+        string query = "SELECT RegistrationDate FROM REGISTRATION WHERE RegistrationID=@RegistrationID";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    Student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewChildInformationModel personalInformationItem = new ViewChildInformationModel
+                                {
+                                    RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd")
+                                };
+                                RegistrationInformation.Add(personalInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                   
+            }
+        }
+    }
+
     public void InitializeAddressInformation()
     {
         const string query = "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS RIGHT JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";

@@ -122,7 +122,7 @@ public class LoginModel : PageModel
             TempData["Name"] = getFirstName(login[0].Username);
             TempData.Keep();
             Console.WriteLine("Authentication successful!");
-            return RedirectToPage("/Administrator/Dashboard");
+            return RedirectToPage("/Administrator/Applicants");
         }
     }
 }

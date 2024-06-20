@@ -15,10 +15,17 @@ public class ModifyStudentInformationModel : PageModel
 
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear { get; set; }
+    
+    [BindProperty] public bool SchoolForm10Status { get; set; }
+    [BindProperty] public bool BirthCertificateStatus { get; set; }
+    [BindProperty] public bool ReportCardStatus { get; set; }
+    [BindProperty] public string Classification { get; set; }
 
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
+    public List<ViewPersonalInformationModel> RegistrationInformation = new List<ViewPersonalInformationModel>();
+    
     _Student student;
     _Guardian guardian;
     _Registration registration;
@@ -42,6 +49,7 @@ public class ModifyStudentInformationModel : PageModel
             InitializeStudentInformation();
             InitializeGuardianInformation();
             InitializeAddressInformation();
+            InitializeRegistrationDate();
 
 
             // Guardian's Information
@@ -59,6 +67,25 @@ public class ModifyStudentInformationModel : PageModel
                 con.Open();
                 TempData["GuardianID"] = new Retrieve().GuardianID(con, guardian);
                 TempData.Keep();
+                
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear
+                );
+                if (new Retrieve().ClassificationID(con, registrationID) == 1)
+                {
+                    Classification = "old";
+                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID) == true;
+                }
+                else
+                {
+                    Classification = "new";
+                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID) == true;
+                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID) == true;
+                }
             }
         }
         else
@@ -67,6 +94,57 @@ public class ModifyStudentInformationModel : PageModel
         }
 
         return null;
+    }
+    public IActionResult OnPostLogout()
+    {
+        TempData["AuthenticationStatus"] = "false";
+        TempData.Remove("Name");
+        TempData.Keep();
+        return RedirectToPage("Login");
+    }
+    public void InitializeRegistrationDate()
+    {
+        string query = "SELECT RegistrationDate FROM REGISTRATION WHERE RegistrationID=@RegistrationID";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.HasRows)
+                        {
+                            while (reader.Read())
+                            {
+                                ViewPersonalInformationModel personalInformationItem = new ViewPersonalInformationModel
+                                {
+                                    RegistrationDate = ((DateTime)reader["RegistrationDate"]).ToString("yyyy-MM-dd")
+                                };
+                                RegistrationInformation.Add(personalInformationItem);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("No rows found.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                   
+            }
+        }
     }
 
     /// <summary>
@@ -404,5 +482,130 @@ public class ModifyStudentInformationModel : PageModel
                 }
             }
         }
+    }
+
+    public async Task<IActionResult> OnPostCompliedSchoolForm10Async()
+    {
+        string query = "UPDATE REGISTRATION SET SchoolForm10 = '1' WHERE RegistrationID=@RegistrationID;";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            registration.YearLevel = TempData["YearLevel"].ToString();
+            registration.SchoolYear = TempData["SchoolYear"].ToString();
+            TempData.Keep();
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                Console.WriteLine("Registration ID for SF10: " + registrationID);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    int affectedRows = cmd.ExecuteNonQuery();
+                    if (affectedRows > 0)
+                    {
+                        Console.WriteLine("School Form 10 updated successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("School Form 10 update failed.");
+                    }
+                }
+               catch (Exception ex)
+                {
+                    Console.WriteLine("School Form 10 update failed.");
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
+    }
+    
+    public async Task<IActionResult> OnPostCompliedReportCardAsync()
+    {
+        string query = "UPDATE REGISTRATION SET ReportCard = '1' WHERE RegistrationID=@RegistrationID;";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            registration.YearLevel = TempData["YearLevel"].ToString();
+            registration.SchoolYear = TempData["SchoolYear"].ToString();
+            TempData.Keep();
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                Console.WriteLine("Registration ID for SF10: " + registrationID);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    int affectedRows = cmd.ExecuteNonQuery();
+                    if (affectedRows > 0)
+                    {
+                        Console.WriteLine("School Form 10 updated successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("School Form 10 update failed.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("School Form 10 update failed.");
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
+    }
+    public async Task<IActionResult> OnPostCompliedBirthCertificateAsync()
+    {
+        string query = "UPDATE REGISTRATION SET BirthCertificate = '1' WHERE RegistrationID=@RegistrationID;";
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
+            registration.YearLevel = TempData["YearLevel"].ToString();
+            registration.SchoolYear = TempData["SchoolYear"].ToString();
+            TempData.Keep();
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                con.Open();
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear);
+                Console.WriteLine("Registration ID for SF10: " + registrationID);
+                cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+                try
+                {
+                    int affectedRows = cmd.ExecuteNonQuery();
+                    if (affectedRows > 0)
+                    {
+                        Console.WriteLine("Birth Certificate updated successfully.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Birth Certificate update failed.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("School Form 10 update failed.");
+                    Console.WriteLine(ex.Message);
+                }
+            }
+        }
+        return RedirectToPage("./ModifyPersonalInformation");
     }
 }
