@@ -3,8 +3,24 @@
 @{
     ViewData["Title"] = "Online Application";
 }
+@{
+    string ErrorMessage = TempData["ErrorMessage"] as string;
+    string State = TempData["EnrollmentSubmissionState"] as string;
+}
+<script>
+    window.onload = function() {
+      if ("@ErrorMessage"!== "") {
+                 Swal.fire({
+                   icon: 'error',
+                   title: 'Error',
+                   text: '@ErrorMessage',
+                   confirmButtonText: 'OK'
+                 });
+              }
+    }
+</script>
 
-<form class="form-horizontal" id="PersonalInformationForm" method="POST" asp-page-handler="ConfirmAction">
+<form class="form-horizontal" id="PersonalInformationForm" method="POST" asp-page-handler="ConfirmAction" enctype="multipart/form-data">
 <h2 class="mt-3 border-bottom control-label text-primary"><i class="fa-solid fa-user"></i> Personal Information</h2>
 <div class="form-group border p-3" style="margin-bottom:10px;">
     <p>
@@ -46,19 +62,19 @@
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputFirstName" name="inputFirstName" class="form-label required">First Name:</label>
-                <input type="text" class="form-control" name="inputFirstName" id="inputFirstName" placeholder="Given Name" required>
+                <input type="text" class="form-control" name="inputFirstName" pattern="[A-Za-z]" id="inputFirstName" placeholder="Given Name" required>
             </div>
         </div>
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputMiddleName" class="form-label">Middle Name:</label>
-                <input type="text" name="inputMiddleName" class="form-control" id="inputMiddleName" placeholder="Middle Name">
+                <input type="text" name="inputMiddleName" class="form-control" pattern="[A-Za-z]" id="inputMiddleName" placeholder="Middle Name">
             </div>
         </div>
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputLastName" class="form-label required">Last Name:</label>
-                <input type="text" class="form-control" name="inputLastName" id="inputLastName" placeholder="Surname" required>
+                <input type="text" class="form-control" pattern="[A-Za-z]" name="inputLastName" id="inputLastName" placeholder="Surname" required>
             </div>
         </div>
         <div class="col-md-2">
@@ -82,7 +98,7 @@
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputCitizenship" class="form-label required">Citizenship:</label>
-                <input type="text" name="inputCitizenship" class="form-control" id="inputCitizenship" required>
+                <input type="text" name="inputCitizenship" class="form-control" pattern="[A-Za-z]" id="inputCitizenship" required>
             </div>
         </div>
         <div class="col-md-3">
@@ -101,7 +117,7 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="inputReligion" class="form-label required">Religion:</label>
-                <input type="text" name="inputReligion" class="form-control" id="inputReligion" placeholder="Religion" required>
+                <input type="text" name="inputReligion" class="form-control" pattern="[A-Za-z]" id="inputReligion" placeholder="Religion" required>
             </div>
         </div>
     </div>
@@ -117,25 +133,25 @@
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputGuardianFirstName" name="inputFirstName" class="form-label required">First Name:</label>
-                <input type="text" class="form-control" name="inputGuardianFirstName" id="inputGuardianFirstName" placeholder="Given Name" required>
+                <input type="text" class="form-control" pattern="[A-Za-z]" name="inputGuardianFirstName" id="inputGuardianFirstName" placeholder="Given Name" required>
             </div>
         </div>
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputGuardianMiddleName" class="form-label">Middle Name:</label>
-                <input type="text" name="inputGuardianMiddleName" class="form-control" id="inputGuardianMiddleName" placeholder="Middle Name">
+                <input type="text" name="inputGuardianMiddleName" class="form-control" pattern="[A-Za-z]" id="inputGuardianMiddleName" placeholder="Middle Name">
             </div>
         </div>
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputGuardianLastName" class="form-label required">Last Name:</label>
-                <input type="text" class="form-control" name="inputGuardianLastName" id="inputGuardianLastName" placeholder="Surname" required>
+                <input type="text" class="form-control" name="inputGuardianLastName" pattern="[A-Za-z]" id="inputGuardianLastName" placeholder="Surname" required>
             </div>
         </div>
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputGuardianRelationship" class="form-label required">Relationship:</label>
-                <input type="text" class="form-control" name="inputGuardianRelationship" id="inputGuardianRelationship" placeholder="" required>
+                <input type="text" class="form-control" name="inputGuardianRelationship" pattern="[A-Za-z]" id="inputGuardianRelationship" placeholder="" required>
             </div>
         </div>
         <div class="col-md-3">
@@ -148,7 +164,7 @@
         <div class="col-md-6">
             <div class="mb-3">
                 <label for="inputGuardianReligion" class="form-label required">Religion:</label>
-                <input type="text" name="inputGuardianReligion" class="form-control" id="inputGuardianReligion" placeholder="Religion" required>
+                <input type="text" name="inputGuardianReligion" class="form-control" pattern="[A-Za-z]" id="inputGuardianReligion" placeholder="Religion" required>
             </div>
         </div>
     </div>
@@ -156,7 +172,7 @@
         <div class="col-md-4">
             <div class="mb-3">
                 <label for="inputGuardianPhone" class="form-label required">Phone/Telephone:</label>
-                <input type="tel" name="inputGuardianPhone" class="form-control" id="inputGuardianPhone" required>
+                <input type="number" name="inputGuardianPhone" class="form-control" id="inputGuardianPhone" required>
             </div>
         </div>
         <div class="col-md-4">
@@ -189,13 +205,13 @@
         <div class="col-md-5">
             <div class="mb-3">
                 <label for="inputCity" class="form-label required">City / Municipality:</label>
-                <input type="text" name="inputCity" class="form-control" id="inputCity" required>
+                <input type="text" name="inputCity" pattern="[A-Za-z]" class="form-control" id="inputCity" required>
             </div>
         </div>
         <div class="col-md-5">
             <div class="mb-3">
                 <label for="inputProvince" class="form-label required">Province:</label>
-                <input type="text" name="inputProvince" class="form-control" id="inputProvince" required>
+                <input type="text" name="inputProvince" pattern="[A-Za-z]" class="form-control" id="inputProvince" required>
             </div>
         </div>
         <div class="col-md-3">
@@ -215,7 +231,7 @@
     </p>
     <div class="row">
         <div class="mb-3">
-            <label for="inputBirthCertificate" name="fileInputSchoolForm10" class="form-label required">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label>
+            <label for="fileInputSchoolForm10" name="fileInputSchoolForm10" class="form-label required">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label>
             <input class="form-control" type="file" name="fileInputSchoolForm10" id="fileInputSchoolForm10" required>
         </div>
         <div class="mb-3">
@@ -224,7 +240,7 @@
         </div>
     </div>
 </div>
-<button type="submit" class="btn btn-primary text-light" onclick="confirmSubmit()">Submit</button>
+<button type="button" class="btn btn-primary text-light" onclick="confirmSubmit()">Submit</button>
 </form>
 
 <script>
@@ -241,11 +257,27 @@
     }
     
     if (isValid) {
-      if (confirm("This action is irreversible. Make sure that the entered information are correct. Do you want to continue?")) {
-        form.submit();
-      }
+        Swal.fire({
+          title: "Are you sure?",
+          text: "Once the form has been submitted, it cannot be undone.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Yes",
+          cancelButtonText: "No"
+        }).then((result) => {
+          if (result.isConfirmed) {
+            form.submit();
+          } else {
+            Swal.fire("Enrollment form submission is cancelled!", "", "info");
+          }
+        });
     } else {
-      alert("Please fill in all required fields.");
+        Swal.fire({
+          icon: 'error',
+          title: 'ERROR!',
+          text: 'Please fill in all required fields.',
+          confirmButtonText: 'OK'
+        });
     }
   }
 </script>

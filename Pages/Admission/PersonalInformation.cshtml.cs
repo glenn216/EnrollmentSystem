@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MySql.Data.MySqlClient;
@@ -27,7 +28,7 @@ public class PersonalInformationModel : PageModel
     {
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPost()
     {
         /*PERSONAL INFORMATION*/
 
@@ -64,6 +65,12 @@ public class PersonalInformationModel : PageModel
         //Guardian's Contact Information
         Guardian.Phone = Convert.ToInt64(Request.Form["inputGuardianPhone"]);
         Guardian.Email = Request.Form["inputGuardianEmail"];
+        
+       // public IFormFile fileInputSchoolForm10 { get; set; }
+        // VALIDATION
+        //string fileInputSchoolForm10 = Request.Form["fileInputSchoolForm10"].ToString();
+        //IFormFile fileInputSchoolForm10 = HttpContext.Request.Form.Files["fileInputSchoolForm10"];
+        string fileInputBirthCertificate = Request.Form["fileInputBirthCertificate"].ToString();
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
@@ -109,19 +116,33 @@ public class PersonalInformationModel : PageModel
             {
                 if (new Retrieve().isRegistrationExisting(con, Student.StudentID, RegistrationDate, LevelID, SchoolYear) == false)
                 {
+                    
                     // insert the registration
                     new Insert().Registration(con, Student.StudentID, RegistrationDate, LevelID, SchoolYear, _Student.Classification.New);
                 }
+                else
+                {
+                    Console.WriteLine("Enrollment failed.");
+                    TempData["ErrorMessage"] = "The student already has an existing record. Please proceed to enroll as an existing student.";
+                    TempData.Keep();
+                    //ModelState.AddModelError("ERROR", "Enrollment failed.");
+                    return RedirectToPage("./PersonalInformation");
+                }
             }
-            else
+            else if (Student.StudentID > 0)
             {
                 // if insertion of the registration failed
                 Console.WriteLine("Enrollment failed.");
-                return null;
+                TempData["ErrorMessage"] = "An error occured. The enrollment form submission failed/";
+                TempData.Keep();
+                return RedirectToPage("./PersonalInformation");
             }
            
         }
 
+        TempData["EnrolleeName"] = Student.FirstName;
+        TempData["GuardianEmail"] = Guardian.Email;
+        TempData.Keep();
         /* i-change lang ni kung ready na ang next page */
         return RedirectToPage("Success");
     }
