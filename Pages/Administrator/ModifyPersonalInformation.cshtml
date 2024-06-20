@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Modify User";
     Layout = "_AdminDashboardLayout";
+    string SchoolYear = Model.SchoolYear;
 }
 <div class="box-shadow">
 
@@ -90,6 +91,7 @@
                     <label for="inputSchoolYear" class="form-label ">School Year:</label>
                     <select id="inputSchoolYear" name="inputSchoolYear" class="form-select">
                         <option value="2024-2025" selected>@Model.SchoolYear</option>
+                        @{Console.WriteLine(SchoolYear);}
                     </select>
                 </div>
             </div>

@@ -24,7 +24,7 @@ public class ModifyStudentInformationModel : PageModel
     _Registration registration;
     _Address address;
 
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGet()
     {
         if (TempData.ContainsKey("StudentID"))
         {
@@ -33,7 +33,7 @@ public class ModifyStudentInformationModel : PageModel
             registration.SchoolYear = TempData["SchoolYear"].ToString();
             TempData.Keep();
             YearLevel = registration.YearLevel;
-            SchoolYear = registration.SchoolYear;
+            SchoolYear = TempData["SchoolYear"].ToString();
 
             // registration. TempData["GradeLevel"]
             // TempData.Remove("StudentID");
@@ -177,10 +177,11 @@ public class ModifyStudentInformationModel : PageModel
             {
                 TempData["YearLevel"] = "Grade 6";
             }
-
-            TempData["SchoolYear"] = Request.Form["inputSchoolYear"];
-            TempData.Keep();
             new Update().GradeLevelAndSchoolYear(con, registration);
+            TempData.Remove("SchoolYear");
+            SchoolYear = Request.Form["inputSchoolYear"];
+            TempData["SchoolYear"] = SchoolYear;
+            TempData.Keep();
         }
 
         return RedirectToPage("./ModifyPersonalInformation");
