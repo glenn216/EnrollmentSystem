@@ -153,6 +153,29 @@ public class Retrieve
             }
         }
     }
+
+    public int ClassificationID(MySqlConnection con, int registrationID)
+    {
+        const string query =
+            "SELECT ClassificationID FROM `REGISTRATION` WHERE RegistrationID = @RegistrationID";
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@registrationID", registrationID);
+            
+            object result = cmd.ExecuteScalar();
+
+            if (result != null)
+            {
+                Console.WriteLine($"Classification ID {result} is found.");
+                return Convert.ToInt32(result);
+            }
+            else
+            {
+                Console.WriteLine("Classification ID not found.");
+                return 0;
+            }
+        }
+    }
     public int RegistrationID(MySqlConnection con, long studentID, string yearLevel, string schoolYear)
     {
             using (MySqlCommand cmd = new MySqlCommand(Query.Retrieve.REGISTRATION_ID, con))
@@ -176,6 +199,75 @@ public class Retrieve
             }
     }
 
+    public bool SchoolForm10Status(MySqlConnection con, int  registrationID)
+    {
+        // check if there is an existing registration record with the same values
+        const string query =
+            "SELECT SchoolForm10 FROM `REGISTRATION` WHERE RegistrationID = @RegistrationID";
+
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+            
+            object result = cmd.ExecuteScalar();
+
+            if (result != null)
+            {
+                Console.WriteLine("SchoolForm already exists.");
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+    public bool BirthCertificateStatus(MySqlConnection con, int  registrationID)
+    {
+        // check if there is an existing registration record with the same values
+        const string query =
+            "SELECT BirthCertificate FROM `REGISTRATION` WHERE RegistrationID = @RegistrationID";
+
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+
+            object result = cmd.ExecuteScalar();
+
+            if (result != null)
+            {
+                Console.WriteLine("BirthCertificate already exists.");
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
+    public bool ReportCardStatus(MySqlConnection con, int  registrationID)
+    {
+        // check if there is an existing registration record with the same values
+        const string query =
+            "SELECT ReportCard FROM `REGISTRATION` WHERE RegistrationID = @RegistrationID";
+
+        using (MySqlCommand cmd = new MySqlCommand(query, con))
+        {
+            cmd.Parameters.AddWithValue("@RegistrationID", registrationID);
+
+            object result = cmd.ExecuteScalar();
+
+            if (result != null)
+            {
+                Console.WriteLine("ReportCard already exists.");
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+    }
     public bool isRegistrationExisting(MySqlConnection con, long studentID, string RegistrationDate, int LevelID, string SchoolYear)
     {
         // check if there is an existing registration record with the same values

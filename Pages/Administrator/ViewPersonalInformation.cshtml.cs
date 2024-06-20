@@ -52,6 +52,11 @@ public class ViewPersonalInformationModel : PageModel
     [BindProperty] public string YearLevel { get; set; }
     [BindProperty] public string SchoolYear{ get; set; }
     
+    [BindProperty] public bool SchoolForm10Status { get; set; }
+    [BindProperty] public bool BirthCertificateStatus { get; set; }
+    [BindProperty] public bool ReportCardStatus { get; set; }
+    [BindProperty] public string Classification { get; set; }
+    
     public List<ViewPersonalInformationModel> StudentInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> GuardianInformation = new List<ViewPersonalInformationModel>();
     public List<ViewPersonalInformationModel> AddressInformation = new List<ViewPersonalInformationModel>();
@@ -77,6 +82,28 @@ public class ViewPersonalInformationModel : PageModel
             InitializeAddressInformation();
             InitializeRegistrationDate();
             
+            using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+            {
+                con.Open(); 
+                int registrationID = new Retrieve().RegistrationID
+                (
+                    con,
+                    Student.StudentID,
+                    registration.YearLevel,
+                    registration.SchoolYear
+                );
+                if (new Retrieve().ClassificationID(con, registrationID) == 1)
+                {
+                    Classification = "old";
+                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID) == true;
+                }
+                else
+                {
+                    Classification = "new";
+                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID) == true;
+                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID) == true;
+                }
+            }
         }
         else
         {

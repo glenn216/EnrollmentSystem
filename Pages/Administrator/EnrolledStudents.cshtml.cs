@@ -67,6 +67,13 @@ public class EnrolledStudentsModel : PageModel
             }
         }
     }
+    public IActionResult OnPostLogout()
+    {
+        TempData["AuthenticationStatus"] = "false";
+        TempData.Remove("Name");
+        TempData.Keep();
+        return RedirectToPage("Login");
+    }
 
     private void ExecuteQuery(MySqlCommand cmd, int gradeLevel)
     {

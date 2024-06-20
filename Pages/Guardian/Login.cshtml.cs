@@ -129,4 +129,12 @@ public class GuardianLoginModel : PageModel
             return RedirectToPage("/Guardian/EnrolledChildren");
         }
     }
+    public IActionResult OnPostLogout()
+    {
+        TempData["GuardianAuthenticationStatus"] = "false";
+        TempData.Remove("GuardianFirstName");
+        TempData.Remove("GuardianID");
+        TempData.Keep();
+        return RedirectToPage("Login");
+    }
 }

@@ -44,14 +44,82 @@
                         <input type="hidden" name="yearLevel" value="@childItem.Level"/>
                         <input type="hidden" name="schoolYear" value="@childItem.Year"/>
                         <button type="submit" class="btn btn-success" asp-page-handler="View">
-                            <i class="fa-solid fa-eye"></i> View
+                            <i class="fa-solid fa-eye"></i> View Information
                         </button>
-                        <button type="submit" class="btn btn-primary" asp-page-handler="Verify">
-                            <i class="fa-solid fa-circle-check"></i> Verify
+                        <!-- Button to trigger the modal -->
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            <i class="fa-solid fa-calendar-days"></i> View Schedule
                         </button>
-                        <button type="submit" class="btn btn-danger" asp-page-handler="Reject">
-                            <i class="fa-solid fa-circle-xmark"></i> Reject
-                        </button>
+                        
+                        <!-- Modal -->
+                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                          <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="exampleModalLabel">Class Schedule</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body text-center">
+                                  @{
+                                      Console.WriteLine(childItem.Level);
+                                      if (childItem.Level == "Grade 1")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade1.png"
+                                              alt="Grade 1 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                      else if (childItem.Level == "Grade 2")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade2.png"
+                                              alt="Grade 2 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                      else if (childItem.Level == "Grade 3")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade3.png"
+                                              alt="Grade 3 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                      else if (childItem.Level == "Grade 4")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade4.png"
+                                              alt="Grade 4 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                      else if (childItem.Level == "Grade 5")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade5.png"
+                                              alt="Grade 5 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                      else if (childItem.Level == "Grade 6")
+                                      {
+                                          <img
+                                              src="~/res/images/schedule/grade6.png"
+                                              alt="Grade 6 Class Schedule"
+                                              class="img-fluid"
+                                              style="width: 80%; height: auto;"/>  
+                                      }
+                                  }
+
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                     </form>
                 </td>
             </tr>

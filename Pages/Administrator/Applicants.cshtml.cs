@@ -125,6 +125,13 @@ public class ApplicantsModel : PageModel
         TempData.Keep();
         return RedirectToPage("ViewPersonalInformation");
     }
+    public IActionResult OnPostLogout()
+    {
+        TempData["AuthenticationStatus"] = "false";
+        TempData.Remove("Name");
+        TempData.Keep();
+        return RedirectToPage("Login");
+    }
     public async Task<IActionResult> OnPostVerifyAsync()
 
     {
