@@ -78,13 +78,13 @@ public class ModifyStudentInformationModel : PageModel
                 if (new Retrieve().ClassificationID(con, registrationID) == 1)
                 {
                     Classification = "old";
-                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID) == true;
+                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID);
                 }
                 else
                 {
                     Classification = "new";
-                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID) == true;
-                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID) == true;
+                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID);
+                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID);
                 }
             }
         }
@@ -486,7 +486,9 @@ public class ModifyStudentInformationModel : PageModel
 
     public async Task<IActionResult> OnPostCompliedSchoolForm10Async()
     {
-        string query = "UPDATE REGISTRATION SET SchoolForm10 = '1' WHERE RegistrationID=@RegistrationID;";
+        int selectedRadio = Convert.ToInt32(Request.Form["compliedSchoolForm10"]);
+        Console.WriteLine(selectedRadio);
+        string query = $"UPDATE REGISTRATION SET SchoolForm10 = {selectedRadio} WHERE RegistrationID=@RegistrationID;";
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
@@ -528,7 +530,8 @@ public class ModifyStudentInformationModel : PageModel
     
     public async Task<IActionResult> OnPostCompliedReportCardAsync()
     {
-        string query = "UPDATE REGISTRATION SET ReportCard = '1' WHERE RegistrationID=@RegistrationID;";
+        int selectedRadio = Convert.ToInt32(Request.Form["compliedReportCard"]);
+        string query = $"UPDATE REGISTRATION SET ReportCard = '{selectedRadio}' WHERE RegistrationID=@RegistrationID;";
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());
@@ -569,7 +572,9 @@ public class ModifyStudentInformationModel : PageModel
     }
     public async Task<IActionResult> OnPostCompliedBirthCertificateAsync()
     {
-        string query = "UPDATE REGISTRATION SET BirthCertificate = '1' WHERE RegistrationID=@RegistrationID;";
+        int selectedRadio = Convert.ToInt32(Request.Form["compliedBirthCertificate"]);
+        string query = $"UPDATE REGISTRATION SET BirthCertificate = '{selectedRadio}' WHERE RegistrationID=@RegistrationID;";
+        
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             student.StudentID = Convert.ToInt64(TempData["StudentID"].ToString());

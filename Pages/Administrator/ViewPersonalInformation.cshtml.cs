@@ -95,13 +95,13 @@ public class ViewPersonalInformationModel : PageModel
                 if (new Retrieve().ClassificationID(con, registrationID) == 1)
                 {
                     Classification = "old";
-                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID) == true;
+                    ReportCardStatus = new Retrieve().ReportCardStatus(con, registrationID);
                 }
                 else
                 {
                     Classification = "new";
-                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID) == true;
-                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID) == true;
+                    SchoolForm10Status = new Retrieve().SchoolForm10Status(con, registrationID);
+                    BirthCertificateStatus = new Retrieve().BirthCertificateStatus(con, registrationID);
                 }
             }
         }
@@ -111,6 +111,13 @@ public class ViewPersonalInformationModel : PageModel
         }
 
         return null;
+    }
+    public IActionResult OnPostLogout()
+    {
+        TempData["AuthenticationStatus"] = "false";
+        TempData.Remove("Name");
+        TempData.Keep();
+        return RedirectToPage("Login");
     }
 
     public void InitializeRegistrationDate()

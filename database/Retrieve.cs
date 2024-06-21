@@ -20,7 +20,7 @@ public class Retrieve
             try
             {
                 object result = cmd.ExecuteScalar();
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     return Convert.ToInt64(result);
                 }
@@ -53,7 +53,7 @@ public class Retrieve
             try
             {
                 object result = cmd.ExecuteScalar();
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     Console.WriteLine("The GuardianID is " + result);
                     return Convert.ToInt32(result.ToString());
@@ -80,7 +80,7 @@ public class Retrieve
             try
             {
                 object result = cmd.ExecuteScalar();
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     Console.WriteLine("The GuardianID is " + result);
                     return Convert.ToInt32(result.ToString());
@@ -111,7 +111,7 @@ public class Retrieve
             try
             {
                 object result = cmd.ExecuteScalar();
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     return Convert.ToInt32(result);
                 }
@@ -136,7 +136,7 @@ public class Retrieve
             try
             {
                 object result = cmd.ExecuteScalar();
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     return Convert.ToInt32(result);
                 }
@@ -164,7 +164,7 @@ public class Retrieve
             
             object result = cmd.ExecuteScalar();
 
-            if (result != null)
+            if (result != DBNull.Value)
             {
                 Console.WriteLine($"Classification ID {result} is found.");
                 return Convert.ToInt32(result);
@@ -186,7 +186,7 @@ public class Retrieve
 
                 object result = cmd.ExecuteScalar();
 
-                if (result != null)
+                if (result != DBNull.Value)
                 {
                     Console.WriteLine($"Registration ID {result} is found.");
                     return Convert.ToInt32(result);
@@ -211,10 +211,18 @@ public class Retrieve
             
             object result = cmd.ExecuteScalar();
 
-            if (result != null)
+            if (result != DBNull.Value)
             {
-                Console.WriteLine("SchoolForm already exists.");
-                return true;
+                if (Convert.ToInt32(result) > 0)
+                {
+                    Console.WriteLine("SchoolForm already exists.");
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+                
             }
             else
             {
@@ -234,10 +242,18 @@ public class Retrieve
 
             object result = cmd.ExecuteScalar();
 
-            if (result != null)
+            if (result != DBNull.Value)
             {
-                Console.WriteLine("BirthCertificate already exists.");
-                return true;
+                if (Convert.ToInt32(result) > 0)
+                {
+                    Console.WriteLine("BirthCertificate already exists.");
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+                
             }
             else
             {
@@ -257,7 +273,7 @@ public class Retrieve
 
             object result = cmd.ExecuteScalar();
 
-            if (result != null)
+            if (result != DBNull.Value)
             {
                 Console.WriteLine("ReportCard already exists.");
                 return true;

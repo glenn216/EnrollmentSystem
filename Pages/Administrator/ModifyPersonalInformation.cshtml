@@ -321,62 +321,125 @@
             @{
                 if (Model.Classification == "old")
                 {
-                    <label for="inputReportCard" name="inputReportCard" class="form-label required">Form 138 / SF9 <em>(Report Card)</em></label>
-                    <br>
-                    @if (Model.ReportCardStatus == true)
-                    {
-                        <span style="color:green">The student already complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedReportCard" disabled>Complied</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedReportCard">Complied</button>
-                        </form>
-                    }
+                    
+                    <form method="post">
+                        <label for="inputReportCard" name="inputReportCard" class="form-label required">Form 138 / SF9 <em>(Report Card)</em></label>
+                        <br>
+                        @if (Model.ReportCardStatus == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="compliedReportCard" id="compliedReportCard1" value="1" checked>
+                            <label class="form-check-label" for="compliedReportCard1">
+                                Complied
+                            </label>
+                        </div>
+                        <div class="form-check" method="post">
+                            <input class="form-check-input" type="radio" name="compliedReportCard" id="compliedReportCard2" value="0">
+                            <label class="form-check-label" for="compliedReportCard2">
+                                To be complied
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" asp-page-handler="CompliedReportCard">
+                            <i class="fa-solid fa-pen-to-square"></i> Update
+                        </button>
+                    </form>
                 }
                 else
                 {
-                    <label name="fileInputSchoolForm10" class="form-label">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label>
-                    <br>
-                    @if (Model.SchoolForm10Status == true)
-                    {
-                        <span style="color:green">The student already complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedSchoolForm10" disabled>Complied</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedSchoolForm10">Complied</button>
-                        </form>
-                    }
+                    <form method="post">
+                        <label name="fileInputSchoolForm10" class="form-label">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label>
+                        <br>
+                        @if (Model.SchoolForm10Status == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
 
-                    <label name="fileInputBirthCertificate" class="form-label">PSA-issued Birth Certificate</label>
-                    <br>
-                    @if (Model.BirthCertificateStatus == true)
-                    {
-                        <span style="color:green">The student already complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedBirthCertificate" disabled>Complied</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span>
-                        <form method="post">
-                            <button class="btn btn-success" asp-page-handler="CompliedBirthCertificate">Complied</button>
-                        </form>
-                    }
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="compliedSchoolForm10" id="compliedSchoolForm101" value="1" checked>
+                            <label class="form-check-label" for="compliedSchoolForm10">
+                                Complied
+                            </label>
+                        </div>
+                        <div class="form-check" method="post">
+                            <input class="form-check-input" type="radio" name="compliedSchoolForm10" id="compliedSchoolForm102" value="0">
+                            <label class="form-check-label" for="compliedSchoolForm10">
+                                To be complied
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" asp-page-handler="CompliedSchoolForm10">
+                            <i class="fa-solid fa-pen-to-square"></i> Update
+                        </button>
+                    </form>
+
+                    <form method="post">
+                        <label name="fileInputBirthCertificate" class="form-label">PSA-issued Birth Certificate</label>
+                        <br>
+                        @if (Model.BirthCertificateStatus == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="compliedBirthCertificate" id="compliedBirthCertificate1" value="1" checked>
+                            <label class="form-check-label" for="compliedBirthCertificate1">
+                                Complied
+                            </label>
+                        </div>
+                        <div class="form-check" method="post">
+                            <input class="form-check-input" type="radio" name="compliedBirthCertificate" id="compliedBirthCertificate2" value="0">
+                            <label class="form-check-label" for="compliedBirthCertificate2">
+                                To be complied
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" asp-page-handler="CompliedBirthCertificate">
+                            <i class="fa-solid fa-pen-to-square"></i> Update
+                        </button>
+                    </form>
                 }
             }
         </div>
     </div>
+
 </div>
 
 <button class="btn btn-primary" type="button" onclick="history.back()">Go back</button>

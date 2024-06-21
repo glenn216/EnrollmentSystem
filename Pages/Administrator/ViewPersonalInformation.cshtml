@@ -297,43 +297,77 @@
             @{
                 if (Model.Classification == "old")
                 {
-                    <label for="inputReportCard" name="inputReportCard" class="form-label required">Form 138 / SF9 <em>(Report Card)</em></label> <br>
-                    @if (Model.ReportCardStatus == true)
-                    {
-                        <span style="color:green">The student already complied</span> <br>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span> <br>
-                    }
+                    <form method="post">
+                        <label for="inputReportCard" name="inputReportCard" class="form-label">Form 138 / SF9 <em>(Report Card)</em></label>
+                        <br>
+                        @if (Model.ReportCardStatus == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
+                    </form>
                 }
                 else
                 {
-                    <label name="fileInputSchoolForm10" class="form-label">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label><br>
-                    @if (Model.SchoolForm10Status == true)
-                    {
-                        <span style="color:green">The student already complied</span> <br>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span> <br>
-                    }
+                    <form method="post">
+                        <label name="fileInputSchoolForm10" class="form-label">Form 137 / SF10-ES <em>(Learner's Permanent Academic Record)</em></label>
+                        <br>
+                        @if (Model.SchoolForm10Status == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
 
-                    <label name="fileInputBirthCertificate" class="form-label">PSA-issued Birth Certificate</label> <br></br>
-                    @if (Model.BirthCertificateStatus == true)
-                    {
-                        <span style="color:green">The student already complied</span>
-                    }
-                    else
-                    {
-                        <span style="color:red">Not yet complied</span>
-                    }
+                    </form>
+
+                    <form method="post">
+                        <label name="fileInputBirthCertificate" class="form-label">PSA-issued Birth Certificate</label>
+                        <br>
+                        @if (Model.BirthCertificateStatus == true)
+                        {
+                            <text>Status:
+                                <span style="color:green">
+                                    Complied
+                                </span>
+                            </text>
+                        }
+                        else
+                        {
+                            <text>Status:
+                                <span style="color:red">
+                                    Not yet complied
+                                </span>
+                            </text>
+                        }
+                    </form>
                 }
             }
         </div>
     </div>
 </div>
-    
+
 <button class="btn btn-primary" type="button" onclick="history.back()">Go back</button>
 
 <!--<button type="submit" class="btn btn-primary text-light" onclick="confirmSave()">Save</button>-->

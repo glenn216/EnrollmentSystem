@@ -9,7 +9,7 @@ public class AdministratorModel : PageModel
    {
        if (TempData.ContainsKey("AuthenticationStatus") == true)
        {
-           return RedirectToPage("/Administrator/Dashboard");
+           return RedirectToPage("/Administrator/Applicants");
        }
        else
        {

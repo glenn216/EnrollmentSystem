@@ -29,8 +29,8 @@ public class UsersModel : PageModel
                 "UNION " +
                 "SELECT `GUARDIAN`.GuardianID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, MiddleName, LastName, Email " +
                 "FROM `GUARDIAN` " +
-                "LEFT JOIN ACCOUNT ON ACCOUNT.GuardianID = `GUARDIAN`.GuardianID " +
-                "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `GUARDIAN`.UserTypeID;";
+                "INNER JOIN ACCOUNT ON ACCOUNT.GuardianID = `GUARDIAN`.GuardianID " +
+                "INNER JOIN USERTYPE ON USERTYPE.UserTypeID = `GUARDIAN`.UserTypeID;";
             
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {
