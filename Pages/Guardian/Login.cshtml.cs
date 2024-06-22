@@ -64,7 +64,7 @@ public class GuardianLoginModel : PageModel
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             string query =
-                "SELECT `GUARDIAN`.GuardianID, `GUARDIAN`.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `GUARDIAN` LEFT JOIN (ACCOUNT) ON (ACCOUNT.GuardianID=`GUARDIAN`.GuardianID) WHERE `ACCOUNT`.Username = @Username;";
+                "SELECT `GUARDIAN`.GuardianID, `GUARDIAN`.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `GUARDIAN` INNER JOIN (ACCOUNT) ON (ACCOUNT.GuardianID=`GUARDIAN`.GuardianID) WHERE `ACCOUNT`.Username = @Username;";
             //string query = "SELECT UserID, Username, Password FROM ACCOUNT WHERE Username = @Username";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {

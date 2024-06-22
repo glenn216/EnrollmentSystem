@@ -63,7 +63,7 @@ public class LoginModel : PageModel
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             string query =
-                "SELECT `ADMINISTRATOR`.AdminID, `ADMINISTRATOR`.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `ADMINISTRATOR` LEFT JOIN (ACCOUNT) ON (ACCOUNT.AdminID=`ADMINISTRATOR`.AdminID) WHERE `ACCOUNT`.Username = @Username;";
+                "SELECT `ADMINISTRATOR`.AdminID, `ADMINISTRATOR`.UserTypeID, ACCOUNT.Username, ACCOUNT.Password FROM `ADMINISTRATOR` INNER JOIN (ACCOUNT) ON (ACCOUNT.AdminID=`ADMINISTRATOR`.AdminID) WHERE `ACCOUNT`.Username = @Username;";
             //string query = "SELECT UserID, Username, Password FROM ACCOUNT WHERE Username = @Username";
             using (MySqlCommand cmd = new MySqlCommand(query, con))
             {

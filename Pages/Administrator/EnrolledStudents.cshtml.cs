@@ -147,19 +147,13 @@ public class EnrolledStudentsModel : PageModel
         return RedirectToPage("ModifyPersonalInformation");
     }
 
-    public async Task<IActionResult> OnPostRejectAsync()
+    public async Task<IActionResult> OnPostDeleteAsync()
     {
         string query = "DELETE FROM REGISTRATION WHERE RegistrationID = @RegistrationID;";
         Student.StudentID = Convert.ToInt64(Request.Form["studentID"].ToString());
         registration.YearLevel = Request.Form["yearLevel"].ToString();
         registration.SchoolYear = Request.Form["schoolYear"].ToString();
-        int registrationID;
-        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
-        {
-            con.Open();
-            registrationID = new Retrieve().RegistrationID(con, Student.StudentID, registration.YearLevel, registration.SchoolYear);
-        }
-        
+        int registrationID = GetRegistrationID(Student.StudentID, registration.YearLevel, registration.SchoolYear);
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
             using (MySqlCommand cmd = new MySqlCommand(query, con))
@@ -184,7 +178,37 @@ public class EnrolledStudentsModel : PageModel
                 }
             }
         }
+        
+        return RedirectToPage("./EnrolledStudents");
+    }
+    public int GetRegistrationID(long studentID, string yearLevel, string schoolYear)
+    {
+        const string query =
+            "SELECT REGISTRATION.RegistrationID FROM REGISTRATION INNER JOIN LEVEL ON REGISTRATION.LevelID = LEVEL.LevelID WHERE StudentID = @StudentID AND LEVEL.Level = @Level AND REGISTRATION.Year = @Year;";
 
-        return RedirectToPage("./Applicants");
+        using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
+        {
+            con.Open();
+
+            using (MySqlCommand cmd = new MySqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@StudentID", studentID);
+                cmd.Parameters.AddWithValue("@Level", yearLevel);
+                cmd.Parameters.AddWithValue("@Year", schoolYear);
+
+                object result = cmd.ExecuteScalar();
+
+                if (result != null)
+                {
+                    Console.WriteLine($"Registration ID {result} is found.");
+                    return Convert.ToInt32(result);
+                }
+                else
+                {
+                    Console.WriteLine("Registration ID not found.");
+                    return 0;
+                }
+            }
+        }
     }
 }

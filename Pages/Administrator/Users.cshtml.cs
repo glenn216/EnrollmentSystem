@@ -24,8 +24,8 @@ public class UsersModel : PageModel
             string query =
                 @"SELECT `ADMINISTRATOR`.AdminID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, MiddleName, LastName, Email " +
                 "FROM `ADMINISTRATOR` " +
-                "LEFT JOIN ACCOUNT ON ACCOUNT.AdminID = `ADMINISTRATOR`.AdminID " +
-                "LEFT JOIN USERTYPE ON USERTYPE.UserTypeID = `ADMINISTRATOR`.UserTypeID " +
+                "INNER JOIN ACCOUNT ON ACCOUNT.AdminID = `ADMINISTRATOR`.AdminID " +
+                "INNER JOIN USERTYPE ON USERTYPE.UserTypeID = `ADMINISTRATOR`.UserTypeID " +
                 "UNION " +
                 "SELECT `GUARDIAN`.GuardianID, ACCOUNT.AccountID, USERTYPE.Type, ACCOUNT.Username, FirstName, MiddleName, LastName, Email " +
                 "FROM `GUARDIAN` " +

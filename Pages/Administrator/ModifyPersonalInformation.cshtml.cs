@@ -396,7 +396,7 @@ public class ModifyStudentInformationModel : PageModel
     public void InitializeGuardianInformation()
     {
         const string query =
-            "SELECT GUARDIAN.FirstName, GUARDIAN.MiddleName, GUARDIAN.LastName, GUARDIAN.Relationship, GUARDIAN.Birthday, GUARDIAN.Religion, GUARDIAN.Phone, GUARDIAN.Email FROM GUARDIAN RIGHT JOIN STUDENT ON STUDENT.GuardianID = GUARDIAN.GuardianID WHERE StudentID = @StudentID;";
+            "SELECT GUARDIAN.FirstName, GUARDIAN.MiddleName, GUARDIAN.LastName, GUARDIAN.Relationship, GUARDIAN.Birthday, GUARDIAN.Religion, GUARDIAN.Phone, GUARDIAN.Email FROM GUARDIAN INNER JOIN STUDENT ON STUDENT.GuardianID = GUARDIAN.GuardianID WHERE StudentID = @StudentID;";
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {
@@ -443,7 +443,7 @@ public class ModifyStudentInformationModel : PageModel
     public void InitializeAddressInformation()
     {
         const string query =
-            "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS RIGHT JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";
+            "SELECT ADDRESS.Street, ADDRESS.Barangay, ADDRESS.City, ADDRESS.Province, ADDRESS.ZipCode FROM ADDRESS INNER JOIN STUDENT ON STUDENT.AddressID = ADDRESS.AddressID WHERE StudentID = @StudentID;";
 
         using (MySqlConnection con = new MySqlConnection(Database.ConnectionString))
         {

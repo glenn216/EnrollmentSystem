@@ -86,7 +86,7 @@ public class PersonalInformationModel : PageModel
             Console.WriteLine($"Address ID: {addressID}");
 
             // check if the guardian's personal information does not yet exist
-            if (Guardian.GuardianID == -1)
+            if (Guardian.GuardianID == 0)
             {
                 Console.WriteLine("Inserting guardian information.");
                 new Insert().Guardian(con, Guardian);
@@ -95,16 +95,25 @@ public class PersonalInformationModel : PageModel
             }
 
             // check if the address information does not yet exist
-            if (addressID == -1)
+            if (addressID == 0)
             {
                 Console.WriteLine("Inserting address information.");
                 new Insert().Address(con, Address);
                 addressID = new Retrieve().AddressID(con, Address);
                 Console.WriteLine($"Current Address ID: {addressID}");
             }
+            // check if there is existing record
+            if (Student.StudentID > 0)
+            {
+                // if insertion of the registration failed
+                Console.WriteLine("Enrollment failed.");
+                TempData["ErrorMessage"] = "The student already has an existing record. Please proceed to enroll as an existing student.";
+                TempData.Keep();
+                return RedirectToPage("./PersonalInformation");
+            }
 
             // check if the user's personal information does not yet exist
-            if (Student.StudentID == -1)
+            if (Student.StudentID == 0 || Student.StudentID == -1)
             {
                 Console.WriteLine("Inserting student information.");
                 new Insert().Student(con, addressID, Guardian.GuardianID, Student);
@@ -124,21 +133,12 @@ public class PersonalInformationModel : PageModel
                 else
                 {
                     Console.WriteLine("Enrollment failed.");
-                    TempData["ErrorMessage"] = "The student already has an existing record. Please proceed to enroll as an existing student.";
+                    TempData["ErrorMessage"] = "The student already has an existing registration record.";
                     TempData.Keep();
                     //ModelState.AddModelError("ERROR", "Enrollment failed.");
                     return RedirectToPage("./PersonalInformation");
                 }
             }
-            else if (Student.StudentID > 0)
-            {
-                // if insertion of the registration failed
-                Console.WriteLine("Enrollment failed.");
-                TempData["ErrorMessage"] = "An error occured. The enrollment form submission failed/";
-                TempData.Keep();
-                return RedirectToPage("./PersonalInformation");
-            }
-           
         }
 
         TempData["EnrolleeName"] = Student.FirstName;
